@@ -1,0 +1,14 @@
+{
+  "name": "gt-do-guidao",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Curta de animação 3D em cel-shading, estilo jogo de mundo aberto",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "audio": "node tools/linha-do-tempo.mjs && python3 tools/trilha.py",
+    "render": "node tools/render.mjs"
+  },
+  "dependencies": { "three": "0.180.0" },
+  "devDependencies": { "esbuild": "^0.25.0", "@fontsource/bowlby-one": "^5.0.0", "@fontsource/barlow-condensed": "^5.0.0" }
+}
