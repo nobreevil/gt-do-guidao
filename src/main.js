@@ -1,11 +1,11 @@
-import { criar } from './motor.js'; import { montar, atualizar } from './hud.js'; import { DURACAO, PLANOS } from './roteiro.js';
+import { criar } from './motor.js'; import { montar, atualizar } from './hud.js'; import { DURACAO, PLANOS } from './roteiro.js'; import { pronta } from './fisica.js';
 const $ = s => document.querySelector(s), RENDER = new URLSearchParams(location.search).has('render'); montar($('#hud'));
-let M; const pinta = t => atualizar(t, M.quadro(Math.min(t, DURACAO - .001)));
-function ajusta() { const e = Math.min(innerWidth / 1280, innerHeight / 720); $('#palco').style.transform = `scale(${e})`; if (M && !RENDER) { M.tamanho(1280, 720, Math.min(1.75, Math.max(.6, e * devicePixelRatio)) * q); if (!tocando) pinta(tempo); } }
+let M; const pinta = t => atualizar(t, M.quadro(Math.min(t, DURACAO - .001), RENDER ? window.SUBQ || 4 : 1));
+function ajusta() { const e = Math.min(innerWidth / 1280, innerHeight / 720); $('#palco').style.transform = `scale(${e})`; if (M && !RENDER) { M.tamanho(Math.round(1280 * q / 16) * 16, Math.round(720 * q / 9) * 9); if (!tocando) pinta(tempo); } }
 let tocando = false, tempo = 0, q = 1;
 (async () => {
   await Promise.all(['400 40px "Bowlby One"', '600 20px "Barlow Condensed"', '700 20px "Barlow Condensed"'].map(f => document.fonts.load(f, 'Ãã'))); await new Promise(r => setTimeout(r, 60));
-  M = criar($('#cena'), 1280, 720, 1); window.pinta = pinta; window.PLANOS = PLANOS.map(p => ({ id: p.id, t0: p.t0, dur: p.dur })); window.DURACAO = DURACAO; window.M = M;
+  await pronta; const q0 = new URLSearchParams(location.search); M = criar($('#cena'), +(q0.get('w') || 1280), +(q0.get('h') || 720)); window.pinta = pinta; window.PLANOS = PLANOS.map(p => ({ id: p.id, t0: p.t0, dur: p.dur })); window.DURACAO = DURACAO; window.M = M;
   if (RENDER) { $('#ui').remove(); ajusta(); window.pronto = true; return; }
   const a = $('#som'), ui = $('#ui'), pos = $('#pos'), rel = $('#rel'); pos.max = DURACAO; ajusta(); addEventListener('resize', ajusta); pinta(3.2); $('#carregando').hidden = true; $('#play').hidden = false;
   const f2 = x => (x / 60 | 0) + ':' + String(x % 60 | 0).padStart(2, '0'), ic = () => { $('#pp').innerHTML = tocando ? '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg>'; $('#pp').setAttribute('aria-label', tocando ? 'Pausar' : 'Tocar'); };

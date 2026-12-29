@@ -1,0 +1,3 @@
+// procura saltos de movimento em todos os planos
+import { createRequire } from 'module'; const { chromium } = createRequire('/opt/node22/lib/node_modules/')('playwright'); const url = 'file://' + process.cwd() + '/dist/index.html?render&w=320&h=180';
+let n = 0, tot = 44; await Promise.all([0, 1, 2, 3].map(async () => { const b = await chromium.launch(), p = await b.newPage(); p.on('pageerror', e => console.log('ERRO', e.stack.slice(0, 300))); await p.goto(url); await p.waitForFunction('window.pronto', null, { timeout: 150000 }); while (n < tot) { const i = n++, r = await p.evaluate(i => M.audita(i), i); if (r.length) console.log(r.length, r.slice(0, 9).join(' | ')); } await b.close(); }));

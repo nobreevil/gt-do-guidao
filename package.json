@@ -9,6 +9,14 @@
     "audio": "node tools/linha-do-tempo.mjs && python3 tools/trilha.py",
     "render": "node tools/render.mjs"
   },
-  "dependencies": { "three": "0.180.0" },
-  "devDependencies": { "esbuild": "^0.25.0", "@fontsource/bowlby-one": "^5.0.0", "@fontsource/barlow-condensed": "^5.0.0" }
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "meshoptimizer": "^1.3.0",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@fontsource/barlow-condensed": "^5.0.0",
+    "@fontsource/bowlby-one": "^5.0.0",
+    "esbuild": "^0.25.0"
+  }
 }
