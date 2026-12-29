@@ -45,7 +45,7 @@ function parts(o, j) {
     } else torso.push(ell([sh[0] - s * .055, sh[1] - .005, 0], [.045, .055, .06], { b: 'chest', k: .05 }));
     if (!sl) arms.push(ell([sh[0] - s * .01, sh[1] - .005, 0], [.066 * T, .062 * T, .062 * T], { b: 'sh' + K, k: .04 }));
     arms.push(
-      cap(sh, el, .053 * T, .042 * T, { b: 'sh' + K, k: .03 }), ell(mid(sh, el, .5).map((v, i) => i === 2 ? .012 : v), [.05 * T, .06 * T, .052 * T], { b: 'sh' + K, k: .05 }),
+      cap(sh, el, (sl > 0 && sl < 1 ? .046 : .053) * T, .042 * T, { b: 'sh' + K, k: .03 }), ell(mid(sh, el, .5).map((v, i) => i === 2 ? .012 : v), sl > 0 && sl < 1 ? [.036 * T, .05 * T, .036 * T] : [.05 * T, .06 * T, .052 * T], { b: 'sh' + K, k: sl > 0 && sl < 1 ? .02 : .05 }),
       cap(el, ha, .043 * T, .030 * T, { b: 'el' + K, k: .03 }));
     // mãos
     const d = [s * S, -S, 0], hp = (u, v, w) => [ha[0] + d[0] * u + s * S * v, ha[1] + d[1] * u + S * v, w], hs = 1.02 + .2 * T;
