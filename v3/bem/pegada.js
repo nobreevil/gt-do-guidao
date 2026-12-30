@@ -8,6 +8,7 @@ const bola = (r, x = -.100, z = 0, fundo = .018) => ({ c: [x, -fundo - r, z], d:
 const caixa = (w, h, t, c, polegar = 1) => ({ c, polegar, d: p => { const a = Math.abs(p.x - c[0]) - w / 2, b = Math.abs(p.y - c[1]) - t / 2, e = Math.abs(p.z - c[2]) - h / 2; return Math.hypot(Math.max(a, 0), Math.max(b, 0), Math.max(e, 0)) + Math.min(0, Math.max(a, b, e)); } });
 export const FORMA = {
   celular: caixa(.072, .148, .011, [-.112, -.031, .036]), notas: caixa(.068, .15, .012, [-.128, -.028, .030]), envelope: caixa(.11, .22, .034, [-.118, -.040, .03]), caixinha: caixa(.062, .062, .034, [-.098, -.036, 0], .1), prato: caixa(.16, .16, .03, [-.12, -.036, .03], .2),
+  carteira: caixa(.088, .125, .012, [-.118, -.031, .030]), album: caixa(.18, .26, .02, [-.13, -.036, .02], .4), cigarro: { ...cil(.006, -.13), fino: .8 }, bola: bola(.11),
   pedra: bola(.058), copo: cil(.031, -.100, .055), remedio: cil(.025, -.108, .035), garrafa: cil(.030, -.102, .12), cassetete: { ...cil(.0165), fino: .85 }, cabo: { ...cil(.021, -.100), fino: .7 }, guarda: cil(.027, -.108), volante: { ...cil(.019, -.112), fino: .75 }, alca: { ...cil(.012, -.12), fino: .85 }, pulso: cil(.031, -.104), braco: cil(.043, -.106), punhal: { ...cil(.014), fino: .85 },
 };
 // ---- dedos: cada junta fecha até a casca, da base para a ponta

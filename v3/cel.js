@@ -17,14 +17,21 @@ void RE_Direct_Toon(const in IncidentLight directLight, const in vec3 geometryPo
 void RE_IndirectDiffuse_Toon(const in vec3 irradiance, const in vec3 geometryPosition, const in vec3 geometryNormal, const in vec3 geometryViewDir, const in vec3 geometryClearcoatNormal, const in ToonMaterial material, inout ReflectedLight reflectedLight){ reflectedLight.indirectDiffuse += irradiance * BRDF_Lambert(material.diffuseColor); }
 #define RE_Direct RE_Direct_Toon
 #define RE_IndirectDiffuse RE_IndirectDiffuse_Toon`;
-export function cel({ map = null, color = '#fff', cut = false, spec = 0, corte = .08, rim = 1, dupla = false, emissive, vertexColors = false, satura = 1.12, puxa = null, rosto = 0 } = {}) {
+// cabelo: mechas desenhadas descendo do alto da cabeça e um arco de brilho em zigue-zague (uFio = centro da cabeça em repouso)
+const FIO = `
+ { vec3 p = vFio - uFio; float r = length(p.xz), a = atan(p.x, p.z + .015), y = p.y, q = a * 23. + 1.7 * sin(a * 6.) + .9 * sin(y * 26. + a * 4.) + .35 * sin(y * 90. + a * 9.), w = fwidth(q), k = smoothstep(.012, .045, r) * (1. - smoothstep(.9, 2.6, w));
+   float e = smoothstep(.70 - w * .5, .78 + w * .5, sin(q)), f = smoothstep(.80 - w * .5, .88 + w * .5, sin(q * .53 + 2.));
+   float el = atan(y, r), z = .10 * sin(q) + .05 * sin(a * 11.), b = smoothstep(.02, .035, .115 - abs(el - .78 - z)) * smoothstep(-.35, .25, sin(q * .5 + 1.));
+   vec3 c = diffuseColor.rgb; c *= 1. - .34 * e * k; c += (c * .28 + .012) * f * k; c += (c * .75 + .045) * b * smoothstep(.02, .05, r); diffuseColor.rgb = c; }`;
+export function cel({ map = null, color = '#fff', cut = false, spec = 0, corte = .08, rim = 1, dupla = false, emissive, vertexColors = false, satura = 1.12, puxa = null, rosto = 0, fio = null } = {}) {
   const m = new THREE.MeshToonMaterial({ map, color, alphaTest: cut ? .42 : 0, side: dupla || cut ? THREE.DoubleSide : THREE.FrontSide, vertexColors }); if (emissive) { m.emissive = new THREE.Color(emissive); }
   m.onBeforeCompile = s => { s.uniforms.uRim = G.rim; s.uniforms.uRimD = G.rimD; s.uniforms.uCheia = G.cheia; if (puxa) { Object.assign(s.uniforms, puxa); s.vertexShader = PV + s.vertexShader.replace('#include <skinning_vertex>', PUXA); s.fragmentShader = PF + s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb *= 1. - .5 * max(vinco(vPa, pg[0].w, pd[0]), vinco(vPb, pg[1].w, pd[1]));'); }
     s.fragmentShader = 'uniform vec3 uRim, uRimD, uCheia;\n' + s.fragmentShader.replace('#include <lights_toon_pars_fragment>', LUZ.replaceAll('CORTE', corte.toFixed(3)))
       .replace('#include <lights_toon_fragment>', `ToonMaterial material; material.diffuseColor = diffuseColor.rgb; material.spec = ${spec.toFixed(2)};`)
-      .replace('#include <map_fragment>', `#include <map_fragment>\n { float l = dot(diffuseColor.rgb, vec3(.3,.59,.11)); diffuseColor.rgb = max(mix(vec3(l), diffuseColor.rgb, ${satura.toFixed(2)}), 0.); }`)
+      .replace('#include <map_fragment>', `#include <map_fragment>\n { float l = dot(diffuseColor.rgb, vec3(.3,.59,.11)); diffuseColor.rgb = max(mix(vec3(l), diffuseColor.rgb, ${satura.toFixed(2)}), 0.); }${fio ? FIO : ''}`)
       .replace('#include <opaque_fragment>', `${rosto ? '{ float q = smoothstep(.15, .35, dot(normal, normalize(vViewPosition))); vec3 sat = diffuseColor.rgb * mix(vec3(1.), diffuseColor.rgb / max(max(diffuseColor.r, max(diffuseColor.g, diffuseColor.b)), .001), .35); vec3 al = sat * uCheia * (.55 + .45 * q); outgoingLight = mix(outgoingLight, max(outgoingLight, al), step(.001, uCheia.r)); }' : ''}{ vec3 V = normalize(vViewPosition); float f = 1. - max(dot(normal, V), 0.); float lado = dot(normal, normalize((viewMatrix * vec4(uRimD, 0.)).xyz)); outgoingLight += uRim * (diffuseColor.rgb * .75 + .10) * smoothstep(.56, .60, f + lado * .22 - .06) * smoothstep(.05, .2, lado) * ${rim.toFixed(2)}; }\n#include <opaque_fragment>`); };
-  m.customProgramCacheKey = () => ['cel', spec, corte, rim, satura, cut, !!puxa, rosto].join(); return m;
+  if (fio) { const b = m.onBeforeCompile; m.onBeforeCompile = s => { b(s); s.uniforms.uFio = { value: fio }; s.vertexShader = 'varying vec3 vFio;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vFio = position;'); s.fragmentShader = 'uniform vec3 uFio; varying vec3 vFio;\n' + s.fragmentShader; }; }
+  m.customProgramCacheKey = () => ['cel', spec, corte, rim, satura, cut, !!puxa, rosto, !!fio].join(); return m;
 }
 export function traco({ map = null, cut = false, cor = '#0b0713', w = 1.5, fixo = false, puxa = null, fundo = 0 } = {}) {
   const m = new THREE.MeshBasicMaterial({ color: cor, map: cut ? map : null, alphaTest: cut ? .5 : 0, side: THREE.BackSide });

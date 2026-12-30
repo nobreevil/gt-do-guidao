@@ -57,7 +57,7 @@ N = dict(
  arthur_op=A_(itens=CA + OP, colete='#20222a', cinto='#101014'),
  arthur_gat=A_(itens=CA + PM_, colete='#1f2a45', cinto='#15141a'),
  mae2=dict(pele_de='mae', body=B(0, 58, .4, .52, .55), alt=1.58, cab=1.13, mao=1., pele='#9c6644', olho='brown', face=dict(noseWidth=.4, eyeSize=.35, lips=.3, cheekbones=.4, chinWidth=-.2), x={'head/head-round': .4, 'eyes/l-eye-bag-incr': .5, 'eyes/r-eye-bag-incr': .5},
-   itens=[('patroa', 'toigo_inverted_bob', '#8f8580'), ('mae', 'eyebrow006', '#4a3a34'), ('moca', 'toigo_shift_dress', '#4f86a8'), ('mae', 'shoes01', '#8a4a30')]),
+   itens=[('mae', 'toigo_curled_under_bob', '#7d6f66'), ('mae', 'eyebrow006', '#4a3a34'), ('moca', 'toigo_shift_dress', '#4f86a8'), ('fernanda', 'shoes05', '#e6d3b8')]),
  juliana=J_(itens=CJ + [('patroa', 'joepal_crude_t-shirt_female', '#cf9a3c'), ('beto', 'toigo_wool_pants', '#5b7fa8'), ('fernanda', 'shoes05', '#f0ece2')]),
  juliana_g=J_(itens=CJ + [('moca', 'toigo_shift_dress', '#3f8f7f'), ('fernanda', 'shoes05', '#f0ece2')], x={'head/head-oval': .6, 'stomach/stomach-pregnant-incr': 1.5}),
  yuri=Y_(itens=CY + PM_, colete='#1f2a45', cinto='#15141a'),
@@ -82,4 +82,22 @@ N.update(
  ladrao2=dict(N['ladrao'], alt=1.79, pele='#7d4d33', body=B(1, 26, .5, .35, .7), itens=[('corre5', 'eyebrow005', '#120d0b'), ('corre4', 'elvs_crude_t-shirt_male', '#8a3a2a'), ('pm', 'cortu_cargo_pants', '#5a5644'), ('beto', 'shoes05', '#d8d2c4')]),
  dama=dict(N['esposa'], pele='#cf9a78', body=B(0, 35, .5, .5, .15), alt=1.68, itens=[('patroa', 'toigo_inverted_bob', '#b0402a'), ('moca', 'eyebrow007', '#3a2015'), ('moca', 'toigo_shift_dress', '#b02a3a'), ('fernanda', 'shoes05', '#2a2a2e')]),
  filha=dict(N['esposa'], pele='#a86c4a', body=B(0, 12, .4, .35, .4), alt=1.06, cab=1.42, face=dict(eyeSize=.9, lips=.2, noseSize=-.4, chinWidth=-.4), itens=[('povo2', 'bob01', '#7a2e16'), ('moca', 'eyebrow007', '#5a2412'), ('moca', 'toigo_shift_dress', '#e8b83a'), ('fernanda', 'shoes05', '#f0ece2')]),
+)
+# ---- figurantes do roteiro fiel (rua, faculdade, repartição): rostos e roupas próprios
+CS = 'elvs_crude_t-shirt_male'; JF = 'joepal_crude_t-shirt_female'
+N.update(
+ gata1=dict(N['esposa'], pele='#e2ab86', body=B(0, 24, .5, .42, .05), alt=1.70, cab=1.11, face=dict(eyeSize=.7, lips=.6, noseSize=-.3, cheekbones=.5), itens=[('patroa', 'toigo_inverted_bob', '#c79a4a'), ('caroline', 'eyebrow006', '#7a5a30'), ('patroa', JF, '#2f8f7a'), ('patroa', 'cortu_jeans_shorts', '#5f86b0'), ('patroa', 'shoes05', '#f0ece2')]),
+ gata2=dict(N['esposa'], pele='#7a4a32', body=B(0, 26, .55, .5, .85), alt=1.68, cab=1.11, face=dict(eyeSize=.6, lips=.8, noseWidth=.3), itens=[('corre2', 'afro01', '#1a1210'), ('moca', 'eyebrow007', '#120d0b'), ('moca', 'toigo_shift_dress', '#d8a02a'), ('fernanda', 'shoes05', '#f0ece2')]),
+ renan=dict(pele_de='beto', body=B(1, 23, .35, .3, .0), alt=1.80, cab=1.11, mao=1.05, pele='#e3b292', olho='blue', face=dict(noseLength=.4, chinWidth=-.2, headLength=.35, eyeSize=.2), x={}, itens=[('beto', 'short02', '#8a6238'), ('beto', 'eyebrow003', '#5a4028'), ('corre1', 'beard_goatee', '#7a5630'), ('corre4', CS, '#7f9a4a'), ('corre4', 'toigo_harem_pants', '#c8b48a'), ('corre4', 'shoes05', '#8a5a34')]),
+ encarregado=dict(pele_de='pai', body=B(1, 47, .5, .8, .75), alt=1.75, cab=1.12, mao=1.08, pele='#6e4530', olho='brown', face=dict(noseWidth=.6, headWidth=.4, eyeSize=.3, chinWidth=.4), x={'stomach/stomach-pregnant-incr': .6, 'neck/neck-double-incr': .6}, itens=[('corre5', 'eyebrow005', '#2a2220'), ('chefe', 'spamrakuen_sagerfrogs_glasses_01', '#3a2a20')] + PM_, cinto='#15141a'),
+ vizinho=dict(pele_de='pai', body=B(1, 61, .4, .5, .35), alt=1.69, cab=1.12, mao=1.06, pele='#b07c56', olho='brown', face=dict(noseSize=.7, earSize=.6, headLength=.3), x={'neck/neck-double-incr': .3}, itens=[('pai', 'short04', '#b8b2aa'), ('pai', 'eyebrow002', '#8a847c'), ('corre4', CS, '#d8c84a'), ('beto', 'toigo_wool_pants', '#6a5a48'), ('beto', 'shoes05', '#5a4a3c')]),
+ rua1=dict(pele_de='corre5', body=B(1, 34, .5, .6, .5), alt=1.76, cab=1.10, mao=1.05, pele='#94603f', olho='brown', face=dict(noseWidth=.4, headWidth=.2), x={'stomach/stomach-pregnant-incr': .4}, itens=[('corre5', 'short03', '#17110f'), ('corre5', 'eyebrow005', '#120d0b'), ('corre4', CS, '#3f7fb0'), ('beto', 'toigo_wool_pants', '#4a4a44'), ('beto', 'shoes05', '#d8d2c4')]),
+ rua2=dict(pele_de='mae', body=B(0, 46, .4, .7, .4), alt=1.61, cab=1.12, mao=1., pele='#b57c58', olho='brown', face=dict(noseWidth=.3, cheekbones=.4), x={}, itens=[('mae', 'toigo_curled_under_bob', '#2a1812'), ('mae', 'eyebrow006', '#2a1812'), ('patroa', JF, '#d8663a'), ('beto', 'toigo_wool_pants', '#3a4a5c'), ('mae', 'shoes01', '#3a2a24')]),
+ rua3=dict(pele_de='corre2', body=B(1, 19, .4, .25, .9), alt=1.77, cab=1.12, mao=1.06, pele='#5e3a28', olho='brown', face=dict(lips=.5, eyeSize=.4), x={}, itens=[('nene', 'short01', '#120d0b'), ('corre2', 'eyebrow005', '#120d0b'), ('corre4', CS, '#e8dcc0'), ('pm', 'cortu_cargo_pants', '#7a6a4c'), ('corre4', 'shoes05', '#c23a2a')]),
+)
+ESC = [('corre4', CS, '#f2efe6'), ('beto', 'toigo_wool_pants', '#2f4a80'), ('fernanda', 'shoes05', '#2a2a2e')]
+N.update(
+ arthur_kid=A_(pele_de='nene', body=B(1, 12, .4, .32, .38, .08), alt=1.42, cab=1.28, face=dict(noseWidth=.3, eyeSize=.9, lips=.3, headLength=.1), x={}, itens=[('nene', 'short01', '#17110f'), ('corre5', 'eyebrow005', '#140d0a')] + ESC),
+ menino=dict(N['moleque'], body=B(1, 11, .35, .3, .75), alt=1.32, cab=1.32, itens=N['moleque']['itens'][:2] + ESC),
+ menina=dict(N['filha'], pele='#c98f6a', body=B(0, 12, .4, .35, .15), alt=1.36, cab=1.28, itens=[('povo2', 'bob01', '#3a2015'), ('moca', 'eyebrow007', '#2a1812')] + ESC),
 )
