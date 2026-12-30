@@ -131,6 +131,8 @@ Feito em pé (1080×1920), em 10 partes, com elenco, cenários e som próprios. 
 | `folha.mjs`, `cartoes.mjs` | Folha de contato dos planos e dos ganchos |
 | `faz.sh` | Faz tudo: som, quadros, filme inteiro e 10 partes |
 
+**Versão deitada (16:9):** `LARGO=1` na frente das ferramentas (`folha.mjs`, `todos.mjs`, `rende.mjs`). As cenas, o som e os tempos são os mesmos; `deitado.js` refaz a câmera (acerto por plano na tabela `AJ`) e `hud.css` tem o painel em `.largo`. `todos.mjs` abre todos os planos em miniatura e acusa erro: rode antes de todo render. Para continuar um render que caiu: `CONTINUA=1`.
+
 Sem `d`, o plano dura até a fala acabar (`sobra` acrescenta). As ferramentas da parte 5 funcionam com `FILME=bem` na frente. `python3 v3/lista.py` lê a saída igual.
 
 ## 4. Como fazer um vídeo novo
