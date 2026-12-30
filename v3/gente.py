@@ -63,6 +63,32 @@ E = dict(
    itens=['short04', 'eyebrow003', 'male_casualsuit05', 'shoes04'], barba=.85, cor=dict(short04='#1a1512', eyebrow003='#120d0b', male_casualsuit05=None, shoes04=None)),
  moca=dict(body=B(0, 29, .5, .5, .95), alt=1.70, cab=1.12, mao=1., pele='#8a5438', olho='brown', face=dict(lips=.6, eyeSize=.7), x={},
    itens=['toigo_inverted_bob_with_bangs', 'eyebrow007', 'toigo_shift_dress', 'toigo_ankle_boots_female'], cor=dict(toigo_inverted_bob_with_bangs='#2a1a4a', eyebrow007='#120d0b', toigo_shift_dress='#7a2fd0', toigo_ankle_boots_female=None), make=('#d8a23a', .6, '#a81e3c', .9)),
+ pai=dict(body=B(1, 52, .5, .75, .15), alt=1.74, cab=1.12, mao=1.08, pele='#d39c78', olho='brown', face=dict(noseSize=.6, earSize=.6, chinWidth=.4, headWidth=.2), x={'stomach/stomach-pregnant-incr': .8, 'neck/neck-double-incr': .5},
+   itens=['short04', 'eyebrow002', 'male_casualsuit02', 'shoes04'], barba=.35, cor=dict(short04='#77706c', eyebrow002='#3a302c', male_casualsuit02=None, shoes04=None)),
+ mae=dict(body=B(0, 49, .4, .7, .15), alt=1.60, cab=1.13, mao=1., pele='#dba884', olho='brown', face=dict(chinWidth=-.5, chinProminent=-.3, eyeSize=.4, noseSize=.2, cheekbones=.4), x={'stomach/stomach-pregnant-incr': .2},
+   itens=['toigo_curled_under_bob', 'eyebrow006', 'female_casualsuit01', 'shoes01'], cor=dict(toigo_curled_under_bob='#5a3020', eyebrow006='#3a2015', female_casualsuit01=None, shoes01=None), make=('#8a5a6c', .2, '#b8505a', .5)),
+ loira=dict(body=B(0, 43, .5, .45, 0), alt=1.70, cab=1.10, mao=1., pele='#e6b08c', olho='blue', face=dict(chinWidth=-.5, chinProminent=-.3, eyeSize=.6, lips=.7, noseSize=-.3, cheekbones=.6), x={},
+   itens=['toigo_curled_under_bob', 'eyebrow007', 'female_elegantsuit01', 'toigo_ankle_boots_female'], cor=dict(toigo_curled_under_bob='#ecc878', eyebrow007='#8a6636', female_elegantsuit01=None, toigo_ankle_boots_female=None), make=('#5a6a9c', .6, '#c0203c', .95)),
+ amiga1=dict(body=B(0, 26, .5, .42, .2), alt=1.68, cab=1.12, mao=1., pele='#c98d66', olho='brown', face=dict(chinWidth=-.5, chinProminent=-.3, eyeSize=.8, lips=.7, noseSize=-.2), x={},
+   itens=['toigo_curled_under_bob_with_bangs', 'eyebrow006', 'toigo_cut_out_dress', 'toigo_ankle_boots_female'], cor=dict(toigo_curled_under_bob_with_bangs='#2a1814', eyebrow006='#1a100c', toigo_cut_out_dress='#1fa5b8', toigo_ankle_boots_female=None), make=('#1f8f9c', .7, '#d8305a', .9)),
+ amiga2=dict(body=B(0, 27, .5, .45, .35), alt=1.66, cab=1.12, mao=1., pele='#b8794f', olho='brownlight', face=dict(chinWidth=-.5, chinProminent=-.3, eyeSize=.8, lips=.6, cheekbones=.5), x={},
+   itens=['toigo_blunt_bob_with_bangs', 'eyebrow010', 'toigo_strapless_ruffle_top_dress', 'toigo_ankle_boots_female'], cor=dict(toigo_blunt_bob_with_bangs='#8a2f1c', eyebrow010='#2a1310', toigo_strapless_ruffle_top_dress='#e8a020', toigo_ankle_boots_female=None), make=('#c05a20', .6, '#a81e3c', .9)),
+ chefe=dict(body=B(1, 38, .75, .5, .25), alt=1.56, cab=1.15, mao=1.12, pele='#bd8258', olho='brown', face=dict(noseSize=.5, chinWidth=.6, headWidth=.5), x={'stomach/stomach-pregnant-incr': .35},
+   itens=['eyebrow002', 'spamrakuen_sagerfrogs_glasses_01', 'beard_goatee', 'cortu_cargo_pants', 'shoes05'], barba=.5, cor=dict(eyebrow002='#120d0b', spamrakuen_sagerfrogs_glasses_01='#15121a', beard_goatee='#120d0b', cortu_cargo_pants='#2b2b38', shoes05='#f0f0f0'), bandana='#c21f35', corrente='#ffc53a'),
+ patroa=dict(body=B(0, 36, .5, 1., .8), alt=1.66, cab=1.10, mao=1.08, pele='#7a4a32', olho='brown', face=dict(chinWidth=-.5, chinProminent=-.3, lips=.6, noseWidth=.4, headWidth=.4), x={'stomach/stomach-pregnant-incr': .6, 'buttocks/buttocks-volume-incr': .6, 'head/head-fat-incr': .5, 'neck/neck-double-incr': .6},
+   itens=['toigo_inverted_bob', 'eyebrow002', 'joepal_crude_t-shirt_female', 'cortu_jeans_shorts', 'shoes05'], cor={'toigo_inverted_bob': '#1a1012', 'eyebrow002': '#120d0b', 'joepal_crude_t-shirt_female': '#e85a8a', 'cortu_jeans_shorts': '#3a4a70', 'shoes05': '#dddddd'}),
+ nene=dict(idade=.09, body=B(.8, 25, .5, .6, .7), alt=.92, cab=1.0, mao=1., pele='#8a5a40', olho='brown', face=dict(eyeSize=.5), x={},
+   itens=['short01', 'eyebrow003', 'elvs_crude_t-shirt_male', 'toigo_harem_pants', 'shoes05'], cor={'short01': '#1a1210', 'eyebrow003': '#120d0b', 'elvs_crude_t-shirt_male': '#f2c230', 'toigo_harem_pants': '#3a6ac2', 'shoes05': '#e23a3a'}),
+ pm=dict(body=B(1, 41, .75, .7, .3), alt=1.82, cab=1.08, mao=1.1, pele='#b87f5a', olho='brown', face=dict(chinWidth=.9, noseSize=.4, headWidth=.3), x={'torso/torso-scale-horiz-incr': .5, 'stomach/stomach-pregnant-incr': .4},
+   itens=['short04', 'eyebrow002', 'rehmanpolanski_moustache_viking', 'namuhekam_male_polo_shirt', 'cortu_cargo_pants', 'shoes03'], barba=.2, cor=dict(short04='#1a1512', eyebrow002='#120d0b', rehmanpolanski_moustache_viking='#1a1210', namuhekam_male_polo_shirt='#8a94a8', cortu_cargo_pants='#2c3a5c', shoes03='#141318'), bone='#1c2744'),
+ corre4=dict(body=B(1, 24, .6, .45, .5), alt=1.77, cab=1.09, mao=1.1, pele='#94603f', olho='brown', face=dict(noseWidth=.4, headLength=.3), x={},
+   itens=['eyebrow003', 'elvs_crude_t-shirt_male', 'toigo_harem_pants', 'shoes05'], barba=.4, cor={'eyebrow003': '#120d0b', 'elvs_crude_t-shirt_male': '#e8b020', 'toigo_harem_pants': '#24242e', 'shoes05': '#f0f0f0'}, bone='#23232e', corrente='#dfe6ee'),
+ corre5=dict(body=B(1, 28, .8, .6, .05), alt=1.83, cab=1.08, mao=1.1, pele='#d8a580', olho='brown', face=dict(noseSize=.6, chinWidth=.6, headWidth=.3), x={'torso/torso-scale-horiz-incr': .4},
+   itens=['short03', 'eyebrow005', 'male_casualsuit01', 'shoes06'], barba=.6, cor=dict(short03='#c8a050', eyebrow005='#6a4a20', male_casualsuit01=None, shoes06=None), corrente='#dfe6ee'),
+ povo1=dict(body=B(1, 25, .6, .4, .2), alt=1.78, cab=1.10, mao=1.05, pele='#cf9670', olho='brown', face=dict(noseSize=.3, earSize=.4), x={},
+   itens=['cortu_short_messy_hair', 'eyebrow003', 'visor_band', 'cortu_cargo_pants', 'shoes05'], cor=dict(cortu_short_messy_hair='#3fbf5a', eyebrow003='#1a1210', visor_band='#ff3f9a', cortu_cargo_pants='#4a3a6a', shoes05='#e8e8e8'), corrente='#6fe0ff'),
+ povo2=dict(body=B(0, 26, .5, .5, .4), alt=1.67, cab=1.12, mao=1., pele='#b0744e', olho='brown', face=dict(chinWidth=-.5, chinProminent=-.3, eyeSize=.6, lips=.5), x={},
+   itens=['bob01', 'eyebrow010', 'toigo_camisole_top', 'toigo_tiered_mini_skirt', 'toigo_ankle_boots_female'], cor=dict(bob01='#3f5ae0', eyebrow010='#1a100c', toigo_camisole_top='#e8408a', toigo_tiered_mini_skirt='#2a2440', toigo_ankle_boots_female=None), make=('#e0409a', .8, '#8a1e6c', .9)),
 )
 SEMPRE = ['low-poly', 'teeth_front', 'tongue01']
 
@@ -74,7 +100,7 @@ def constroi(nome):
         o, n, t = L[k][:3]; raw = np.frombuffer(b, np.uint8, n * np.dtype(T[t]).itemsize, o)
         if len(L[k]) > 3 and L[k][3] == 'planes': r = np.empty(n * 2, np.uint8); r[0::2] = raw[:n]; r[1::2] = raw[n:]; raw = r
         rd[k] = np.frombuffer(raw.tobytes(), T[t]).reshape(-1, 4)
-    J, W = rd['joints'], rd['weights']; N = bi['vertexCount']; P = bd['positions'].reshape(-1, 3).astype(np.float64).copy(); q = mi['quant']; by = R['body']
+    J, W = rd['joints'], rd['weights']; N = bi['vertexCount']; P = bd['positions'].reshape(-1, 3).astype(np.float64).copy(); q = mi['quant']; by = R['body']; by['age'] = R.get('idade', by['age'])
     c = {k: comp(M, k, by[k]) for k in ('gender', 'age', 'muscle', 'weight')}; pilha = []
     for r, rw in by['race'].items():
         for a, aw in c['age']:
