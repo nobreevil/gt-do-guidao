@@ -1,6 +1,6 @@
 # Manual do projeto "Só Vim de Carona"
 
-Leia inteiro antes de mexer. Serve para qualquer IA ou pessoa que for consertar este filme ou fazer um vídeo novo com o mesmo motor. Tudo aqui saiu de erro cometido, reclamação do dono do projeto ou conferência feita.
+Leia inteiro antes de mexer e abra as imagens de `v3/referencia/`. Serve para qualquer IA ou pessoa que for consertar este filme ou fazer um vídeo novo com o mesmo motor. Tudo aqui saiu de erro cometido, reclamação do dono do projeto ou conferência feita.
 
 **O que é:** curta 3D em cel shading, caricato, com painel de jogo de mundo aberto (estrelas, dinheiro, hora, vida). Three.js desenhado em Chromium sem tela, quadro a quadro, e montado com ffmpeg. A versão atual é **`v3/`**. `src/`, `tools/` e `assets/` são a versão antiga: não use.
 
@@ -16,6 +16,41 @@ Leia inteiro antes de mexer. Serve para qualquer IA ou pessoa que for consertar 
 - Limites já combinados: sexo só sugerido, sem nudez, todos adultos; sem insulto racista; estupro não vira piada.
 - Vozes, músicas e efeitos novos gastam créditos do ElevenLabs. Para este filme foi autorizado. Em projeto novo, perguntar antes e dizer o custo.
 - Ser honesto na entrega: dizer o que foi conferido e o que não foi. Conferir por imagens paradas não é assistir ao vídeo.
+
+## 1.1 Estilo visual e de animação
+
+**Abra as imagens antes de criar qualquer coisa.** Elas são o padrão a seguir: `v3/referencia/estilo.jpg` (visual e enquadramento), `v3/referencia/movimento.jpg` (preparação, contato e reação de um chute; agarrão na gola) e `v3/referencia/shorts.jpg` (partes em pé e capas).
+
+**A ideia:** desenho adulto caricato com cara de jogo de crime em mundo aberto, noite brasileira, humor seco. Precisa parecer produção profissional: a animação sozinha tem de prender quem assiste.
+
+**Visual**
+- 3D com **cel shading**: luz em degraus, corte seco entre luz e sombra. Nada de degradê suave, plástico ou realismo. Usar sempre os materiais `cel` e `traco` de `cel.js`.
+- **Contorno** escuro (`#0b0713`), fino e constante, mais leve ao longe.
+- **Sombra colorida, nunca preta:** luz principal quente (`#ffe0b8`), ambiente roxo (`#8a74d8`) e contra-luz rosa na silhueta (`#ff6fc8`).
+- **Cores chapadas e saturadas.** Céu roxo com horizonte rosa; laranja, verde-azulado e vermelho nos cenários; amarelo `#ffc21f` só para destaque. Cada lugar tem cor própria: quarto azul, tenda do chefe vermelha, rave rosa e roxa, hospital claro.
+- **Pessoas** com proporção de gente e corpos bem diferentes entre si (magro, enorme, gorda, velho), rosto expressivo e roupa com textura. O exagero vem do tamanho, da pose e da expressão, não de cabeça de boneco.
+- **Cada personagem se reconhece pela cor:** Beto de polo verde-azulada; Guidão de boné vermelho, camiseta branca e corrente; Caroline loira de vestido vermelho; Fernanda de cabelo vinho e oncinha. Não trocar no meio do filme.
+- Cenário simples e legível, com detalhe brasileiro (muro de bloco, grade, casa de tijolo, banheiro químico, cartaz). Nenhum fundo vazio.
+
+**Painel e texto**
+- Canto de cima à direita, nesta ordem: hora, 5 estrelas, dinheiro em verde, barra de vida. As estrelas sobem com o perigo e descem quando ele passa.
+- Títulos em Bowlby One, legenda em Barlow Condensed, sempre com contorno `#120912`. Nome de quem fala colorido; narração em creme, sem nome.
+- Não copiar logotipo, letra ou tela de jogo existente: é só o clima.
+
+**Movimento**
+- Base em movimento capturado de gente de verdade, com atuação por cima. Peso, antecipação, reação e acomodação em todo gesto. Ninguém congelado: quem escuta respira, olha e reage.
+- Braços e mãos são a prioridade do dono do projeto. Poucos gestos e claros, com motivo. Gesticular sem parar parece jogo de VR.
+- Ação forte: antecipação curta, contato nítido com `fx` (estrela amarela e branca), tremor de câmera, som no mesmo quadro e o corpo atingido cedendo.
+- Câmera lenta só em momento especial (`tempo`).
+
+**Câmera e ritmo**
+- 24 quadros por segundo, 1920×1080 ou 1080×1920. Lente normal, perto de 35° de abertura.
+- Planos de 2 a 6 segundos, média de 3,7. Cada plano mostra uma ação ou uma fala, e o corte leva a algo novo.
+- Variar: aberto para situar, médio para conversa, perto para emoção, de baixo para cima em quem ameaça. Rosto de quem fala sempre visível e longe da legenda e do painel.
+- Câmera quase parada, com leve balanço de mão. Movimento só com motivo.
+
+**Som e texto**
+- Narração em primeira pessoa, jeito de brasileiro contando história para amigo. Vozes com atuação, não leitura. Piada curta, com pausa antes da virada.
 
 ## 2. O que já deu errado e como fazer certo
 
@@ -51,6 +86,7 @@ Leia inteiro antes de mexer. Serve para qualquer IA ou pessoa que for consertar 
 | `filme.js` | Junta tudo; `window.pinta(t)` desenha qualquer instante |
 | `mixa.py`, `voz/falas.json` | Som; texto, duração, boca e trechos de "piii" (`pi`) |
 | `pe.js`, `serie.js`, `serie.json`, `serie.py` | Versão em pé |
+| `referencia/` | Imagens do padrão visual, de movimento e de Shorts |
 | `thumbs.mjs`, `faz_hq.sh`, `site/` | Capas e página de downloads |
 
 O código é denso, de linhas longas. Mantenha o estilo e edite por trecho exato.
@@ -65,6 +101,7 @@ Tudo é função do tempo. Nunca use aleatório nem estado entre quadros: o rend
 
 ## 4. Como fazer um vídeo novo
 
+0. **Ler as partes 1, 1.1 e 2 deste manual.** O vídeo novo segue o mesmo estilo e as mesmas exigências, salvo se o dono pedir outra coisa. Nome, elenco e cenários são próprios de cada história.
 1. **Ler a história toda** e listar cada acontecimento. Conferir no fim que nenhum sumiu. Avisar os limites antes.
 2. **Decidir nome, formato e duração.** Se for para Shorts, planejar em pé desde o começo.
 3. **Vozes primeiro.** A duração da fala manda na duração do plano. Modelo `eleven_v4`, direção entre colchetes, várias falas por geração separadas por `[long pause]`, uma tomada. Cortar com os tempos por palavra que a ferramenta devolve (modelo em `vozes2.py`) e marcar o "piii".

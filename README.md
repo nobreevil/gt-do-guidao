@@ -1,6 +1,8 @@
 # Só Vim de Carona
 
-**Vai mexer no projeto ou fazer um vídeo novo? Comece pelo [`AGENTS.md`](AGENTS.md):** regras, erros já cometidos, lista de revisão e passo a passo.
+**Vai mexer no projeto ou fazer um vídeo novo? Comece pelo [`AGENTS.md`](AGENTS.md):** regras, estilo visual e de animação, erros já cometidos, lista de revisão e passo a passo.
+
+![Estilo do filme](v3/referencia/estilo.jpg)
 
 Curta de animação 3D (7 min 17 s, 1080p, 24 qps) em cel shading, com relógio, dinheiro e estrelas de perigo na tela. A versão atual fica em `v3/`.
 
@@ -27,7 +29,7 @@ ffmpeg -framerate 24 -i build/lab/q/%05d.jpg -i build/lab/mix.wav -c:v libx264 -
 
 Corpos e roupas: MakeHuman (CC0). Movimento capturado: CMU Motion Capture Database. Vozes, música e efeitos: ElevenLabs.
 
-# Versão anterior (v2)
+# Versão anterior (v2): não usar, só histórico
 
 Curta de animação 3D estilizada (5 min), com simulação de movimento, física e iluminação de cinema, com visual de jogo de mundo aberto: relógio, dinheiro, radar, vida e cinco estrelas de perigo que sobem e descem com a história. Tudo é gerado por código: personagens, cenários, encenação, HUD, trilha e efeitos. As vozes são sintéticas (ElevenLabs).
 
