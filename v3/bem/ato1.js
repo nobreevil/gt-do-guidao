@@ -113,8 +113,8 @@ export const P3 = [
   u('l_sorri', { d: undefined, ate: 'e a gente' }),
   P('d_fecha', FN, { arthur_civ: SA({ r: [[0, RISO], [2.4, CARA]], olha: t => null, faz: (t, A, T) => { olha(A, wp(T[t < 2.3 ? 'juliana' : 'soldado'].osso.head), .85); naMesa(A, 'l', [-.34, .81, -.12]); } }), juliana: SJ({ r: [[0, RISO], [2.5, CARA]], faz: (t, A, T) => { olha(A, wp(T[t < 2.4 ? 'arthur_civ' : 'soldado'].osso.head), .85); naMesa(A, 'r', [.34, .81, .14]); ri(A, t, .7 * (1 - sv(2, 2.4, t))); } }), soldado: E(.0, -1.5, 0, { trilha: [anda([.05, -3.9], 0, .75), { ...pose('18_08', undefined, 0, 3), em: undefined, t: 2.1, mix: .4 }], r: SERIO, olha: [0, 1.2, 0], faz: (t, A) => { aponta(A, 'r', punho(A, 'l', 0).add(V(0, .05, 0)), 0); } }) }, fixa([-.1, 1.55, 3.7], [0, 1.08, -.5], 52, [-.1, 1.53, 3.5]), { hora: '21:50', sobra: .3 }),
   u('l_toda', { diz: ['d16'], sobra: .15, hora: '22:05' }),
-  u('l_tipo', { cam: ombro('juliana', 'arthur_civ', { lado: -1, fov: 40, tras: .62, x: .3 }), diz: ['d17'], sobra: .2 }),
+  u('l_tipo', { gente: { arthur_civ: { faz: (t, A) => noPeito(A, 'r', sv(.05, .7, t)) } }, cam: ombro('juliana', 'arthur_civ', { lado: -1, fov: 40, tras: .62, x: .3 }), diz: ['d17'], sobra: .2 }),
   u('l_toda', { id: 'd_isso', diz: ['d18'], sobra: .25, cam: rosto('juliana', { ang: .3, d: 1.2 }), gente: { juliana: { r: [[0, { ...AMOR, happy: .9 }]] } } }),
-  u('l_lugar', { diz: ['d19'], ate: 'Entrou', d: undefined }),
+  u('l_lugar', { gente: { juliana: { faz: (t, A, T) => { const w = sv(1.1, 1.9, t); curva(A, .16 * w); poeQuadril(A, -.13 * w, .03 * w, .0); abraca(A, T.arthur_civ, w, { cima: 0 }); gira(A.osso.head, dir(A.osso.head, 0, 0, 1), -.28 * w); } } }, diz: ['d19'], ate: 'Entrou', d: undefined }),
   u('l_taxi', { sobra: .8, hora: '22:15' }),
 ]; P3.flash = [['d_escola', 1.2], ['d_advert', 3.5], ['l_lugar', 2.2], ['d_ryco', 1.0]];
