@@ -207,6 +207,16 @@ Depois do render:
 - Som final em −14 LUFS.
 - **Página de downloads** (privada, do dono): `node v3/thumbs.mjs dist/capas` (capas), `bash v3/faz_hq.sh` (vídeos em duas passadas), `python3 v3/site/monta.py`. Títulos, descrições e tags ficam em `v3/site/index.html`. Limites: 32 MB por arquivo, 256 MB por versão da página e 1 GB de anexos. Por isso cada parte sobe inteira como anexo e o filme vai em pedaços. Depois de subir partes novas, trocar os endereços em `v3/site/anexos.json`. O dono pediu essa página: a regra do .mp4 no chat continua valendo para vídeo novo.
 
+## 7.1 App "Meus Vídeos" (`app/`)
+
+App de iPhone (página instalável pela opção "Adicionar à Tela de Início") com o resultado final de cada vídeo: capa, título, hashtags, descrição e tags por rede, postagem e agendamento.
+
+- **Vídeo novo sempre entra no app:** textos em `app/videos.js`, capas em `app/capas/` (`v3/bem/capas.mjs` serve de modelo) e o .mp4 como arquivo do release `videos` no GitHub, com o nome que está em `videos.js`. Depois, rodar o workflow "Publica o app". O site inteiro tem limite de 1 GB.
+- YouTube leva tudo; TikTok e Instagram só título e hashtags.
+- Postar e agendar passa pelo Buffer (`app/buffer.js`). Projeto próprio na API do YouTube deixa o vídeo preso no privado até a auditoria do Google, por isso não foi usado. O Buffer não aceita chamada direta de página: ela passa pela ponte `app/ponte` (Cloudflare Worker do dono).
+- O Buffer não envia capa nem tags. O envio de vídeo por endereço (`url`) sai da API dele em **14/04/2027**: antes disso, trocar por envio com `id`.
+- Nunca pôr a chave do Buffer no repositório, que é público.
+
 ## 8. Licenças
 
 Corpos e roupas: MakeHuman (CC0). Movimento: CMU Motion Capture Database. Vozes, música e efeitos: ElevenLabs. Manter o crédito no fim do vídeo ou na descrição. Conferir a licença antes de trazer qualquer material novo.
