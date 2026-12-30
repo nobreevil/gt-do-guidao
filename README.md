@@ -1,5 +1,7 @@
 # Só Vim de Carona
 
+**Vai mexer no projeto ou fazer um vídeo novo? Comece pelo [`AGENTS.md`](AGENTS.md):** regras, erros já cometidos, lista de revisão e passo a passo.
+
 Curta de animação 3D (7 min 17 s, 1080p, 24 qps) em cel shading, com relógio, dinheiro e estrelas de perigo na tela. A versão atual fica em `v3/`.
 
 ## Como gerar a versão atual
@@ -64,4 +66,4 @@ Gestos de conversa (`prosa`) usam braços gravados (CMU); os demais passam por u
 
 `v3/serie.json` divide o filme em 8 partes, com gancho, trechos e final de cada uma. `v3/pe.js` refaz o enquadramento em 9:16 em volta de quem importa e `v3/serie.js` desenha gancho, legenda curta e a chamada da próxima parte.
 
-`python3 v3/serie.py mix.wav pasta_vozes saida` monta o som, `node v3/rendes.mjs pasta [partes]` renderiza e `node v3/olhas.mjs folha.jpg 10 1:0-68:20` gera a folha de contato.
+`bash v3/faz_serie.sh` faz tudo (som, quadros e .mp4) e `node v3/olhas.mjs folha.jpg 10 1:0-68:20` gera a folha de contato.

@@ -1,0 +1,141 @@
+# Manual do projeto "Só Vim de Carona"
+
+Leia inteiro antes de mexer. Serve para qualquer IA ou pessoa que for consertar este filme ou fazer um vídeo novo com o mesmo motor. Tudo aqui saiu de erro cometido, reclamação do dono do projeto ou conferência feita.
+
+**O que é:** curta 3D em cel shading, caricato, com painel de jogo de mundo aberto (estrelas, dinheiro, hora, vida). Three.js desenhado em Chromium sem tela, quadro a quadro, e montado com ffmpeg. A versão atual é **`v3/`**. `src/`, `tools/` e `assets/` são a versão antiga: não use.
+
+## 1. Regras do dono do projeto
+
+- Falar em português do Brasil, simples e direto. Entregar **.mp4 no chat**, nunca link de página ou artefato.
+- Não demorar. Mandar recado curto de andamento e deixar render em segundo plano.
+- **Não mudar nem cortar a história.** Se algo não puder entrar, avisar **antes** de fazer, dizendo o quê e por quê.
+- Palavrão muito pesado leva "piii" no som e `*%#!` na legenda. Os leves ficam.
+- Quando ele dá um exemplo de erro, é só exemplo: procurar o mesmo problema **no filme inteiro**.
+- Quando ele aprova uma parte, não mexer nela.
+- O vídeo tem nome próprio. Não usar "GT do Guidão".
+- Limites já combinados: sexo só sugerido, sem nudez, todos adultos; sem insulto racista; estupro não vira piada.
+- Vozes, músicas e efeitos novos gastam créditos do ElevenLabs. Para este filme foi autorizado. Em projeto novo, perguntar antes e dizer o custo.
+- Ser honesto na entrega: dizer o que foi conferido e o que não foi. Conferir por imagens paradas não é assistir ao vídeo.
+
+## 2. O que já deu errado e como fazer certo
+
+| Reclamação | Causa | Certo |
+|---|---|---|
+| "Parecem feitos de massinha" | Corpos montados com formas arredondadas | Corpos MakeHuman com roupa de verdade, sombra em degraus e contorno. Nada de esferas e cápsulas |
+| "Animação travada, pouco natural" | Poses interpoladas por fórmula | Base em movimento capturado (`trilha` + `clipes.json`), com o gesto por cima |
+| "Parece jogo de VR" nos braços | Mão puxada por IK até um ponto solto no ar | Conversa usa `prosa` (braço capturado). Mão parada encosta em algo: outra mão, colo, cintura, objeto. O tronco se antecipa e o braço tem inércia |
+| Braços embolados ao trocar de gesto | Cada osso girava por conta própria | `mao` já leva a mão por um caminho com o cotovelo junto. Dê ao menos .2 s de transição com `janela` ou `sv` |
+| Mão, chute ou corpo atravessando | Alvo escolhido no olho | Alvo em cima da pele: `pele(A, osso, ângulo, altura, folga)`. Rodar `varre` |
+| Personagem ou carro saindo de parede | Cenário sem abertura, caminho não conferido | Construir a abertura real (garagem com fundo, portão, porta com corredor) e passar por ela. Rodar `fura` |
+| "Não parece que tá segurando" | Mão perto, roupa imóvel | `pega`/`gola`/`pulso`, dedos fechados e `panos` para a roupa ser puxada |
+| "Chute não chega e não tem peso" | Sem contato nem reação | Preparação, contato no quadro certo, reação do corpo atingido, `fx` de impacto, tremor e som juntos |
+| Correu parado, bateu de cara | Passo sem relação com o deslocamento | Velocidade da `trilha` igual à do clipe. Olhar os pés em 8 ou mais quadros |
+| Correu sem expressão | Rosto esquecido | Todo personagem em quadro tem `rosto` que muda no instante do susto |
+| Objeto na mão sem motivo | Objeto visível no plano errado | Objeto só aparece no plano que o usa (`coisas`) |
+| Entrou na viatura "do nada" | Faltou a cena de ligação | Mostrar causa e efeito: quem chama, chegada, conversa, entrada |
+| Personagem flutuando | Pé ou quadril sem apoio | Pé no chão, quadril no assento (`senta`), corpo no solo depois da queda |
+| Poste cobrindo a tela por um quadro | Objeto passando por dentro da câmera | Em rua com `dist`, registrar o que é alto em `L.postes`. Rodar `pisca` |
+| Teto preto ou buraco no vídeo em pé | O quadro alto mostra o que o deitado escondia | Olhar todos os planos em pé antes do render |
+
+## 3. Mapa de `v3/`
+
+| Arquivo | Conteúdo |
+|---|---|
+| `ato1.js`, `ato2.js`, `cenas.js`, `ato3.js` | Os planos |
+| `roteiro.js` | Ordem da montagem |
+| `gestos.js` | Gestos prontos. **Procure aqui antes de criar um** |
+| `atua.js` | Clipes, IK, contato com a pele, inércia, rosto (`ensaia`, `mostra`) |
+| `lugares.js`, `lugar.js`, `carro.js`, `coisas.js` | Cenários, rave, carros e objetos |
+| `ator.js`, `gente.py`, `elenco/` | Personagens |
+| `cel.js`, `fx.js`, `hud.js`, `hud.css` | Traço, poeira e impacto, painel e legenda |
+| `filme.js` | Junta tudo; `window.pinta(t)` desenha qualquer instante |
+| `mixa.py`, `voz/falas.json` | Som; texto, duração, boca e trechos de "piii" (`pi`) |
+| `pe.js`, `serie.js`, `serie.json`, `serie.py` | Versão em pé |
+
+O código é denso, de linhas longas. Mantenha o estilo e edite por trecho exato.
+
+**Um plano** é um objeto: `id`, `d` (segundos), `lugar` (`quarto`, `bairro`, `quebrada`, `avenida`, `estac`, `tenda`, `hospital`; sem ele, rave), `gente`, `diz: [[fala, quem, início]]`, `cam: t => [[posição], [alvo], fov]`. Opcionais comuns: `hora`, `est: [[t, estrelas]]`, `din: [[t, dinheiro]]`, `vida`, `carros`, `dentro` (câmera no carro), `dist` (rua andando), `coisas`, `fx`, `treme`, `tempo` (câmera lenta), `panos`, `cena` (colisão), `luz`, `sombra`.
+Cada pessoa em `gente`: `trilha` (clipe, lugar, direção), `rosto: [[t, expressão]]`, `faz: (t, A, T) => …` (gestos por cima), `solto`, `folego`.
+Tudo é função do tempo. Nunca use aleatório nem estado entre quadros: o render é paralelo e fora de ordem.
+
+- Contato medido no milímetro (luta, agarrão) entra em `FIRME`, em `filme.js`, para ficar sem mola.
+- Tapa, socos e a mão no volante marcam `A.preso[l] = 1` ou usam gesto que já marca.
+- Um plano mudou de duração? Som, `serie.json` e tempos mudam junto: rode `tempos.mjs` e `mixa.py` de novo e refaça o que depende deles.
+
+## 4. Como fazer um vídeo novo
+
+1. **Ler a história toda** e listar cada acontecimento. Conferir no fim que nenhum sumiu. Avisar os limites antes.
+2. **Decidir nome, formato e duração.** Se for para Shorts, planejar em pé desde o começo.
+3. **Vozes primeiro.** A duração da fala manda na duração do plano. Modelo `eleven_v4`, direção entre colchetes, várias falas por geração separadas por `[long pause]`, uma tomada. Cortar com os tempos por palavra que a ferramenta devolve (modelo em `vozes2.py`) e marcar o "piii".
+4. **Elenco, cenários e objetos** com portas e passagens reais, no tamanho certo.
+5. **Fazer um teste de uns 30 segundos com a cena mais difícil** (luta, corrida, agarrão), renderizar, mandar e esperar aprovação antes do filme todo.
+6. **Animar por ato.** Folha de contato depois de cada grupo de planos.
+7. **Som:** voz na frente, música que abaixa com a fala, efeito em todo impacto, porta, carro e passo.
+8. **Revisar pela lista da parte 5**, consertar, renderizar, conferir o arquivo e entregar.
+
+Vozes em uso (ElevenLabs): Beto e narrador `Vo3lgHqRkD6mBfAYzAGm`; Guidão `b9WZGn6U6yGxqFJBqfPP`; Caroline `0cbJtWrvYRsXFL9VQf9b`; Fernanda `oOGHmureaquK8vYEBdgu`; amigas, patroa e mães `2780Xtop6YGtIXFrWSAy`; pai e policial `oCemUwhbtJXjTHUUd6Ky`; chefe `rgSzhFR31zcd5yqNa1Xb`; Montanha `ZgWGwzMsJ3WrDwnUZrDQ`; Magrelo `6TTixGON25Rq6y6JrW7V`.
+
+## 5. Revisão obrigatória antes de renderizar
+
+```bash
+mkdir -p build/lab
+LIMPO=1 node v3/olha.mjs build/lab/c.jpg 8 plano1 plano2:0.2-0.8:8     # folha de contato (PE=1 = em pé)
+node v3/salto.mjs > build/lab/salto.txt                                # trancos de mãos, pés e cabeça
+node v3/varre.mjs 10 > build/lab/varre.txt; python3 v3/lista.py build/lab/varre.txt   # corpo em corpo
+node v3/fura.mjs 3 > build/lab/fura.txt                                # corpo em parede, móvel e carro
+```
+
+`varre` e `fura` no filme todo levam minutos: segundo plano, ou só os planos mexidos. Uma ferramenta de cada vez, porque cada uma abre até 4 navegadores.
+Contato de propósito (volante, assento, mão pousada, abraço, briga) aparece nas listas. Os números só apontam onde olhar: **abra a imagem e julgue**. Lista limpa não prova que o gesto ficou bonito.
+
+Olhar **todos** os planos, não só os alterados:
+
+- [ ] Mãos: encostam em algo ou fazem gesto com sentido? Dedos naturais? Cotovelo dobra para o lado certo?
+- [ ] Transições de gesto: ver 8 quadros dentro de meio segundo. É onde o braço embola
+- [ ] Pés no chão, sem deslizar nem afundar. Ninguém flutuando
+- [ ] Nada atravessa corpo, roupa, parede, porta ou carro. Todos entram e saem por passagem visível
+- [ ] Golpe e agarrão: contato, peso e reação
+- [ ] Rosto combina com a fala e com a situação, inclusive de quem só escuta
+- [ ] Objetos, sangue, tênis, dano do carro e lugar de cada um continuam iguais de um plano para o outro
+- [ ] Hora sempre avança; estrelas sobem com o perigo; dinheiro bate com a história
+- [ ] Legenda igual à fala, `*%#!` onde há "piii", sem cobrir rosto
+- [ ] Dá para entender por que cada coisa aconteceu, sem buraco na história
+
+## 6. Render e conferência do arquivo
+
+```bash
+npm install && pip install numpy scipy      # e ffmpeg, Playwright com Chromium
+bash v3/faz_filme.sh "Nome"                 # filme deitado, uns 35 min
+bash v3/faz_serie.sh                        # partes em pé, uns 35 min (precisa do build/lab/mix.wav)
+```
+
+- Referência: 10.493 quadros levaram cerca de 25 min em 4 núcleos com 4 navegadores. Não passar de 4. Eles são reabertos de tempos em tempos para não encher a memória.
+- Não editar nem rodar outra ferramenta de `v3/` durante o render: todas reescrevem `filme.out.js`.
+- `build/` e `dist/` não vão para o git e somem com a máquina. O que precisa durar fica em `v3/`.
+
+Depois do render:
+
+- [ ] Número de quadros certo e `ffmpeg -v error -i arquivo.mp4 -f null -` sem erro
+- [ ] `python3 v3/pisca.py pasta_de_quadros build/lab/tempos.json`, e **abrir os quadros acusados** com o anterior e o seguinte. Corte, flash e tremor são normais; tela coberta por um quadro é defeito
+- [ ] Folha com um quadro a cada 6 s do .mp4 final
+- [ ] Duração de som e imagem iguais
+- [ ] Defeito em poucos quadros: refazer só eles. `node v3/rende.mjs pasta t0 t1` (segundos) ou `FAIXA="3:55-90" node v3/rendes.mjs pasta 3` (parte:quadros)
+
+## 7. Shorts em série
+
+- 1080×1920, de 55 a 70 s por parte. **Não cortar as laterais do vídeo deitado**: `pe.js` refaz a câmera em volta de quem importa. Ajuste fino por plano na tabela `AJ` (quem enquadrar, largura, cortes para quem fala).
+- **Gancho (3 a 4,5 s):** imagem forte já no primeiro quadro, lances da própria parte e uma frase que cria pergunta. Prometer só o que a parte ou a série entrega.
+- **Corpo:** a história na ordem, legenda de poucas palavras por vez, grande, no meio da tela.
+- **Final:** parar no pior momento, nunca depois que ele se resolve. Congela, frase de suspense, "CONTINUA NA PARTE N". A última parte termina com pergunta para comentários.
+- Área livre: nada importante nos 8% de cima, nos 20% de baixo nem na coluna direita da metade de baixo, onde ficam os botões.
+- Não cortar no meio de fala: conferir início mais duração em `falas.json`.
+- `serie.json` guarda, por parte: `flash` (plano, instante, duração), `g`/`f` (trecho em `voz/serie/*.mp3`), `gc`/`fc` (legenda, com `*destaque*`), `seg` (trechos do filme), `h`, `corpo`, `r`, `c` e `dur` (durações).
+- Som final em −14 LUFS.
+
+## 8. Licenças
+
+Corpos e roupas: MakeHuman (CC0). Movimento: CMU Motion Capture Database. Vozes, música e efeitos: ElevenLabs. Manter o crédito no fim do vídeo ou na descrição. Conferir a licença antes de trazer qualquer material novo.
+
+## 9. Manter este manual vivo
+
+Recebeu uma reclamação ou achou um defeito novo? Conserte, procure o mesmo caso no resto do filme e acrescente uma linha na tabela da parte 2.
