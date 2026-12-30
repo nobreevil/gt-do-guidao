@@ -19,6 +19,12 @@ Leia inteiro antes de mexer e abra as imagens de `v3/referencia/`. Serve para qu
 
 ## 1.1 Estilo visual e de animação
 
+**História diferente = personagens diferentes. O estilo é que fica igual.** Regra do dono do projeto:
+- **Manter:** cel shading, contorno, luz, tipo de cor, painel, letras, qualidade do movimento, câmera e ritmo.
+- **Criar de novo para cada história:** elenco (rosto, corpo, cabelo, roupa, cores, nome, personalidade), vozes escolhidas para ele, cenários, objetos e título. Não reaproveitar Beto, Guidão, Caroline, Fernanda e os outros, nem com outro nome ou só trocando a roupa.
+- **Reaproveitar os mesmos personagens** só se for continuação desta história ou se o dono pedir.
+- As imagens de referência mostram o **estilo**. Não copiar delas as pessoas nem os lugares.
+
 **Abra as imagens antes de criar qualquer coisa.** Elas são o padrão a seguir: `v3/referencia/estilo.jpg` (visual e enquadramento), `v3/referencia/movimento.jpg` (preparação, contato e reação de um chute; agarrão na gola) e `v3/referencia/shorts.jpg` (partes em pé e capas).
 
 **A ideia:** desenho adulto caricato com cara de jogo de crime em mundo aberto, noite brasileira, humor seco. Precisa parecer produção profissional: a animação sozinha tem de prender quem assiste.
@@ -29,7 +35,7 @@ Leia inteiro antes de mexer e abra as imagens de `v3/referencia/`. Serve para qu
 - **Sombra colorida, nunca preta:** luz principal quente (`#ffe0b8`), ambiente roxo (`#8a74d8`) e contra-luz rosa na silhueta (`#ff6fc8`).
 - **Cores chapadas e saturadas.** Céu roxo com horizonte rosa; laranja, verde-azulado e vermelho nos cenários; amarelo `#ffc21f` só para destaque. Cada lugar tem cor própria: quarto azul, tenda do chefe vermelha, rave rosa e roxa, hospital claro.
 - **Pessoas** com proporção de gente e corpos bem diferentes entre si (magro, enorme, gorda, velho), rosto expressivo e roupa com textura. O exagero vem do tamanho, da pose e da expressão, não de cabeça de boneco.
-- **Cada personagem se reconhece pela cor:** Beto de polo verde-azulada; Guidão de boné vermelho, camiseta branca e corrente; Caroline loira de vestido vermelho; Fernanda de cabelo vinho e oncinha. Não trocar no meio do filme.
+- **Cada personagem se reconhece pela cor e pela silhueta,** e não muda no meio do filme. Exemplo em "Só Vim de Carona": Beto de polo verde-azulada, Guidão enorme de boné vermelho e corrente. **Esses personagens são só desta história** (veja a regra abaixo).
 - Cenário simples e legível, com detalhe brasileiro (muro de bloco, grade, casa de tijolo, banheiro químico, cartaz). Nenhum fundo vazio.
 
 **Painel e texto**
@@ -101,17 +107,17 @@ Tudo é função do tempo. Nunca use aleatório nem estado entre quadros: o rend
 
 ## 4. Como fazer um vídeo novo
 
-0. **Ler as partes 1, 1.1 e 2 deste manual.** O vídeo novo segue o mesmo estilo e as mesmas exigências, salvo se o dono pedir outra coisa. Nome, elenco e cenários são próprios de cada história.
+0. **Ler as partes 1, 1.1 e 2 deste manual.** O vídeo novo segue o mesmo estilo e as mesmas exigências, salvo se o dono pedir outra coisa. Elenco, vozes, cenários e nome são novos em cada história: não usar os personagens deste filme.
 1. **Ler a história toda** e listar cada acontecimento. Conferir no fim que nenhum sumiu. Avisar os limites antes.
 2. **Decidir nome, formato e duração.** Se for para Shorts, planejar em pé desde o começo.
 3. **Vozes primeiro.** A duração da fala manda na duração do plano. Modelo `eleven_v4`, direção entre colchetes, várias falas por geração separadas por `[long pause]`, uma tomada. Cortar com os tempos por palavra que a ferramenta devolve (modelo em `vozes2.py`) e marcar o "piii".
-4. **Elenco, cenários e objetos** com portas e passagens reais, no tamanho certo.
+4. **Elenco novo** (`gente.py` e `ator.js`), **cenários e objetos** com portas e passagens reais, no tamanho certo.
 5. **Fazer um teste de uns 30 segundos com a cena mais difícil** (luta, corrida, agarrão), renderizar, mandar e esperar aprovação antes do filme todo.
 6. **Animar por ato.** Folha de contato depois de cada grupo de planos.
 7. **Som:** voz na frente, música que abaixa com a fala, efeito em todo impacto, porta, carro e passo.
 8. **Revisar pela lista da parte 5**, consertar, renderizar, conferir o arquivo e entregar.
 
-Vozes em uso (ElevenLabs): Beto e narrador `Vo3lgHqRkD6mBfAYzAGm`; Guidão `b9WZGn6U6yGxqFJBqfPP`; Caroline `0cbJtWrvYRsXFL9VQf9b`; Fernanda `oOGHmureaquK8vYEBdgu`; amigas, patroa e mães `2780Xtop6YGtIXFrWSAy`; pai e policial `oCemUwhbtJXjTHUUd6Ky`; chefe `rgSzhFR31zcd5yqNa1Xb`; Montanha `ZgWGwzMsJ3WrDwnUZrDQ`; Magrelo `6TTixGON25Rq6y6JrW7V`.
+Vozes dos personagens deste filme (ElevenLabs; em outra história, escolher vozes que combinem com o elenco novo): Beto e narrador `Vo3lgHqRkD6mBfAYzAGm`; Guidão `b9WZGn6U6yGxqFJBqfPP`; Caroline `0cbJtWrvYRsXFL9VQf9b`; Fernanda `oOGHmureaquK8vYEBdgu`; amigas, patroa e mães `2780Xtop6YGtIXFrWSAy`; pai e policial `oCemUwhbtJXjTHUUd6Ky`; chefe `rgSzhFR31zcd5yqNa1Xb`; Montanha `ZgWGwzMsJ3WrDwnUZrDQ`; Magrelo `6TTixGON25Rq6y6JrW7V`.
 
 ## 5. Revisão obrigatória antes de renderizar
 
