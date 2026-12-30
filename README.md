@@ -70,4 +70,4 @@ Gestos de conversa (`prosa`) usam braços gravados (CMU); os demais passam por u
 
 ## Página de downloads
 
-`python3 v3/site/monta.py` junta em `dist/site` os vídeos de alta qualidade (`dist/hq`), as prévias (`dist/previa`), as capas (`node v3/thumbs.mjs dist/capas`) e os textos de `v3/site/index.html` (título, descrição e tags de cada vídeo).
+`python3 v3/site/monta.py` junta em `dist/site` os vídeos (`bash v3/faz_hq.sh`, em `dist/final`), as capas (`node v3/thumbs.mjs dist/capas`) e os textos de `v3/site/index.html` (título, descrição e tags de cada vídeo).

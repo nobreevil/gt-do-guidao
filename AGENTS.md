@@ -51,6 +51,7 @@ Leia inteiro antes de mexer. Serve para qualquer IA ou pessoa que for consertar 
 | `filme.js` | Junta tudo; `window.pinta(t)` desenha qualquer instante |
 | `mixa.py`, `voz/falas.json` | Som; texto, duração, boca e trechos de "piii" (`pi`) |
 | `pe.js`, `serie.js`, `serie.json`, `serie.py` | Versão em pé |
+| `thumbs.mjs`, `faz_hq.sh`, `site/` | Capas e página de downloads |
 
 O código é denso, de linhas longas. Mantenha o estilo e edite por trecho exato.
 
@@ -128,9 +129,10 @@ Depois do render:
 - **Corpo:** a história na ordem, legenda de poucas palavras por vez, grande, no meio da tela.
 - **Final:** parar no pior momento, nunca depois que ele se resolve. Congela, frase de suspense, "CONTINUA NA PARTE N". A última parte termina com pergunta para comentários.
 - Área livre: nada importante nos 8% de cima, nos 20% de baixo nem na coluna direita da metade de baixo, onde ficam os botões.
-- Não cortar no meio de fala: conferir início mais duração em `falas.json`.
+- Não cortar no meio de fala: conferir início mais duração em `v3/voz/falas.json`.
 - `serie.json` guarda, por parte: `flash` (plano, instante, duração), `g`/`f` (trecho em `voz/serie/*.mp3`), `gc`/`fc` (legenda, com `*destaque*`), `seg` (trechos do filme), `h`, `corpo`, `r`, `c` e `dur` (durações).
 - Som final em −14 LUFS.
+- **Página de downloads** (privada, do dono): `node v3/thumbs.mjs dist/capas` (capas), `bash v3/faz_hq.sh` (vídeos em duas passadas), `python3 v3/site/monta.py`. Títulos, descrições e tags ficam em `v3/site/index.html`. Limites: 32 MB por arquivo, 256 MB por versão da página e 1 GB de anexos. Por isso cada parte sobe inteira como anexo e o filme vai em pedaços. Depois de subir partes novas, trocar os endereços em `v3/site/anexos.json`. O dono pediu essa página: a regra do .mp4 no chat continua valendo para vídeo novo.
 
 ## 8. Licenças
 
