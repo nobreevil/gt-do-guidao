@@ -1,4 +1,4 @@
-# Publica o app "Meus Vídeos" no GitHub Pages: a pasta app/ mais os mp4 do release "videos".
+# Publica o app "Meus Vídeos" no GitHub Pages: a pasta app/ mais os mp4 do ramo "videos".
 name: Publica o app
 on:
   push: { branches: [main], paths: ['app/**', '.github/workflows/app.yml'] }
@@ -12,11 +12,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: app }
+      - uses: actions/checkout@v4
+        with: { ref: videos, path: vid }
       - run: |
           mkdir -p site && cp -r app/. site/ && rm -rf site/ponte && mkdir -p site/videos
-          gh release download videos --pattern '*.mp4' --dir site/videos
+          mv vid/*.mp4 site/videos/
+          for p in vid/*.mp4.aa; do [ -e "$p" ] || continue; n=$(basename "$p" .aa); cat "vid/$n".?? > "site/videos/$n"; done
+          (cd site/videos && sha256sum -c ../../vid/soma.txt)
           du -sh site && ls -la site/videos
-        env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
       - id: p

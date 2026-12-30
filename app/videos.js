@@ -1,4 +1,4 @@
-// Catálogo do app: um item por vídeo final. Vídeo novo = novo filme em FILMES, mp4 no release "videos" e capa em capas/.
+// Catálogo do app: um item por vídeo final. Vídeo novo = novo filme em FILMES, mp4 no ramo "videos" e capa em capas/.
 const credito = 'Vozes: ElevenLabs. Corpos e roupas: MakeHuman (CC0). Movimento capturado: CMU Motion Capture Database.';
 const FILMES = [
   { id: 'bem', nome: 'Agora Vai Ficar Tudo Bem', partes: 10, hash: ['animacao3d', 'animacaobrasileira', 'historia'],
