@@ -1,4 +1,31 @@
-# GT do Guidão
+# Só Vim de Carona
+
+Curta de animação 3D (7 min 17 s, 1080p, 24 qps) em cel shading, com relógio, dinheiro e estrelas de perigo na tela. A versão atual fica em `v3/`.
+
+## Como gerar a versão atual
+
+```bash
+npm install
+pip install numpy scipy                                  # ffmpeg também é necessário
+node v3/rende.mjs build/lab/q                            # quadros em JPEG (cerca de meia hora)
+node v3/tempos.mjs                                       # tempos dos planos e das falas
+python3 v3/mixa.py build/lab/tempos.json build/lab/mix.wav   # vozes, "piii", música e efeitos
+ffmpeg -framerate 24 -i build/lab/q/%05d.jpg -i build/lab/mix.wav -c:v libx264 -crf 21 -preset slow -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart dist/so-vim-de-carona.mp4
+```
+
+`LIMPO=1 node v3/olha.mjs folha.jpg 4 <planos>` gera uma folha de contato; `node v3/varre.mjs 10` procura partes do corpo atravessando outras.
+
+| Arquivo | O que tem |
+| --- | --- |
+| `v3/ato1.js`, `ato2.js`, `cenas.js`, `ato3.js` | Os planos: falas, câmera, gestos, estrelas e dinheiro |
+| `v3/roteiro.js` | Ordem da montagem |
+| `v3/gestos.js`, `atua.js` | Gestos, apoio dos pés, contato e inércia |
+| `v3/lugares.js`, `carro.js`, `coisas.js` | Cenários, carros e objetos |
+| `v3/voz/falas.json` | Texto das falas e trechos com "piii" (`pi`) |
+
+Corpos e roupas: MakeHuman (CC0). Movimento capturado: CMU Motion Capture Database. Vozes, música e efeitos: ElevenLabs.
+
+# Versão anterior (v2)
 
 Curta de animação 3D estilizada (5 min), com simulação de movimento, física e iluminação de cinema, com visual de jogo de mundo aberto: relógio, dinheiro, radar, vida e cinco estrelas de perigo que sobem e descem com a história. Tudo é gerado por código: personagens, cenários, encenação, HUD, trilha e efeitos. As vozes são sintéticas (ElevenLabs).
 
