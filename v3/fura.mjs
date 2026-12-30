@@ -1,0 +1,4 @@
+// varredura de paredes: node v3/fura.mjs [quadros por segundo] [planos…]
+import { abre } from './serve.mjs'; const [hz = 3, ...so] = process.argv.slice(2), { ps, fecha } = await abre({ esc: .1, w: 160, h: 90, n: 4 }), pl = (await ps[0].evaluate(() => PL)).filter(p => !so.length || so.includes(p[0])); let k = 0; const out = {};
+await Promise.all(ps.map(async p => { while (k < pl.length) { const [id, t0, d] = pl[k++], R = {}; for (let t = .03; t < d - .02; t += 1 / hz) for (const [n, o, c, s, pt] of await p.evaluate(t => window.fura(t), t0 + t)) { const q = R[`${n} ${o} × ${c} ${s}`] ||= [0, t, t, pt]; q[0]++; q[2] = t; } out[id] = R; } })); await fecha();
+for (const [id] of pl) for (const [c, [n, a, b, pt]] of Object.entries(out[id] || {})) console.log(id, c, `${n}× ${a.toFixed(1)}–${b.toFixed(1)}s em ${pt}`);

@@ -55,3 +55,7 @@ npm run render               # dist/gt-do-guidao.mp4 (precisa do Playwright com 
 | `src/toon.js`, `src/lente.js` | Materiais; câmera, reflexo no chão, foco, desfoque de movimento e cor |
 | `tools/trilha.py` | Músicas, efeitos e mixagem |
 | `assets/voz`, `src/falas.json` | Vozes, legendas e movimento da boca |
+
+`node v3/fura.mjs [quadros por segundo] [planos…]` acusa osso de personagem cruzando parede, muro, móvel ou carro. Volante, assento e mão pousada aparecem na lista e são contatos esperados.
+
+Gestos de conversa (`prosa`) usam braços gravados (CMU); os demais passam por uma mola (`inercia`), e o tronco se antecipa às mãos (`ensaia`). Planos de luta em `FIRME` ficam sem mola.
