@@ -59,3 +59,9 @@ npm run render               # dist/gt-do-guidao.mp4 (precisa do Playwright com 
 `node v3/fura.mjs [quadros por segundo] [planos…]` acusa osso de personagem cruzando parede, muro, móvel ou carro. Volante, assento e mão pousada aparecem na lista e são contatos esperados.
 
 Gestos de conversa (`prosa`) usam braços gravados (CMU); os demais passam por uma mola (`inercia`), e o tronco se antecipa às mãos (`ensaia`). Planos de luta em `FIRME` ficam sem mola.
+
+## Série em pé (YouTube Shorts)
+
+`v3/serie.json` divide o filme em 8 partes, com gancho, trechos e final de cada uma. `v3/pe.js` refaz o enquadramento em 9:16 em volta de quem importa e `v3/serie.js` desenha gancho, legenda curta e a chamada da próxima parte.
+
+`python3 v3/serie.py mix.wav pasta_vozes saida` monta o som, `node v3/rendes.mjs pasta [partes]` renderiza e `node v3/olhas.mjs folha.jpg 10 1:0-68:20` gera a folha de contato.
