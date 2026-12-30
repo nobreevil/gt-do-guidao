@@ -1,0 +1,4 @@
+// tempos dos planos e das falas para a mixagem: node v3/tempos.mjs
+import { build } from 'esbuild'; import fs from 'fs'; await build({ entryPoints: ['v3/roteiro.js'], bundle: true, format: 'esm', platform: 'node', outfile: 'build/lab/rot.mjs', logLevel: 'error' });
+globalThis.window = globalThis; globalThis.document = { createElement: () => ({ getContext: () => new Proxy({}, { get: () => () => ({ addColorStop() {}, data: [], width: 1 }) }), style: {} }) };
+const m = await import(process.cwd() + '/build/lab/rot.mjs?' + Date.now()); let t = 0; const PL = m.PLANOS.map(p => { const o = { id: p.id, t: p.t0 ?? t, d: p.d, l: p.lugar || 'rave', carro: !!p.dentro, est: p.est }; t = o.t + p.d; return o; }); fs.writeFileSync('build/lab/tempos.json', JSON.stringify({ PL, F: m.FALAS, fim: t, dur: t + 9 }));
