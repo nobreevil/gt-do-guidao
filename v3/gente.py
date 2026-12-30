@@ -50,7 +50,7 @@ E = dict(
  beto=dict(body=B(.95, 25, .45, .3, .15), alt=1.76, cab=1.16, mao=1.08, pele='#d9a07c', olho='brown', face=dict(earSize=.7, earWing=1.1, noseSize=.5, noseLength=.5, noseTip=.4, eyeSize=1.0, chinProminent=-.4, chinWidth=-.3, headLength=.15, headWidth=-.15), x={'neck/neck-scale-horiz-decr': .7, 'neck/neck-scale-vert-incr': .6, 'torso/torso-scale-horiz-decr': .4},
    itens=['short02', 'eyebrow003', 'namuhekam_male_polo_shirt', 'toigo_wool_pants', 'shoes05'], cor=dict(short02='#3a2317', eyebrow003='#2a1810', namuhekam_male_polo_shirt='#2f9e8f', toigo_wool_pants='#3b4668', shoes05=None)),
  guidao=dict(body=B(1, 37, .95, 1., .8), alt=2.04, cab=1.02, mao=1.2, pele='#7d4a30', olho='brown', face=dict(noseWidth=.8, noseSize=.7, lips=.5, chinWidth=1.0, headWidth=.5, eyeSize=-.1, chinProminent=.4), x={'neck/neck-scale-horiz-incr': .9, 'stomach/stomach-pregnant-incr': .75, 'torso/torso-scale-horiz-incr': .8, 'neck/neck-double-incr': .5, 'torso/torso-vshape-incr': .4},
-   itens=['eyebrow002', 'toigo_basic_tucked_t-shirt', 'cortu_cargo_pants', 'shoes03'], barba=.93, cor={'eyebrow002': '#120d0b', 'toigo_basic_tucked_t-shirt': '#e9e4d8', 'cortu_cargo_pants': '#5b6040', 'shoes03': '#22201f'}, bone='#c22a2a', corrente='#ffc53a'),
+   itens=['eyebrow002', 'elvs_crude_t-shirt_male', 'cortu_cargo_pants', 'shoes03'], barba=.93, cor={'eyebrow002': '#120d0b', 'elvs_crude_t-shirt_male': '#e9e4d8', 'cortu_cargo_pants': '#5b6040', 'shoes03': '#22201f'}, bone='#c22a2a', corrente='#ffc53a'),
  fernanda=dict(body=B(0, 27, .42, 1., .3), alt=1.66, cab=1.13, mao=1.05, pele='#c98a64', olho='brownlight', face=dict(eyeSize=.9, lips=1.0, noseSize=.1, headWidth=.3, cheekbones=.6), x={'buttocks/buttocks-volume-incr': .8, 'stomach/stomach-tone-decr': .6, 'stomach/stomach-pregnant-incr': .3, 'hip/hip-scale-horiz-incr': .5, 'head/head-fat-incr': .6, 'neck/neck-double-incr': .6, 'measure/measure-thigh-circ-incr': .5},
    itens=['cortu_strawberry_cloud_hair', 'eyebrow010', 'toigo_keyhole_tank_top', 'cortu_jeans_shorts', 'shoes05'], cor=dict(cortu_strawberry_cloud_hair='#7a1f3d', eyebrow010='#2a1318', toigo_keyhole_tank_top=None, cortu_jeans_shorts='#33538f', shoes05='#f2f2f2'), make=('#2f6fe0', .95, '#e0143f', 1.0)),
  caroline=dict(body=B(0, 25, .5, .42, 0), alt=1.70, cab=1.12, mao=1., pele='#ecb898', olho='blue', face=dict(eyeSize=.9, lips=.5, noseSize=-.4, chinWidth=-.2), x={},
@@ -138,7 +138,8 @@ def constroi(nome):
         n0 = normais(p, np.arange(len(p)) if src.max() + 1 > len(p) else src, I) if len(src) == len(p) else None
         if n0 is None:
             I0 = src[I]; n0 = normais(p, np.arange(len(p)), I0)
-        p = p + n0 * dict(top=.055, outfit=.04, bottom=.025, shoes=.03).get(k, 0); p = molda(posa(p, j, w), j, w)
+        p = p + n0 * (dict(top=.055, outfit=.04, bottom=.025, shoes=.03).get(k, 0) + (.13 * np.clip((H[ix['spine_02']][1] - p[:, 1]) / 1.6, 0, 1)[:, None] if k == 'top' else 0));  # barra da camisa solta, longe da calça
+        p = molda(posa(p, j, w), j, w)
         mf = {n: (f[re] * rw[:, :, None]).sum(1) for n, f in F.items()} if k in ('eyebrows', 'beard', 'moustache') or it in SEMPRE else {}
         malhas.append(dict(n=it, k='olho' if it == 'low-poly' else k, P=p[src] if len(src) != len(p) else p, src=src, uv=d['uv'].reshape(-1, 2), I=I, J=j[src] if len(src) != len(j) else j, W=w[src] if len(src) != len(w) else w, F={n: (f[src] if len(src) != len(f) else f) for n, f in mf.items()}, tex=ii.get('texture'), cut=bool(ii.get('cutout'))))
     src = bd['source'].astype(int); I = bd['indices'].astype(int).reshape(-1, 3); I = I[~(esconde | coberto)[src[I]].any(1)].reshape(-1); bp = molda(base, J, W)
@@ -173,6 +174,7 @@ def constroi(nome):
                 for g in range(5):
                     for u in (-1, 1): V.append([lado * (.004 + g * .012) + u * (.008 + g * .003), yb + .006 - g * .022, zb - .010 - np.sin(g / 4 * 2.4) * .016]); UV.append([0, 0])
                 for g in range(4): a = b0 + g * 2; I_ += [a, a + 1, a + 2, a + 1, a + 3, a + 2]
+        cb = malhas[0]; mk = (lin(cb['P']) > .004) & (np.where(np.isin(cb['J'], cabs), cb['W'], 0).sum(1) > .9); cb['P'] = np.where(mk[:, None], ce + (cb['P'] - ce) * .93, cb['P'])  # o crânio nunca fura o pano
         n = len(V); malhas.append(dict(n=tipo, k='chapeu', P=np.array(V), src=np.arange(n), uv=np.array(UV), I=np.array(I_), J=np.tile([ix['head'], 0, 0, 0], (n, 1)), W=np.tile([1., 0, 0, 0], (n, 1)), F={}, tex=None, cut=False, cor=R[tipo]))
     if R.get('corrente'):
         roupa = np.vstack([m['P'] for m in malhas if m['k'] in ('top', 'outfit', 'pele')]); jr = np.vstack([m['J'] for m in malhas if m['k'] in ('top', 'outfit', 'pele')]); wr = np.vstack([m['W'] for m in malhas if m['k'] in ('top', 'outfit', 'pele')]); nk = oss[ix['neck_01']]; ps = []; K = 72
