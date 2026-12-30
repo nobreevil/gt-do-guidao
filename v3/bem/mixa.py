@@ -3,7 +3,7 @@ Violão, surdo, pandeiro, cavaquinho, mar, tiros e chuva de bala são sintetizad
 import json, os, subprocess, sys, numpy as np
 from scipy.signal import butter, sosfilt, lfilter, resample_poly
 from scipy.io import wavfile
-SR = 44100; T = json.load(open('build/lab/tempos_bem.json')); J = json.load(open('v3/bem/voz/falas.json')); PL = T['PL']; FIM = T['fim']; D = T['dur']; HK, FI = 2.6, 2.8
+SR = 44100; T = json.load(open('build/lab/tempos_bem.json')); J = json.load(open('v3/bem/voz/falas2.json')); PL = T['PL']; FIM = T['fim']; D = T['dur']; HK, FI = 2.6, 2.8
 # linha do tempo única: filme + (gancho e final de cada parte mixados à parte)
 N = int(D * SR); P = {p['id']: p['t'] for p in PL}; Z = {p['id']: p['t'] + p['d'] for p in PL}; rng = np.random.default_rng(7)
 def le(f): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).copy()
@@ -74,25 +74,30 @@ def batuque(d, bpm=134, g=1., corda_=1):  # ação: surdo, tamborim e baixo de v
     return toca(ev, d) * g
 # ---- faixas
 vz, tl, fx, ms, pi = (np.zeros((N, 2), np.float32) for _ in range(5))
-TEL = {'f08', 'w02', 'w10'}
 for f in T['F']:
-    v = J[f['id']]; t = f['t']; y = le(f"v3/bem/voz/{f['id']}.wav")
+    v = J[f['id']]; t = f['t']; w = f"v3/bem/voz/{f['id']}.wav"
+    if not v.get('ok') or not os.path.exists(w): continue  # fala ainda provisória: fica muda
+    y = le(w)
     for a, b in v.get('pi', []): i, j = int(a * SR), int(b * SR); y[i:j] = 0; n = j - i; s = np.sin(2 * np.pi * 1000 * np.arange(n) / SR); r = int(.006 * SR); s[:r] *= np.linspace(0, 1, r); s[-r:] *= np.linspace(1, 0, r); poe(pi, t + a, est(s), .22)
-    if f['id'] in TEL or f.get('tel'): y = np.tanh(nor(flt(y, 'band', [380, 3000])) * 1.6) * .7
+    if f.get('tel'): y = np.tanh(nor(flt(y, 'band', [380, 3000])) * 1.6) * .7
     k = np.abs(y).max(1) > .02; r = np.sqrt((y[k] ** 2).mean()) if k.any() else .17; poe(vz, t, y, np.clip(.17 / r, .4, 3.2) * (.92 if v['q'] == 'N' else 1))
 def cama(y, a, b, g, fi=.5, fo=1.): y = y[:int((b - a) * SR)]; poe(ms, a, corta(y, 0, (b - a), fi, fo), g)
 M = {k: nor(le(f'v3/som/{k}.mp3')) for k in ('tensa', 'pagode')}; B = lambda a, b, **k: nor(bossa(b - a + .2, **k)); TR = lambda a, b, **k: nor(triste(b - a + .2, **k)); BA = lambda a, b, **k: nor(batuque(b - a + .2, **k)); tens = lambda a, b, i=14.5: corta(M['tensa'], i, b - a + .2)
 def usa(f, a, b, g, fi=.4, fo=.8, **k): cama(f(a, b, **k), a, b, g, fi, fo)
-usa(B, 0, P['p_titulo'] + 2.3, .62, .05, .15, bpm=118); usa(TR, P['p_naoficou'], P['p_blitz'], .55); usa(B, P['p_blitz'], P['p_pensa'], .36, seq=('Am', 'Dm', 'E7', 'Am'), bpm=112, mel=0); usa(TR, P['p_pensa'], P['v_berro'], .55, .1, .1)
-usa(B, P['v_berro'], P['v_viaduto'], .48, .02, .4, bpm=138); usa(tens, P['v_viaduto'], P['v_assalto'], .40); usa(BA, P['v_assalto'], P['v_moca'] + .4, .52, .02, .5); usa(B, P['v_moca'] + .2, P['v_desc'] + 2, .40, .8, .8, bpm=108); usa(B, P['v_bronca'], P['v_volta'] + 1, .42, .1, .6, bpm=138); usa(B, P['v_volta'] + .8, P['l_espera'], .44, .6, .2, bpm=104)
-usa(B, P['l_espera'], P['l_pula'], .36, .1, .3, bpm=96, perc=0); usa(B, P['l_pula'], P['l_perg'], .58, .02, .8, bpm=132); usa(B, P['l_perg'], P['l_toda'], .34, .5, .6, bpm=104, perc=0); usa(B, P['l_toda'], P['s_conta'], .46, .5, .2, bpm=92, perc=0, seq=('Fmaj', 'Em7', 'Dm7', 'Cmaj'))
-usa(B, P['s_conta'], P['s_remedio'], .50, .05, .7, bpm=122); usa(TR, P['s_remedio'], P['s_pedido'], .50); usa(B, P['s_pedido'], P['s_sorriso'] + 2.6, .42, .4, .5, bpm=92, perc=0, seq=('Fmaj', 'Em7', 'Dm7', 'Cmaj')); usa(TR, P['s_namorado'] + 1.2, P['f_grita'], .46, .4, .3)
-usa(tens, P['f_grita'], P['f_marca'], .44, .05, .6); usa(TR, P['f_marca'], P['f_ligacao'] + 1.2, .58); usa(BA, P['f_ligacao'] + 1.3, P['f_viva'], .50, .02, .3, corda_=1); usa(TR, P['f_viva'], P['f_anda'], .42); usa(TR, P['f_anda'], P['y_chega'], .60, .3, .2, seq=('Am', 'G', 'F', 'E7'))
-usa(B, P['y_chega'], P['y_sobe'], .46, .05, .2, bpm=136); usa(BA, P['y_sobe'], P['y_trava'] + .3, .62, .02, .3); usa(tens, P['y_trava'], P['y_cama'], .46, .1, .05); usa(BA, P['y_vai'], P['y_flagra'], .66, .01, .05, bpm=142); usa(TR, P['y_conta'], P['y_fechado'], .50, .8, .8); usa(BA, P['y_fechado'], P['m_caixa'], .34, .3, .3, bpm=100)
-usa(BA, P['m_caixa'], P['m_filme'], .40, .2, .1, bpm=104); cama(corta(M['pagode'], 27, 12), P['m_filme'], P['m_entra'] + .55, .40, .02, .02); usa(tens, P['m_coronel'], P['m_sobe'], .40, .8, .3); usa(BA, P['m_sobe'], P['m_mansao'] + .4, .70, .01, .5, bpm=144); usa(tens, P['m_mansao'], P['m_rende'], .46, .3, .5, i=20); usa(TR, P['m_rende'], P['g_chegam'], .40, .4, .1, mel=0)
-usa(tens, P['g_chegam'], P['g_sombra'] + .72, .55, .02, .02, i=30); usa(tens, P['g_grito'], P['g_sacola'], .46, .1, .5); usa(TR, P['g_sacola'], P['g_jornal'], .56, .5, .4); usa(TR, P['g_jornal'], P['g_lama'], .44, .3, .5, seq=('C', 'G', 'Am', 'F'), bpm=74); usa(BA, P['g_lama'], P['g_nada'], .56, .05, .5, bpm=128); usa(TR, P['g_nada'], P['w_sombra'], .56, .5, .3, seq=('C', 'G', 'Am', 'F'))
-usa(BA, P['w_sombra'], P['w_farda'], .44, .05, .8, bpm=92); usa(TR, P['w_farda'], P['w_liga'], .44, .4, .2); usa(TR, P['w_vai'], P['w_super'], .48, .6, .3); usa(BA, P['w_super'], P['w_morreu'], .66, .02, .1, bpm=140); usa(TR, P['w_morreu'] + 2.6, P['z_sexta'], .56, 1.2, .4, seq=('Am', 'Dm', 'F', 'E7'), bpm=60)
-usa(BA, P['z_sexta'], P['z_moleque'], .38, .5, .4, bpm=88); usa(tens, P['z_moleque'], P['z_moleque'] + 2.55, .42, .3, .02, i=24); usa(TR, P['z_passei'], FIM + .3, .60, 1.2, .5, seq=('Am', 'F', 'C', 'G'), bpm=60); usa(B, FIM, D, .62, .3, 1.8, bpm=100, seq=('Fmaj', 'Em7', 'Dm7', 'Cmaj'))
+# trilha: (primeiro plano, plano em que acaba, tipo, volume, opções). Acaba no começo do segundo plano; +x estica
+TRI = ('Am', 'G', 'F', 'E7'); MAIOR = ('C', 'G', 'Am', 'F'); DOCE = ('Fmaj', 'Em7', 'Dm7', 'Cmaj')
+for a, b, f, g, k in (
+  ('p_marcha', 'p_naoficou', B, .62, dict(bpm=118)), ('p_naoficou', 'b_familia', TR, .55, {}), ('b_familia', 'p_blitz', B, .40, dict(bpm=126)), ('p_blitz', 'p_pensa', B, .36, dict(seq=('Am', 'Dm', 'E7', 'Am'), bpm=112, mel=0)), ('p_pensa', 'v_berro', TR, .55, {}),
+  ('v_berro', 'v_viaduto', B, .48, dict(bpm=138)), ('v_viaduto', 'v_assalto', tens, .40, {}), ('v_assalto', 'c_rjtv', BA, .52, {}), ('c_rjtv', 'v_moca', tens, .36, {}), ('v_moca', 'v_bronca', B, .38, dict(bpm=108)), ('v_bronca', 'c_sonha', B, .44, dict(bpm=138)), ('c_sonha', 'l_espera', B, .42, dict(bpm=104)),
+  ('l_espera', 'l_pula', B, .36, dict(bpm=96, perc=0)), ('l_pula', 'l_chega', B, .54, dict(bpm=132)), ('l_chega', 'd_deprimido', B, .32, dict(bpm=104, perc=0)), ('d_deprimido', 'd_perplexa', B, .46, dict(bpm=128)), ('d_perplexa', 's_conta', B, .46, dict(bpm=92, perc=0, seq=DOCE)),
+  ('s_conta', 's_remedio', B, .48, dict(bpm=122)), ('s_remedio', 'e_noivado', TR, .46, {}), ('e_noivado', 'e_espelho', B, .52, dict(bpm=134)), ('e_espelho', 'e_cobriu', B, .42, dict(bpm=92, perc=0, seq=DOCE)), ('e_cobriu', 'f_agarra', TR, .46, {}),
+  ('f_agarra', 'f_marca', tens, .44, {}), ('f_marca', 'f_companheiros', TR, .56, {}), ('f_companheiros', 'f_toca', B, .46, dict(bpm=126)), ('f_toca', 'f_viva', BA, .46, {}), ('f_viva', 'f_quarentaeum', TR, .54, dict(seq=TRI)), ('f_quarentaeum', 'g_zonasul', BA, .44, dict(bpm=104)),
+  ('g_zonasul', 'g_veste', B, .46, dict(bpm=136)), ('g_veste', 'g_barricada', BA, .44, dict(bpm=100)), ('g_barricada', 'y_trava', BA, .62, {}), ('y_trava', 'y_vai', tens, .46, {}), ('y_vai', 'y_flagra', BA, .60, dict(bpm=142)), ('y_flagra', 'y_conta', tens, .30, {}), ('y_conta', 'm_frio', TR, .50, {}),
+  ('m_frio', 'm_filme', BA, .42, dict(bpm=104)), ('m_coronel', 'm_vontade', tens, .34, {}), ('m_ferrugem', 'm_caveirao', BA, .36, dict(bpm=100)), ('m_caveirao', 'm_elite', BA, .56, dict(bpm=112)), ('m_elite', 'm_sangue', B, .36, dict(bpm=118, mel=0)), ('m_sangue', 'm_sobe', tens, .38, {}), ('m_sobe', 'm_mansao', BA, .68, dict(bpm=144)), ('m_mansao', 'i_larga', tens, .44, dict(i=20)),
+  ('i_larga', 'i_zunido', TR, .44, dict(mel=0)), ('i_grito', 'i_sacola', tens, .42, {}), ('i_sacola', 'i_jornal', TR, .56, {}), ('i_jornal', 'i_lama', TR, .44, dict(seq=MAIOR, bpm=74)), ('i_lama', 'i_nada', BA, .56, dict(bpm=128)), ('i_nada', 'w_sombra', TR, .56, dict(seq=MAIOR)),
+  ('w_sombra', 'w_farda', BA, .44, dict(bpm=92)), ('w_farda', 'w_liga', TR, .44, {}), ('j_nemfo', 'j_explode', TR, .42, {}), ('j_explode', 'j_desculpa', tens, .38, {}), ('j_desculpa', 'w_super', TR, .50, {}), ('w_super', 'w_morreu', BA, .60, dict(bpm=140)), ('w_morreu', 'z_sexta', TR, .54, dict(seq=('Am', 'Dm', 'F', 'E7'), bpm=60)),
+  ('z_sexta', 'k_proibido', TR, .42, dict(mel=0)), ('k_proibido', 'k_calor', BA, .52, dict(bpm=128)), ('k_calor', 'z_cai', tens, .40, dict(i=24)), ('z_cai', None, TR, .60, dict(seq=('Am', 'F', 'C', 'G'), bpm=60))): usa(f, P[a], P[b] if b else FIM + .3, g, .12 if f is BA else .5, .25, **k)
+cama(corta(M['pagode'], 27, Z['m_filme'] - P['m_filme'] + .2), P['m_filme'], Z['m_filme'], .40, .02, .02); cama(corta(M['pagode'], 31, P['m_entra'] + .75 - P['m_lava']), P['m_lava'], P['m_entra'] + .55, .40, .02, .02); usa(B, FIM, D, .62, .3, 1.8, bpm=100, seq=DOCE)
 # ---- efeitos
 S = {k: nor(le(f'v3/som/fx_{k}.mp3')) for k in ('porta', 'chute', 'queda', 'povo', 'passos', 'arranca', 'carro', 'vidro', 'sirene', 'tijolo')}
 q, c, v_, tj, ar, pa, po = ini(S['queda']), ini(S['chute']), ini(S['vidro'], .15), ini(S['tijolo']), ini(S['arranca'], .12), S['passos'], ini(S['porta'], .5)
@@ -131,7 +136,7 @@ for p in PL:  # passos, tiros, estrelas, dinheiro
     t, d, cl = p['t'], p['d'], p['clipes']
     if '09_01' in cl and p['id'] != 'v_porrada': poe(fx, t, corta(laco(corta(pa, .1, 2.6), d), 0, d, .02, .1), .42)
     elif '35_01' in cl:
-        for k, u in enumerate(np.arange(.12, min(d, 1.2 if p['id'] in ('m_entra', 'g_grito', 'g_chegam') else 9), .52)): poe(fx, t + u, flt(corta(ini(pa), 0, .16, .002, .1), 'low', 2600), .26, .12 * (-1) ** k)
+        for k, u in enumerate(np.arange(.12, min(d, 1.2 if p['id'] in ('m_entra', 'i_grito', 'i_maluco', 'i_zunido') else 9), .52)): poe(fx, t + u, flt(corta(ini(pa), 0, .16, .002, .1), 'low', 2600), .26, .12 * (-1) ** k)
     e = 1 / .62 if p['id'] == 'z_cai' else 1
     for k, u in enumerate(p['tiros']): poe(fx, t + u * e, TI[k % 4], .62 if len(p['tiros']) > 2 else .95, .15 * (-1) ** k)
     ant = 0
@@ -143,25 +148,33 @@ for p in PL:  # passos, tiros, estrelas, dinheiro
     if p['placa']: poe(fx, t + .02, zum(.28, 400, 2400), .18)
 def longe(i, L_, g=.30):
     for k, u in enumerate(L_): poe(fx, P[i] + u, TL_[k % 4], g, .5 * (-1) ** k)
-longe('m_sobe', (.35, .5, .62, 1.1, 1.3, 1.42, 1.75), .42); longe('y_sobe', (.5, .65, 1.2)); longe('m_mansao', (.6, .8, 1.9), .18); longe('m_porta', (.4, .55), .15); longe('w_super', (.4, .55, 1.6, 1.75, 2.9, 3.05, 3.9), .35); longe('z_procura', (.7, .85, 1.9, 2.02), .28); longe('z_sexta', (1.6, 1.75), .12); longe('y_trava', (.5, .95, 1.5, 2.3), .5); longe('m_sombra', (2.2, 2.35), .12)
-for i, L_ in (('y_trava', (.5, .95, 1.5, 2.3)), ('m_tiroteio', (.5, 1.2)), ('w_super', (.5, 1.4, 2.0, 2.9))):
+def cada(ids, f):
+    for i in ids:
+        if i not in P: print('som sem plano', i); continue
+        f(P[i], Z[i])
+for i, L_, g in (('m_sobe', (.35, .5, .62, 1.1, 1.3, 1.42, 1.75), .42), ('y_sobe', (.5, .65, 1.2), .30), ('m_mansao', (.6, .8, 1.9, 3.4), .18), ('m_trancada', (.4, .55), .15), ('m_assusta', (.5, .65, 1.9), .2), ('w_super', (.4, .55, 1.6, 1.75, 2.9, 3.05, 3.9, 5.2, 5.4), .35), ('j_favor', (.6, .75), .2), ('k_subi', (.3, .45, 1.2, 1.35, 2.2), .4), ('k_correm', (.4, .55, 1.3), .4), ('z_procura', (.7, .85, 1.9, 2.02, 4.1), .28), ('z_sexta', (1.6, 1.75), .12), ('y_trava', (.5, .95, 1.5), .5), ('g_fica', (.3, 1.1), .5), ('m_capeta', (.6, .75, 2.2, 2.35), .35), ('f_quarentaeum', (1.2, 1.35, 3.6, 5.1, 5.25), .16), ('m_sombra', (2.2, 2.35), .12)): longe(i, [u for u in L_ if u < Z[i] - P[i]], g)
+for i, L_ in (('y_trava', (.5, .95, 1.5)), ('m_tiroteio', (.5, 1.2)), ('w_super', (.5, 1.4, 2.0, 2.9)), ('g_fica', (.3, 1.1))):
     for u in L_: poe(fx, P[i] + u, tj[:int(.5 * SR)], .32); poe(fx, P[i] + u - .1, zum(.16, 2500, 8000), .16)
-for u in (.7, .85, 1.0): poe(fx, P['g_sombra'] + u, TI[int(u * 20) % 4], 1.15)
-n = int(1.3 * SR); poe(fx, P['g_sombra'] + 1.05, est(np.sin(2 * np.pi * 3900 * np.arange(n) / SR) * np.linspace(1, 0, n) ** 1.5), .06)  # zumbido
+for u in (.7, .85, 1.0): poe(fx, P['i_enche'] + u, TI[int(u * 20) % 4], 1.15)
+n = int(1.3 * SR); poe(fx, P['i_enche'] + 1.05, est(np.sin(2 * np.pi * 3900 * np.arange(n) / SR) * np.linspace(1, 0, n) ** 1.5), .06)  # zumbido
 t0 = P['v_porrada'] + .60; poe(fx, t0 - .2, zum(.24), .4); pancada(fx, t0, .95); poe(fx, t0 + .5, tj[:int(.6 * SR)], .35); tombo(P['v_porrada'] + 1.5, .6)
-poe(fx, P['v_assalto'], zum(.3), .2); poe(fx, P['f_braco'] + .30, tapa(), .55); poe(fx, P['f_braco'] + .30, grave, .35); poe(fx, P['p_abraco'] + .3, tapa(50, (150, 1400), .1), .22); poe(fx, P['g_mae'] - .1, tapa(50, (150, 1400), .1), .1)
-for i, u, g in (('y_babá', .35, .4), ('y_fechado', .28, .4), ('y_quinta', .38, .3), ('w_vai', .3, .25)): poe(fx, P[i] + u, tapa(60, (200, 2600), .08), g)
-poe(fx, P['f_bebe'] + 2.1, corta(v_, 0, .12, .001, .08), .12); poe(fx, P['m_porta'] + 1.5, zum(.22), .3); pancada(fx, P['m_porta'] + 1.72, 1.); poe(fx, P['m_porta'] + 1.74, tj, .55); poe(fx, P['g_chegam'] + .02, po[:int(.6 * SR)], .6)
-poe(fx, P['g_grito'] + .4, tapa(40, (120, 1800), .12), .5); poe(fx, P['g_grito'] + .4, grave, .5); pancada(fx, P['g_parede'] + .05, .7); poe(fx, P['g_sacola'] + .48, tapa(30, (120, 2400), .16), .6); poe(fx, P['g_sacola'] + .48, grave, .5); poe(fx, P['g_jornal'], zum(.35, 700, 4000), .3)
-for u in (.6, 1.8, 3.0): poe(fx, P['g_lama'] + u, flt(q, 'low', 700)[:int(.5 * SR)], .22)
-poe(fx, P['z_cai'] + .02, TI[2], .25); tombo(P['z_cai'] + 1.95, .75); poe(fx, P['v_volta'], corta(ar, 0, 1.6, .01, 1), .12); poe(fx, P['l_taxi'], corta(ar, 0, 2.6, .01, 1.4), .24); poe(fx, P['p_vai'] + 1.6, corta(ar, 0, 2.6, .05, 1.4), .22)
+poe(fx, P['v_assalto'], zum(.3), .2); poe(fx, P['p_abraco'] + .3, tapa(50, (150, 1400), .1), .22); poe(fx, P['i_mae'] - .1, tapa(50, (150, 1400), .1), .1)
+cada(('f_agarra',), lambda a, b: (poe(fx, a + .30, tapa(), .55), poe(fx, a + .30, grave, .35)))
+for i, u, g in (('y_babá', .35, .4), ('y_fechado', .28, .4), ('w_vai', .3, .25), ('i_outra', .4, .22)): poe(fx, P[i] + u, tapa(60, (200, 2600), .08), g)
+chuta = Z['m_porta'] - P['m_porta']; poe(fx, P['m_porta'] + 1.5, zum(.22), .3); pancada(fx, P['m_porta'] + 1.72, 1.); poe(fx, P['m_porta'] + 1.74, tj, .55); poe(fx, P['i_zunido'] + .02, po[:int(.6 * SR)], .6)
+poe(fx, P['i_grito'] + .4, tapa(40, (120, 1800), .12), .5); poe(fx, P['i_grito'] + .4, grave, .5); pancada(fx, P['i_parede'] + .05, .7); poe(fx, P['i_sacola'] + .48, tapa(30, (120, 2400), .16), .6); poe(fx, P['i_sacola'] + .48, grave, .5); poe(fx, P['i_jornal'], zum(.35, 700, 4000), .3)
+for u in (.6, 1.8, 3.0): poe(fx, P['i_lama'] + u, flt(q, 'low', 700)[:int(.5 * SR)], .22)
+poe(fx, P['k_calor'] + .10, TI[2], .95); poe(fx, P['k_calor'] + .10, grave, .8); tombo(P['z_cai'] + 1.95, .75); poe(fx, P['v_volta'], corta(ar, 0, 1.6, .01, 1), .12); poe(fx, P['l_taxi'], corta(ar, 0, 2.6, .01, 1.4), .24); poe(fx, P['p_vai'] + 1.6, corta(ar, 0, 2.6, .05, 1.4), .22); poe(fx, P['m_caveirao'], corta(flt(S['carro'], 'low', 420), 0, min(8, Z['m_caveirao'] - P['m_caveirao']), .3, .5), .7)
 poe(fx, P['p_titulo'] + .02, c, .55); poe(fx, P['p_titulo'] + .02, grave, .7)
-for i in ('l_zap',):
-    for u in (.12, 1.1): bip(fx, P[i] + u, 1175, .07, .10); bip(fx, P[i] + u + .08, 1568, .12, .10)
-for i in ('f_ligacao', 'w_liga', 'w_morreu'):
-    for u in (0, .09): bip(fx, P[i] + u, 780, .05, .06)
-for i in ('p_doutor', 'p_clinica', 'f_viva', 'y_cama', 'g_operou', 'g_mae'):
-    for u in np.arange(.15, Z[i] - P[i] - .1, 1.05): bip(fx, P[i] + u, 1046, .08, .045)
+def zap(a, b):
+    for u in (.12, 1.1): bip(fx, a + u, 1175, .07, .10); bip(fx, a + u + .08, 1568, .12, .10)
+cada(('l_zap', 'd_zapzap'), zap)
+def fone(a, b):
+    for u in (0, .09): bip(fx, a + u, 780, .05, .06)
+cada(('f_toca', 'w_liga', 'w_morreu'), fone)
+def monitor(a, b):
+    for u in np.arange(.15, b - a - .1, 1.05): bip(fx, a + u, 1046, .08, .045)
+cada(('b_hcpm', 'p_doutor', 'p_clinica', 'f_viva', 'y_cama', 'i_operou', 'i_mae'), monitor)
 poe(fx, P['z_porque'], est(np.sin(2 * np.pi * 1046 * np.arange(int(3.2 * SR)) / SR) * np.linspace(1, .0, int(3.2 * SR))), .045)
 for i, g in (('s_remedio', .25), ('f_vazio', .22)):
     for u in np.arange(.35, 1.6, .13): poe(fx, P[i] + u, tapa(150, (2500, 8000), .03), g * rng.uniform(.5, 1))
