@@ -78,3 +78,8 @@ N = dict(
  moleque=dict(pele_de='corre4', body=B(1, 20, .3, .2, .75), alt=1.64, cab=1.17, mao=1.06, pele='#7a4a32', olho='brown', face=dict(eyeSize=1., noseWidth=.4, chinWidth=-.4, lips=.4), x={}, itens=[('nene', 'short01', '#17100e'), ('corre4', 'eyebrow003', '#120d0b'), ('corre4', 'elvs_crude_t-shirt_male', '#4f86b8'), ('corre4', 'toigo_harem_pants', '#6a5a44'), ('corre4', 'shoes05', '#c8bca8')]),
  bacana=dict(pele_de='pai', body=B(1, 45, .5, .65, .0), alt=1.78, cab=1.10, mao=1.05, pele='#e0a88a', olho='green', face=dict(noseSize=.3, chinWidth=.5, headWidth=.3, lips=-.3), x={'neck/neck-double-incr': .5}, itens=[('beto', 'short02', '#7a5a3a'), ('pai', 'eyebrow002', '#5a4030'), ('chefe', 'spamrakuen_sagerfrogs_glasses_01', '#101014'), ('corre5', 'male_casualsuit01', None), ('corre5', 'shoes06', None)]),
 )
+N.update(
+ ladrao2=dict(N['ladrao'], alt=1.79, pele='#7d4d33', body=B(1, 26, .5, .35, .7), itens=[('corre5', 'eyebrow005', '#120d0b'), ('corre4', 'elvs_crude_t-shirt_male', '#8a3a2a'), ('pm', 'cortu_cargo_pants', '#5a5644'), ('beto', 'shoes05', '#d8d2c4')]),
+ dama=dict(N['esposa'], pele='#cf9a78', body=B(0, 35, .5, .5, .15), alt=1.68, itens=[('patroa', 'toigo_inverted_bob', '#b0402a'), ('moca', 'eyebrow007', '#3a2015'), ('moca', 'toigo_shift_dress', '#b02a3a'), ('fernanda', 'shoes05', '#2a2a2e')]),
+ filha=dict(N['esposa'], pele='#a86c4a', body=B(0, 12, .4, .35, .4), alt=1.06, cab=1.42, face=dict(eyeSize=.9, lips=.2, noseSize=-.4, chinWidth=-.4), itens=[('povo2', 'bob01', '#7a2e16'), ('moca', 'eyebrow007', '#5a2412'), ('moca', 'toigo_shift_dress', '#e8b83a'), ('fernanda', 'shoes05', '#f0ece2')]),
+)

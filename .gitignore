@@ -3,3 +3,4 @@ build/
 dist/
 v3/*.out.js
 __pycache__/
+v3/**/*.out.js
