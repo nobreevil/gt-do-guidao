@@ -87,6 +87,13 @@ Leia inteiro antes de mexer e abra as imagens de `v3/referencia/`. Serve para qu
 | Mão agarra o vazio quando um segura o outro | A pose de quem vem depois ainda não foi calculada | Em `gente`, a ordem conta: primeiro quem agarra, depois quem segura o braço dele |
 | Palavra leve censurada na legenda | Troca automática pegou "porrada" | Conferir a legenda contra `falas.txt` |
 | Teto preto ou buraco no vídeo em pé | O quadro alto mostra o que o deitado escondia | Olhar todos os planos em pé antes do render |
+| Sapato furando o cobertor | Cobertor com forma fixa, corpo com outra | Cobertor desce em cima do corpo (`cobre`). Olhar todo plano de cama |
+| Pessoa cortada na borda da tela | Câmera mirada em um só, figurante caindo na beirada | Rodar `node v3/bem/quadra.mjs`. Ou a pessoa entra inteira, ou sai de vez. Ombro em primeiro plano pode |
+| Mão da frente longe do fuzil | Arma em pose que o braço não alcança | Arma atravessada no peito, perto do corpo, com as duas mãos em cima dela |
+| Cabeça tombando para trás em conversa | Quem é calculado antes mirava o outro numa pose que ainda não existia | `onde` usa `_cab`, a posição real da cabeça. `NIVEL` impede olhar para o alto sem motivo |
+| Ator sai do quadro em plano comprido | Câmera parada e pessoa andando | Câmera `segue`, ou o caminho cabe no enquadramento. Ver o começo e o fim do plano |
+| Mão tapando o rosto de quem fala | Gesto automático ou cigarro na hora da fala | `quieto: 1`, ou gesto no peito e na cintura |
+| Série ficou com partes de 2 a 3 minutos | Cada parte era um ato inteiro | Mais partes, cada uma com gancho e final próprios |
 | "Tirou os palavrões, os lugares e a graça" (segundo filme) | Eu suavizei a história e encurtei sem avisar | Roteiro fiel ao texto original: gíria de batalhão, nomes de bairros, faculdades e instituições, piadas e partes pesadas. O que não puder entrar é dito antes. `v3/bem/falas2.txt` é o roteiro aprovado |
 | Objeto grudado no pulso, dedos soltos, mão dentro da pedra | Objeto preso a um ponto fixo e dedos com valor chutado | `v3/bem/pegada.js`: `agarra(A, l, forma, …)` põe a palma no objeto e fecha cada dedo até encostar; `poeNa` cola o objeto na mão. Objeto novo ganha uma linha em `FORMA` |
 | Calça aparecendo nas costas da camisa, meia furando a calça, preto na gola | Uma camada de roupa saindo por fora da outra | `porDentro`, em `v3/bem/filme.js`, encolhe a camada de baixo. Olhar todo personagem novo também de costas |
@@ -121,25 +128,31 @@ Tudo é função do tempo. Nunca use aleatório nem estado entre quadros: o rend
 
 ### 3.1 Segundo filme: `v3/bem/` ("Agora Vai Ficar Tudo Bem")
 
-Feito em pé (1080×1920), em 10 partes, com elenco, cenários e som próprios. Usa o mesmo motor. É o melhor ponto de partida para um vídeo novo.
+Versão fiel à história, com uns 23 minutos, feita em pé (1080×1920) e também deitada, em 21 shorts, com elenco, cenários e som próprios. Usa o mesmo motor. É o melhor ponto de partida para um vídeo novo.
+
+A primeira versão (8 minutos, texto suavizado) foi recusada: "tirou tudo que fazia a história ser engraçada". Palavrão, dialeto, nome de lugar e frase pesada **ficam**. Só palavra muito pesada leva "piii".
 
 | Arquivo | Conteúdo |
 |---|---|
-| `parte1.js`, `parte2.js`, `parte3.js` | Planos. `.flash` de cada parte guarda os lances do gancho |
-| `roteiro.js`, `roteiro.md` | Ordem, frase de gancho e de final; história e adaptações |
-| `base.js` | `P` (plano), `E` (pessoa com fala, olhar e escuta automáticos) e câmeras prontas: `rosto`, `corpo`, `dois`, `ombro`, `fixa` |
-| `lugares.js`, `coisas.js` | Cenários por hora do dia; armas, celular, dinheiro, lágrimas |
+| `falas2.txt` | Roteiro aprovado: `id|quem|direção|texto`. `falas.txt` e `voz/falas.json` são da versão recusada |
+| `ato1.js` (partes 1 a 3), `ato2.js` (4 a 6), `ato3.js` (7 a 10) | Planos |
+| `parte1.js` a `parte3.js` | Planos da versão recusada. `usa('id', {…})` aproveita um deles e troca só o que for dado |
+| `roteiro.js` | Ordem dos atos, divisão em shorts (`SERIE`: primeiro plano, ganchos, lances) |
+| `base.js` | `P` (plano), `E` (pessoa com fala, olhar e escuta automáticos) e câmeras: `rosto`, `corpo`, `dois`, `ombro`, `fixa`, `segue` (anda junto de quem corre) e `monta` (corta entre câmeras numa palavra da fala) |
+| `gesto2.js`, `lente.js` | Gestos deste filme; foco, luz de rosto e acabamento da imagem |
+| `lugares.js`, `coisas.js` | Cenários por hora do dia; armas, celular, dinheiro, lágrimas, cobertor, cartazes |
+| `deitado.js` | Câmera refeita para 16:9; ajuste por plano em `AJ` |
 | `gente.py`, `papeis.py`, `extras.py` | Gerador do elenco |
-| `falas.txt`, `vozes.py`, `voz/` | Texto, corte das gravações e vozes |
+| `provisorio.py` | Voz muda com duração estimada: dá para animar e conferir tudo **antes** de gastar crédito |
+| `vozes.py` | `pede` monta os textos para gravar; `corta` separa as falas e marca o "piii" |
 | `mixa.py` | Som. Violão, percussão, tiros, mar e passarinho são sintetizados, sem crédito |
-| `folha.mjs`, `cartoes.mjs` | Folha de contato dos planos e dos ganchos |
-| `faz.sh` | Faz tudo: som, quadros, filme inteiro e 10 partes |
+| `folha.mjs`, `quadra.mjs`, `cartoes.mjs` | Folha de planos (`c` = um quadro por corte), gente cortada na borda, ganchos |
+| `faz.sh` | Faz tudo: som, quadros, filme em pé e shorts; com `LARGO=1`, o deitado |
 
-**Versão deitada (16:9):** `LARGO=1` na frente das ferramentas (`folha.mjs`, `todos.mjs`, `rende.mjs`). As cenas, o som e os tempos são os mesmos; `deitado.js` refaz a câmera (acerto por plano na tabela `AJ`) e `hud.css` tem o painel em `.largo`. `todos.mjs` abre todos os planos em miniatura e acusa erro: rode antes de todo render. Para continuar um render que caiu: `CONTINUA=1`.
-
-**Versão nova em andamento (roteiro fiel, 15 a 20 min):** falas em `falas2.txt`. Vozes escolhidas pelo dono: Arthur e narração = Gabriel `ybT9EL9NMy8gLjKo6TCr`; mãe = Edna `FrCDCQwye0euHmliGxP9`. As outras continuam.
-
-Sem `d`, o plano dura até a fala acabar (`sobra` acrescenta). As ferramentas da parte 5 funcionam com `FILME=bem` na frente. `python3 v3/lista.py` lê a saída igual.
+- Plano sem `d` dura até a fala acabar (`sobra` acrescenta) ou até uma palavra (`ate: 'palavra'`). Trocou a voz? Os planos se ajustam sozinhos. Rode `tempos.mjs` e confira de novo.
+- Rosto de quem está deitado ou de olho fechado vai em `r`, dentro de `E`.
+- `quieto: 1` tira o gesto automático de quem fala: use quando a mão tapar o rosto.
+- As ferramentas da parte 5 funcionam com `FILME=bem` na frente. `python3 v3/lista.py` lê a saída igual.
 
 ## 4. Como fazer um vídeo novo
 
