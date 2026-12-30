@@ -28,6 +28,6 @@ for q, L in B.items():
     cor = cor[::-1]; R_ = sorted([(gj - gi) / 100 for c, (gi, gj) in enumerate(G[1:-1], 1) if c not in cor], reverse=True)[:4]; print('--', q, 'menor escolhida', min([(G[c][1] - G[c][0]) / 100 for c in cor] or [0]), 'maiores descartadas', R_); lim_ = [(a, a)] + [G[c] for c in cor] + [(b, b)]
     for s, (i, x) in enumerate(L):
         p, r = lim_[s][1], lim_[s + 1][0]; p, r = max(0, p - 4), min(len(e), r + 9); z = y[p * h:r * h].copy(); fi, fo = int(.012 * SR), int(.05 * SR); z[:fi] *= np.linspace(0, 1, fi); z[-fo:] *= np.linspace(1, 0, fo); wavfile.write(f'{D}/voz/{i}.wav', SR, (np.clip(z, -1, 1) * 32767).astype(np.int16)); m = SR // 24; w = np.array([np.sqrt((z[u:u + m] ** 2).mean()) for u in range(0, len(z), m)]); w = np.clip(w / (np.percentile(w, 88) + 1e-6), 0, 1)
-        J[i] = dict(d=round(len(z) / SR, 2), txt=re.sub(r'\[.*?\] *', '', x).replace('porra', '*%#!'), q=T[i][0], env=[round(float(u), 2) for u in w]); print(f'{i} {J[i]["d"]:5.2f}s {len(x) / J[i]["d"]:4.1f} c/s pausa {(lim_[s + 1][1] - lim_[s + 1][0]) / 100:.2f}  {x[:50]}')
-J['y07']['pi'] = [[.24, .52]]
+        J[i] = dict(d=round(len(z) / SR, 2), txt=re.sub(r'\[.*?\] *', '', x).replace('porra ', '*%#! '), q=T[i][0], env=[round(float(u), 2) for u in w]); print(f'{i} {J[i]["d"]:5.2f}s {len(x) / J[i]["d"]:4.1f} c/s pausa {(lim_[s + 1][1] - lim_[s + 1][0]) / 100:.2f}  {x[:50]}')
+J['y07']['pi'] = [[.30, .58]]
 json.dump(J, open(D + '/voz/falas.json', 'w'), ensure_ascii=False); print('total', round(sum(v['d'] for v in J.values()), 1))

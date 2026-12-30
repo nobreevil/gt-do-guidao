@@ -29,6 +29,12 @@ Leia inteiro antes de mexer e abra as imagens de `v3/referencia/`. Serve para qu
 
 **A ideia:** desenho adulto caricato com cara de jogo de crime em mundo aberto, noite brasileira, humor seco. Precisa parecer produção profissional: a animação sozinha tem de prender quem assiste.
 
+**Estética brasileira, em todos os vídeos daqui para a frente.** Pedido do dono depois do primeiro filme: "teve uma estética mais neon, Miami; eu quero que os vídeos tenham uma estética mais brasileira". Na prática:
+- Nada de roxo e rosa neon. Céu azul de dia, laranja no fim de tarde, azul-escuro com luz amarela de poste à noite. Sombra azulada, contra-luz dourada.
+- Lugares com cara de Brasil: morro com casas coloridas, laje, fio de poste, bandeirinha, piso vermelho, filtro de barro, calçadão, boteco com azulejo.
+- Trilha de violão, surdo, tamborim e pandeiro.
+- As paletas prontas estão em `HORA`, em `v3/bem/lugares.js`. Onde este manual falar de céu roxo e contra-luz rosa, vale só para "Só Vim de Carona".
+
 **Visual**
 - 3D com **cel shading**: luz em degraus, corte seco entre luz e sombra. Nada de degradê suave, plástico ou realismo. Usar sempre os materiais `cel` e `traco` de `cel.js`.
 - **Contorno** escuro (`#0b0713`), fino e constante, mais leve ao longe.
@@ -76,6 +82,10 @@ Leia inteiro antes de mexer e abra as imagens de `v3/referencia/`. Serve para qu
 | Entrou na viatura "do nada" | Faltou a cena de ligação | Mostrar causa e efeito: quem chama, chegada, conversa, entrada |
 | Personagem flutuando | Pé ou quadril sem apoio | Pé no chão, quadril no assento (`senta`), corpo no solo depois da queda |
 | Poste cobrindo a tela por um quadro | Objeto passando por dentro da câmera | Em rua com `dist`, registrar o que é alto em `L.postes`. Rodar `pisca` |
+| Fala por cima de quem está de costas, ou alguém tapando a ação | Câmera em pé é estreita: cabe pouca gente lado a lado | Ver todo plano em dois instantes com `folha.mjs`. Afastar, pôr a câmera de perfil ou aproximar as pessoas |
+| Personagem parece sem roupa | Roupa da cor da pele (vestido laranja em pele morena) | Roupa sempre com cor bem longe da pele |
+| Mão agarra o vazio quando um segura o outro | A pose de quem vem depois ainda não foi calculada | Em `gente`, a ordem conta: primeiro quem agarra, depois quem segura o braço dele |
+| Palavra leve censurada na legenda | Troca automática pegou "porrada" | Conferir a legenda contra `falas.txt` |
 | Teto preto ou buraco no vídeo em pé | O quadro alto mostra o que o deitado escondia | Olhar todos os planos em pé antes do render |
 
 ## 3. Mapa de `v3/`
@@ -104,6 +114,24 @@ Tudo é função do tempo. Nunca use aleatório nem estado entre quadros: o rend
 - Contato medido no milímetro (luta, agarrão) entra em `FIRME`, em `filme.js`, para ficar sem mola.
 - Tapa, socos e a mão no volante marcam `A.preso[l] = 1` ou usam gesto que já marca.
 - Um plano mudou de duração? Som, `serie.json` e tempos mudam junto: rode `tempos.mjs` e `mixa.py` de novo e refaça o que depende deles.
+
+### 3.1 Segundo filme: `v3/bem/` ("Agora Vai Ficar Tudo Bem")
+
+Feito em pé (1080×1920), em 10 partes, com elenco, cenários e som próprios. Usa o mesmo motor. É o melhor ponto de partida para um vídeo novo.
+
+| Arquivo | Conteúdo |
+|---|---|
+| `parte1.js`, `parte2.js`, `parte3.js` | Planos. `.flash` de cada parte guarda os lances do gancho |
+| `roteiro.js`, `roteiro.md` | Ordem, frase de gancho e de final; história e adaptações |
+| `base.js` | `P` (plano), `E` (pessoa com fala, olhar e escuta automáticos) e câmeras prontas: `rosto`, `corpo`, `dois`, `ombro`, `fixa` |
+| `lugares.js`, `coisas.js` | Cenários por hora do dia; armas, celular, dinheiro, lágrimas |
+| `gente.py`, `papeis.py`, `extras.py` | Gerador do elenco |
+| `falas.txt`, `vozes.py`, `voz/` | Texto, corte das gravações e vozes |
+| `mixa.py` | Som. Violão, percussão, tiros, mar e passarinho são sintetizados, sem crédito |
+| `folha.mjs`, `cartoes.mjs` | Folha de contato dos planos e dos ganchos |
+| `faz.sh` | Faz tudo: som, quadros, filme inteiro e 10 partes |
+
+Sem `d`, o plano dura até a fala acabar (`sobra` acrescenta). As ferramentas da parte 5 funcionam com `FILME=bem` na frente. `python3 v3/lista.py` lê a saída igual.
 
 ## 4. Como fazer um vídeo novo
 
