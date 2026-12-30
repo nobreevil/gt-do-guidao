@@ -57,7 +57,7 @@ N = dict(
  arthur_op=A_(itens=CA + OP, colete='#20222a', cinto='#101014'),
  arthur_gat=A_(itens=CA + PM_, colete='#1f2a45', cinto='#15141a'),
  mae2=dict(pele_de='mae', body=B(0, 58, .4, .52, .55), alt=1.58, cab=1.13, mao=1., pele='#9c6644', olho='brown', face=dict(noseWidth=.4, eyeSize=.35, lips=.3, cheekbones=.4, chinWidth=-.2), x={'head/head-round': .4, 'eyes/l-eye-bag-incr': .5, 'eyes/r-eye-bag-incr': .5},
-   itens=[('patroa', 'toigo_inverted_bob', '#8f8580'), ('mae', 'eyebrow006', '#4a3a34'), ('moca', 'toigo_shift_dress', '#b8693a'), ('mae', 'shoes01', '#8a4a30')]),
+   itens=[('patroa', 'toigo_inverted_bob', '#8f8580'), ('mae', 'eyebrow006', '#4a3a34'), ('moca', 'toigo_shift_dress', '#4f86a8'), ('mae', 'shoes01', '#8a4a30')]),
  juliana=J_(itens=CJ + [('patroa', 'joepal_crude_t-shirt_female', '#cf9a3c'), ('beto', 'toigo_wool_pants', '#5b7fa8'), ('fernanda', 'shoes05', '#f0ece2')]),
  juliana_g=J_(itens=CJ + [('moca', 'toigo_shift_dress', '#3f8f7f'), ('fernanda', 'shoes05', '#f0ece2')], x={'head/head-oval': .6, 'stomach/stomach-pregnant-incr': 1.5}),
  yuri=Y_(itens=CY + PM_, colete='#1f2a45', cinto='#15141a'),
