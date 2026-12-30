@@ -1,0 +1,6 @@
+# vídeos em alta qualidade e prévias da página de downloads, a partir dos quadros já renderizados em build/lab
+cd "$(dirname "$0")/.."; mkdir -p dist/hq dist/previa; X="-c:v libx264 -preset slow -tune animation -pix_fmt yuv420p -profile:v high -bf 2 -g 12 -color_primaries bt709 -color_trc bt709 -colorspace bt709 -movflags +faststart"
+s(){ ffmpeg -v error -y -framerate 24 -i build/lab/sq/$1/%05d.jpg -i build/lab/s$1.wav -af loudnorm=I=-14:TP=-1.2:LRA=11 -ar 48000 -vf scale=out_color_matrix=bt709:out_range=tv $X -crf 15 -threads 2 -c:a aac -b:a 320k -shortest "dist/hq/so-vim-de-carona-parte-$1.mp4"; ffmpeg -v error -y -i "dist/hq/so-vim-de-carona-parte-$1.mp4" -vf scale=540:-2 -c:v libx264 -crf 26 -preset medium -threads 2 -c:a aac -b:a 128k -movflags +faststart dist/previa/p$1.mp4; }
+for p in "1 2" "3 4" "5 6" "7 8"; do for n in $p; do s $n & done; wait; done; echo shorts ok
+ffmpeg -v error -y -framerate 24 -i build/lab/q2/%05d.jpg -i build/lab/mix.wav -af loudnorm=I=-14:TP=-1.2:LRA=11 -ar 48000 -vf scale=out_color_matrix=bt709:out_range=tv $X -crf 17 -c:a aac -b:a 320k -shortest dist/hq/so-vim-de-carona-filme-completo.mp4
+ffmpeg -v error -y -i dist/hq/so-vim-de-carona-filme-completo.mp4 -vf scale=854:-2 -c:v libx264 -crf 27 -preset medium -c:a aac -b:a 128k -movflags +faststart dist/previa/p0.mp4; ls -la dist/hq dist/previa; echo tudo ok

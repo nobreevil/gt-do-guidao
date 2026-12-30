@@ -67,3 +67,7 @@ Gestos de conversa (`prosa`) usam braços gravados (CMU); os demais passam por u
 `v3/serie.json` divide o filme em 8 partes, com gancho, trechos e final de cada uma. `v3/pe.js` refaz o enquadramento em 9:16 em volta de quem importa e `v3/serie.js` desenha gancho, legenda curta e a chamada da próxima parte.
 
 `bash v3/faz_serie.sh` faz tudo (som, quadros e .mp4) e `node v3/olhas.mjs folha.jpg 10 1:0-68:20` gera a folha de contato.
+
+## Página de downloads
+
+`python3 v3/site/monta.py` junta em `dist/site` os vídeos de alta qualidade (`dist/hq`), as prévias (`dist/previa`), as capas (`node v3/thumbs.mjs dist/capas`) e os textos de `v3/site/index.html` (título, descrição e tags de cada vídeo).
