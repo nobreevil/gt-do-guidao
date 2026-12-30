@@ -87,6 +87,9 @@ Leia inteiro antes de mexer e abra as imagens de `v3/referencia/`. Serve para qu
 | Mão agarra o vazio quando um segura o outro | A pose de quem vem depois ainda não foi calculada | Em `gente`, a ordem conta: primeiro quem agarra, depois quem segura o braço dele |
 | Palavra leve censurada na legenda | Troca automática pegou "porrada" | Conferir a legenda contra `falas.txt` |
 | Teto preto ou buraco no vídeo em pé | O quadro alto mostra o que o deitado escondia | Olhar todos os planos em pé antes do render |
+| "Tirou os palavrões, os lugares e a graça" (segundo filme) | Eu suavizei a história e encurtei sem avisar | Roteiro fiel ao texto original: gíria de batalhão, nomes de bairros, faculdades e instituições, piadas e partes pesadas. O que não puder entrar é dito antes. `v3/bem/falas2.txt` é o roteiro aprovado |
+| Objeto grudado no pulso, dedos soltos, mão dentro da pedra | Objeto preso a um ponto fixo e dedos com valor chutado | `v3/bem/pegada.js`: `agarra(A, l, forma, …)` põe a palma no objeto e fecha cada dedo até encostar; `poeNa` cola o objeto na mão. Objeto novo ganha uma linha em `FORMA` |
+| Calça aparecendo nas costas da camisa, meia furando a calça, preto na gola | Uma camada de roupa saindo por fora da outra | `porDentro`, em `v3/bem/filme.js`, encolhe a camada de baixo. Olhar todo personagem novo também de costas |
 
 ## 3. Mapa de `v3/`
 
@@ -132,6 +135,8 @@ Feito em pé (1080×1920), em 10 partes, com elenco, cenários e som próprios. 
 | `faz.sh` | Faz tudo: som, quadros, filme inteiro e 10 partes |
 
 **Versão deitada (16:9):** `LARGO=1` na frente das ferramentas (`folha.mjs`, `todos.mjs`, `rende.mjs`). As cenas, o som e os tempos são os mesmos; `deitado.js` refaz a câmera (acerto por plano na tabela `AJ`) e `hud.css` tem o painel em `.largo`. `todos.mjs` abre todos os planos em miniatura e acusa erro: rode antes de todo render. Para continuar um render que caiu: `CONTINUA=1`.
+
+**Versão nova em andamento (roteiro fiel, 15 a 20 min):** falas em `falas2.txt`. Vozes escolhidas pelo dono: Arthur e narração = Gabriel `ybT9EL9NMy8gLjKo6TCr`; mãe = Edna `FrCDCQwye0euHmliGxP9`. As outras continuam.
 
 Sem `d`, o plano dura até a fala acabar (`sobra` acrescenta). As ferramentas da parte 5 funcionam com `FILME=bem` na frente. `python3 v3/lista.py` lê a saída igual.
 

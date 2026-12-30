@@ -137,7 +137,7 @@ def constroi(nome):
         if it in escondidos(don): esc[escondidos(don)[it]] = True
     for i, o in enumerate(ossos): o['h'] = [round(float(x), 5) for x in O[i]]
     # pele: da malha oficial, só o que a roupa deixa ver
-    pel = Q[:, 1] - O[ix['pelvis']][1]; quad = (pel < .09) & (pel > -.075) & (np.abs(Q[:, 0]) < .26); some = esc | (quad if not R.get('sem_quadril') else False); I, U = [], {}; vs = []
+    pel = Q[:, 1] - O[ix['pelvis']][1]; quad = (pel < .09) & (pel > -.075) & (np.abs(Q[:, 0]) < .26); esc &= ~((Q[:, 1] > O[ix['neck_01']][1] - .125) & (np.abs(Q[:, 0]) < .15)); some = esc | (quad if not R.get('sem_quadril') else False); I, U = [], {}; vs = []
     for fa in BF:
         if some[fa[:, 0]].any(): continue
         t = []
