@@ -90,6 +90,7 @@ Leia inteiro antes de mexer e abra as imagens de `v3/referencia/`. Serve para qu
 | "Tirou os palavrões, os lugares e a graça" (segundo filme) | Eu suavizei a história e encurtei sem avisar | Roteiro fiel ao texto original: gíria de batalhão, nomes de bairros, faculdades e instituições, piadas e partes pesadas. O que não puder entrar é dito antes. `v3/bem/falas2.txt` é o roteiro aprovado |
 | Objeto grudado no pulso, dedos soltos, mão dentro da pedra | Objeto preso a um ponto fixo e dedos com valor chutado | `v3/bem/pegada.js`: `agarra(A, l, forma, …)` põe a palma no objeto e fecha cada dedo até encostar; `poeNa` cola o objeto na mão. Objeto novo ganha uma linha em `FORMA` |
 | Calça aparecendo nas costas da camisa, meia furando a calça, preto na gola | Uma camada de roupa saindo por fora da outra | `porDentro`, em `v3/bem/filme.js`, encolhe a camada de baixo. Olhar todo personagem novo também de costas |
+| Braço torto da Juliana na mesa, mão de quem dorme enfiada no corpo | Alvo da mão do lado contrário do corpo; coberta que a pessoa atravessava | `naMesa` leva cada mão para o próprio lado; `cama_` pousa as mãos na barriga ou na coberta, e `L.cama.vulto` cobre as pernas. Lembrar: quem olha para -x tem a esquerda em +z |
 
 ## 3. Mapa de `v3/`
 

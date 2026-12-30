@@ -12,7 +12,8 @@ export const E = (x, z, d, o = {}) => { const s = { ...o, trilha: o.trilha || [p
     o.faz?.(t, A, T); const q = onde(typeof o.olha === 'function' && o.olha.length === 1 && o.tempoOlha ? o.olha(t) : o.olha, A, T); if (q) olha(A, q, o.ow ?? .85); }; return s; };
 // ---- abraço: o corpo encosta e as mãos pousam nas costas do outro
 export const abraca = (A, B, w = 1, { y = .06, cima = 1, ang = .45 } = {}) => { for (const l of 'lr') { const s = S(l), b = cima ? 'spine_03' : 'spine_01', p = pele(B, b, PI + s * ang * (l === 'l' ? 1 : .6), y + (l === 'l' ? .05 : -.05), .03); mao(A, l, p, w, dir(A.osso.spine_02, s, cima ? .15 : -.5, .1)); palma(A, l, dir(B.osso[b], s * .9, cima ? .25 : .1, 0), dir(B.osso[b], 0, 0, -1), w); if (w > .5) { dedos(A, l, [.12, .14, .18, .22], .15); A.preso[l] = 1; } } };
-export const naMesa = (A, l, p, w = 1) => { mao(A, l, V(...p), w, dir(A.osso.spine_02, S(l), -.5, -.3)); palma(A, l, dir(A.osso.pelvis, -S(l) * .5, 0, 1), V(0, 1, 0), w); if (w > .5) { dedos(A, l, [.15, .18, .22, .28], .2); A.preso[l] = 1; } };
+// cada mão fica do próprio lado do corpo: alvo do lado errado é espelhado (era isso que cruzava os braços da Juliana)
+export const naMesa = (A, l, p, w = 1) => { const q = A.osso.pelvis, x = V(...p).sub(wp(q)).dot(dir(q, 1, 0, 0)); if (x * S(l) < -.04) p = [p[0], p[1], 2 * wp(q).z - p[2]]; mao(A, l, V(...p), w, dir(A.osso.spine_02, S(l), -.5, -.3)); palma(A, l, dir(A.osso.pelvis, -S(l) * .5, 0, 1), V(0, 1, 0), w); if (w > .5) { dedos(A, l, [.15, .18, .22, .28], .2); A.preso[l] = 1; } };
 // ---- câmeras. X.h(n) cabeça média do plano, X.y(n) para onde a pessoa está virada, X.m(n, t) bacia acompanhada com suavidade
 const tg = f => Math.tan(f * PI / 360), em = (h, D, fov, k) => h - D * tg(fov) * k;
 export const LARGO = typeof location !== 'undefined' && /largo/.test(location.search), marca = (f, v) => (f.larga = v, f); // LARGO = filme deitado; f.larga = já enquadra sozinha na tela larga

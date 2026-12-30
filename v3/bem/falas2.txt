@@ -1,4 +1,5 @@
 # ROTEIRO FIEL. id | quem | direção | texto   (N = Arthur narrando, A = Arthur, J = Juliana, M = mãe, Y = Yuri, B = Bigode, D = médico, R = bacana, C = coronel, S = caveira, V = vizinho, F = encarregado)
+# PIII no som e *%#! na legenda: buceta, bucetinha, sexo anal, goza, pirocas, piroca. O resto fica limpo.
 ## PRÓLOGO
 a01|N|cocky|Seja eu. Vinte e um aninhos, pivete ainda. Formado no CFAP: Centro de Formação e Aperfeiçoamento de Praças, em tailandês.
 a02|N|cocky|Carteira na mão, pistola no coldre. Polícia Militar do Estado do Rio de Janeiro. Abre aspas: fábrica de buceta.
@@ -32,13 +33,14 @@ c07|A|firm|Eles conseguiram levar alguma coisa?
 c08|J|frightened|Não, senhor.
 c09|A|dry|Senhor tá no céu. Pode me chamar de Costa. E procura andar em grupo, aqui é perigoso.
 c10|J|nervous|Eu sei, é que hoje eu vim de ônibus pra faculdade, e não sabia chegar na PUC sem ser por aqui.
-c11|N|mocking|Pronto. Patricinha da PUC. Aquele tipinho que abraça árvore, fuma maconha e faz sarau. Beijaço fora Temer, marcha pela paz, e contra a polícia.
+c11|N|mocking|Pronto. Patricinha da PUC. Aquele tipinho que abraça árvore, fuma maconha e faz sarau. Beijaço fora Temer, sexo anal contra o capital, marcha pela paz, e contra a polícia.
 c12|A|impatient|Você vai ficar aí parada ou o quê?
 c13|J|nervous|É que eu faço psicologia, e tô com um trabalho sobre violência. Teria como você me dar seu WhatsApp? Eu te mando um questionário. Se você topar, tem uma participação de quinhentos reais.
 c14|N|suspicious|Isso parecia caô. E PM que dá mole leva tiro. Mas ela abriu um sorrisinho meigo, meio desconcertado, e eu não tinha mais o que dizer.
 c15|B|furious|Caralho, seu viado! Eu te mando buscar coxinha e mate, e tu me traz um ganso dormindo?! Puta que pariu! Bota esse merda no carro e vamo embora logo daqui!
 c16|N|dreamy|Fui até o batalhão ouvindo o trololó do Bigode. Mas a minha mente tava na novinha, que eu nem perguntei o nome.
 ## PARTE 3
+d00|N|matter-of-fact|Quando se é polícia, irmão, essas paradas viram rotina. Cês iam ficar malucos com a quantidade de mina bonita que aparece pedindo ajuda, com a cara vermelha de tanto apanhar do namoradinho. Mas ela me chamou a atenção.
 d01|N|deadpan|Uma semana olhando pro WhatsApp. O Bigode quase me deu uma advertência. Só não deu porque viu que eu tava no grupo de putaria dos soldados, e pediu pra eu adicionar ele.
 d02|N|excited|No quinto dia eu já tava estressado. Depois de exatos sete dias, a filha da puta mandou a mensagem.
 d03|J|cheerful|Oi, lembra de mim? Érre ésse. Sou a Ju! Queria te ver na Confeitaria Colombo, lá no Forte de Copacabana, amanhã.
@@ -65,17 +67,17 @@ e03|M|playful|Arthur... quando você vai me apresentar essa menina?
 e04|A|embarrassed|Que menina, mãe?
 e05|M|laughing|Você acha que eu sou boba, rapaz? Chega tarde toda sexta, com cheiro de mulher e cara de adolescente. Ou tá apaixonado, ou ficou maluco!
 e06|N|ashamed|Ela tava melhorando. Achei que não teria problema economizar um pouquinho no remédio dela. Com o que eu juntasse, ia comprar um par de alianças.
-e07|N|amused|Sim, eu ia pedir direto em noivado. Vai tomar no cu, pedir em namoro é coisa de ensino médio. Óbvio que a gente já tava se pegando. E, rapaz, aquela patricinha...
-e08|N|deadpan|O Bigode já tinha desistido de dar esporro. Agora eu só tirava serviço em lugar cu: porta de boteco, guarda de trânsito, guarda escolar. Caguei baldes. Eu tava enfeitiçado.
+e07|N|amused|Sim, eu ia pedir direto em noivado. Vai tomar no cu, pedir em namoro é coisa de ensino médio. Óbvio que a gente já tava se pegando. Óbvio que já tava metendo. E rapaz, aquela patricinha mete muito. Namorada de PM é puta, irmão. Fiel mesmo a gente pega pra casar.
+e08|N|deadpan|O Bigode já tinha desistido de dar esporro. Agora eu só tirava serviço em lugar cu: porta de boteco, guarda de trânsito, guarda escolar. Caguei baldes. Aquela bucetinha maldita já tinha me enfeitiçado.
 e09|N|dreamy|Seis meses exatos. Mesmo lugar, mesma roupa do primeiro dia. O brilho dos prédios refletindo no mar, igual um espelho.
 e10|A|nervous|Juliana, eu preciso te contar uma coisa.
 e11|J|tenderly|Fala, mô.
 e12|A|emotional|Você é a única pessoa que me conhece de verdade. Seria covarde eu ter medo de assumir que te amo, e que não quero mais ninguém. Quer casar comigo?
-e13|N|warmly|Irmão, tu sabe o que é melhor que ser feliz? Fazer quem tu ama feliz. Ela cobriu o rosto e começou a chorar baixinho.
+e13|N|warmly|Irmão, tu sabe o que é melhor que ser feliz? Fazer quem tu ama feliz. Porra, a carinha dela quando goza é tão linda que dava até pra eu parar de comer ela, só pra apreciar aquele sorrisão bobo. Quando eu mostrei os anéis, foi tipo isso. Ela cobriu o rosto e começou a chorar baixinho.
 e14|A|softly|Não precisa chorar, amor. Eu tô aqui contigo.
 e15|J|crying|Você não entende, né? Nada disso é real, Arthur. Nada!
 e16|J|crying|Olha pra nós dois! Meu pai é diretor na Odebrecht. Minha mãe é doutora. E o meu namorado, o Renan, estuda comigo na PUC. A gente tem os mesmos amigos, a mesma vibe, tudo!
-e17|N|stunned|Epa. Epa. NAMORADO?! Que porra é essa?!
+e17|N|stunned|Epa. Epa. NAMORADO?! QUE PORRA É ESSA, VADIA?!
 ## PARTE 5
 f01|J|crying|Só Deus sabe o quanto eu te amo. Mas eu não posso. Sabe aquele trabalho que você me ajudou a fazer? Eu fui escolhida pra apresentar num evento da ONU, em Bruxelas. O voo é amanhã. Me perdoa.
 f02|N|tense|Ela levantou e começou a ir embora. Não faz nada, não faz nada, eu dizia pra mim mesmo. Não deu.
@@ -121,8 +123,8 @@ g20|N|deadpan|Yuri era maluco. Tava cagando pra dinheiro, pra status, essas merd
 g21|A|firm|Fechado.
 ## PARTE 7
 h01|N|cold|Meados de setembro. Oito operações. Mais de cinquenta quilos de cocaína. Vinte e sete fuzis. Dezenove menores. E sete vagabundos mortos. Uma promoção pra cabo. E trinta mil guardados.
-h02|N|amused|Uma bela manhã de terça, eu, o Yuri e mais dois do GAT, vendo a versão pornô da operação Lava Jato. A operação... Leva Jato. Excelente filme.
-h03|N|panicked|Quando entra na sala o coronel. Pera. Vocês não entenderam. Um CORONEL. Um cara que a gente só vê em solenidade e em retrato no mural. E ninguém teve a brilhante ideia de desligar a televisão.
+h02|N|amused|Uma bela manhã de terça, eu, o Yuri, mais feliz que tua mãe vendo um álbum de pirocas angolanas, e mais dois do GAT, vendo a versão pornô da operação Lava Jato. A operação... Leva Jato. Excelente filme.
+h03|N|panicked|Quando entra na sala o coronel. Pera. Vocês não entenderam. Um CORONEL. Um cara que a gente só vê em solenidade e em retrato no mural. Um cara que a gente não tem autorização nem pra chupar a piroca. Tem que ser no mínimo sargento. E ninguém teve a brilhante ideia de desligar a televisão.
 h04|C|solemn|Essa semana, uma megaoperação acontecerá na área do nosso batalhão. Os senhores irão ocupar o complexo do Chapadão, dando apoio ao BOPE. Terão a semana inteira pra se preparar.
 h05|C|amused|À vontade, cavalheiros.
 h06|N|serious|Chapadão. Dominado pelo Comando Vermelho. Pelo menos setenta homens armados, liderados pelo Ferrugem, o bandido queridinho da mídia.
@@ -131,6 +133,7 @@ h08|N|amused|Aí chegou o BOPE, com aquela entrada triunfal. Caveirão, fuzil pr
 h09|S|mocking|Isso aí, convencional! Vão subir a favela de triciclo, né? Os caveira mata, os convencional carrega os defunto!
 h10|S|mocking|Ei, convencional! Pega no meu...
 h11|N|deadpan|Isso é um GT de família.
+h11b|N|amused|Sabe quando tu tá prestes a comer uma mulher, e o sangue esquenta? Tu fica nervoso, mas quer mostrar o que tem. É mais ou menos por aí.
 h12|Y|intense|Porra, Arthur, hoje é nosso dia, irmão. Tira os problema da cabeça. No tiroteio é tu, tua arma, o vagabundo e a arma do vagabundo.
 h13|Y|intense|Sabe por que eu gosto tanto de guerra? Porque lá não importa quem tu é. No momento que a bala começa a voar, tu descobre o quanto quer viver, e o quanto tua vida vale a pena.
 h14|N|amused|Não é que o doente tinha razão?
@@ -159,12 +162,12 @@ i14|N|quietly|Lembre-se disso.
 j01|N|cold|Quando a gente se formou, já éramos dois monstrinhos. Deixei muito bandido no chão, irmão. Deixei muita mãe chorando. Chegava em casa sujo de sangue, com cheiro de morte.
 j02|N|cold|Como diz Nietzsche: quando se olha muito tempo pro abismo, o abismo olha pra dentro de você. Eu já tratava os convencional com o mesmo desprezo que os caveira me tratavam. É foda, irmão. É o sistema.
 j03|J|sad|Me encontra no nosso lugar. No nosso horário.
-j04|N|bitter|Nem fodendo que eu ia encontrar aquela mulher.
+j04|N|bitter|Nem fodendo que eu ia encontrar aquela piranha.
 j05|Y|warmly|Vai, mano, vai. Tu precisa de alguém que te ajude a largar isso.
 j06|J|shocked|O que houve com você?
 j07|A|cold|Eu disse pra você não me procurar, Juliana.
 j08|J|pleading|Arthur, a sua mãe não tá bem.
-j09|A|furious|Ela estaria muito bem se você não tivesse me largado pelo maconheiro do teu namorado, pra bancar a turista na Europa!
+j09|A|furious|Ela estaria muito bem se você não tivesse me largado pra dar essa buceta suja pro maconheiro do teu namorado, e bancar a turista na Europa!
 j10|J|crying|Você tá fora de si. Tá todo mundo olhando. Por favor, deixa eu te ajudar.
 j11|A|furious|Me ajudar? Tudo que eu queria era trabalhar tranquilo, seguir minha carreira em paz! Depois de você, a minha vida virou uma guerra! E tu aparece aqui, que não sabe porra nenhuma sobre nada, dizendo que vai me ajudar?!
 j12|J|crying|Me desculpa pelo que eu fiz, amor. Eu nunca imaginei que você fosse se tornar isso. Você errou, e eu também. Só te peço uma chance.
