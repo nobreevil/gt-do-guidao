@@ -239,6 +239,10 @@ App de iPhone (página instalável pela opção "Adicionar à Tela de Início") 
 - O Buffer não envia capa nem tags. O envio de vídeo por endereço (`url`) sai da API dele em **14/04/2027**: antes disso, trocar por envio com `id`.
 - Nunca pôr a chave do Buffer no repositório, que é público.
 
+## 7.2 Canal "Deu Ruim, Mano"
+
+Nome escolhido pelo dono para o canal onde os vídeos são postados. Foto e banner: `v3/canal/foto.png` e `v3/canal/banner.png`, refeitos com `node v3/canal/marca.mjs v3/canal`. Pessoas e poses em `v3/canal/planos.js`. No banner, o celular só mostra os 1546×423 do centro: nome e rostos principais ficam ali. Aqui os personagens dos filmes podem aparecer, porque é a vitrine do canal; em história nova continua valendo elenco novo.
+
 ## 8. Licenças
 
 Corpos e roupas: MakeHuman (CC0). Movimento: CMU Motion Capture Database. Vozes, música e efeitos: ElevenLabs. Manter o crédito no fim do vídeo ou na descrição. Conferir a licença antes de trazer qualquer material novo.
