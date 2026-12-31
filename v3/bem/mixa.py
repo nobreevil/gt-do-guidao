@@ -194,5 +194,10 @@ for k, p in enumerate(T['PARTES']):
     n = len(p['flash']); g = np.zeros((int(HK * SR), 2), np.float32); m = nor(batuque(HK + .1, bpm=60 * n * 2 / HK if n < 5 else 140))[:len(g)]; g += corta(m, 0, HK, .005, .12) * .34
     for i in range(n): u = i * HK / n; poe(g, u, c, .5); poe(g, u, est(surdo(50, .8)), .55); u and poe(g, u - .16, zum(.2), .22)
     a, b = int(p['a'] * SR), int(p['b'] * SR); m = y[a:b].copy(); f = np.zeros((int(FI * SR), 2), np.float32); poe(f, 0, bum, .75); ev = [(.25 + .11 * i, corda(x, 2.4, .5), .6, -.2 + .1 * i) for i, x in enumerate(('A2', 'E3', 'A3', 'C4', 'E4') if k < 9 else ('C3', 'G3', 'C4', 'E4', 'G4'))] + [(1.35, corda('G#4' if k < 9 else 'C5', 1.5, .3), .5, .2)]; f += corta(nor(toca(ev, FI)), 0, FI, .01, .5) * .42
-    w = int(.02 * SR); m[-w:] *= np.linspace(1, 0, w)[:, None]; SA.append((f'build/lab/bem_p{k + 1:02d}', np.r_[g, m, f]))
+    w = int(.02 * SR); m[-w:] *= np.linspace(1, 0, w)[:, None]; x = np.zeros((round(p['dx'] * SR), 2), np.float32)
+    if p['dx']:  # contexto: voz na frente, batida baixinha e uma virada em cada cena
+        z = np.zeros_like(x); v = wavfile.read(f'v3/bem/voz/x{k + 1:02d}.wav')[1].astype(np.float32) / 32768; h = SR // 20; v *= .147 / np.percentile([np.sqrt((v[i:i + h] ** 2).mean()) for i in range(0, len(v) - h, h)], 80); v = np.where(np.abs(v) > .7, np.sign(v) * (.7 + .25 * np.tanh((np.abs(v) - .7) / .25)), v); poe(z, .10, est(v), 1.); mu = nor(batuque(p['dx'] + .1, bpm=92))[:len(x)]; poe(x, 0, corta(mu, 0, p['dx'], .05, .25)[:len(x)], .10)
+        for q in p['x']['flash'][1:]: poe(x, max(0, q[2] - .14), zum(.18), .12)
+        x += z
+    SA.append((f'build/lab/bem_p{k + 1:02d}', np.r_[g, x, m, f]))
 with ThreadPoolExecutor(2) as ex: list(ex.map(lambda x: grava(*x), SA))

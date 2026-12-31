@@ -11,7 +11,7 @@ python3 - <<'P'
 import json, os, math
 T = json.load(open('build/lab/tempos_bem.json')); os.makedirs('build/lista', exist_ok=True)
 for k, p in enumerate(T['PARTES'], 1):
-    q = lambda t: sorted(f'build/qp/p{k:02d}{t}/' + f for f in os.listdir(f'build/qp/p{k:02d}{t}')); L = q('g') + [f'build/q/{i:05d}.jpg' for i in range(math.ceil(p['a'] * 24 - 1e-6), math.ceil(p['b'] * 24 - 1e-6))] + q('f')
+    q = lambda t: sorted(f'build/qp/p{k:02d}{t}/' + f for f in os.listdir(f'build/qp/p{k:02d}{t}')); L = q('g') + (q('x') if p['dx'] else []) + [f'build/q/{i:05d}.jpg' for i in range(math.ceil(p['a'] * 24 - 1e-6), math.ceil(p['b'] * 24 - 1e-6))] + q('f')
     d = f'build/lista/p{k:02d}'; os.makedirs(d, exist_ok=True); [os.remove(f'{d}/{x}') for x in os.listdir(d)]; [os.symlink(os.path.abspath(f), f'{d}/{i:05d}.jpg') for i, f in enumerate(L)]; print(k, len(L), round(len(L) / 24, 2))
 P
 ls build/lista | tr -d p | xargs -P 2 -I{} ffmpeg -v error -y -framerate 24 -i build/lista/p{}/%05d.jpg -i $B/bem_p{}.wav -crf ${CRF:-26} $V "dist/Agora Vai Ficar Tudo Bem - Parte {}.mp4"
