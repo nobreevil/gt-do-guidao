@@ -114,6 +114,7 @@ Leia inteiro antes de mexer e abra as imagens de `v3/referencia/`. Serve para qu
 | Braço torto da Juliana na mesa, mão de quem dorme enfiada no corpo | Alvo da mão do lado contrário do corpo; coberta que a pessoa atravessava | `naMesa` leva cada mão para o próprio lado; `cama_` pousa as mãos na barriga ou na coberta, e `L.cama.vulto` cobre as pernas. Lembrar: quem olha para -x tem a esquerda em +z |
 | Pessoa parada "tremendo", com jeito de VR | Tremor cru da captura: a cabeça ia e voltava 1 a 3 cm por quadro. Imagem parada não mostra | `alisa` e `passaBaixa` em `atua.js`. Medir com `FILME=bem node v3/treme.mjs`: mediana da cabeça abaixo de 1 mm |
 | Num abraço, os dois rostos parecem um só | Câmera de lado, com as cabeças alinhadas | Câmera atrás de um, com o rosto do outro no ombro |
+| Etiqueta com o nome da pessoa errada | A cena do contexto mostrava outra pessoa naquela hora | Ver a folha das cenas com as etiquetas; etiqueta só enquanto a pessoa está em quadro |
 
 ## 3. Mapa de `v3/`
 
@@ -163,6 +164,7 @@ A primeira versão (8 minutos, texto suavizado) foi recusada: "tirou tudo que fa
 | `vozes.py` | `pede` monta os textos para gravar; `corta` separa as falas e marca o "piii" |
 | `mixa.py` | Som. Violão, percussão, tiros, mar e passarinho são sintetizados, sem crédito |
 | `elenca.mjs`, `atuacao.py`, `atuacao.json`, `clipes.json` | Atuação: trecho de captura real de cada pessoa em cada plano. Mudou elenco, fala ou duração? Rode os dois de novo (o segundo pede a pasta com os BVH da CMU) |
+| `contexto.py` | Contexto dos shorts 2 a 21 (narração, cenas, etiquetas). Render só dele: `SO=x N=2 node v3/bem/rende_partes.mjs pasta` |
 | `folha.mjs`, `quadra.mjs`, `cartoes.mjs` | Folha de planos (`c` = um quadro por corte), gente cortada na borda, ganchos |
 | `faz.sh` | Faz tudo: som, quadros, filme em pé e shorts; com `LARGO=1`, o deitado |
 
