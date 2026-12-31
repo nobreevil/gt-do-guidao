@@ -5,7 +5,7 @@ const FILMES = [
     tags: 'agora vai ficar tudo bem,animação 3d,animação brasileira,história triste,história de policial,drama brasileiro,greentext,cel shading,desenho adulto,curta animado',
     aviso: 'História de ficção, para maiores de 18. Personagens, situações e diálogos são inventados.', ajuda: 'Precisa conversar? CVV: ligue 188, de graça, 24 horas.',
     completo: { arq: 'bem-completo-deitado.mp4', arqPe: 'bem-completo-em-pe.mp4', capa: 'bem-0.jpg', capaPe: 'bem-0pe.jpg', dur: '23:00',
-      titulo: 'AGORA VAI FICAR TUDO BEM | Animação 3D completa', curto: 'Ele prometeu pra mãe que ia ficar tudo bem. O filme completo.',
+      titulo: 'R$ 100 MIL pro policial FICAR CALADO. Ele aceitou? | Agora Vai Ficar Tudo Bem (filme completo)', curto: 'R$ 100 mil pro policial ficar calado. Você aceitaria? O filme completo.',
       desc: 'Arthur tinha 21 anos, uma farda nova e uma promessa pra mãe: agora vai ficar tudo bem. Aí o coração dela começou a falhar, e o dinheiro nunca dava.\n\nO filme completo, sem cortar em partes. Prefere em Shorts? A série tem 21 partes no canal.', pergunta: 'E você, teria aceitado o dinheiro?', tags: 'filme completo,curta metragem,animação completa,policial,história narrada' },
     lista: [
       ['Ele PROMETEU pra mãe que ia ficar tudo bem', 'Vinte e um anos, farda nova e uma promessa. Durou um ano.', 'polícia,mãe,formatura,promessa', 'mae'],
@@ -32,7 +32,7 @@ const FILMES = [
   { id: 'carona', nome: 'Só Vim de Carona', partes: 8, hash: ['animacao3d', 'animacaobrasileira', 'humor'],
     tags: 'só vim de carona,animação 3d,animação brasileira,história engraçada,história de rave,greentext,animação adulta,humor brasileiro,cel shading,desenho adulto',
     aviso: 'História de ficção, para maiores de 18. Os palavrões mais pesados foram censurados.', ajuda: '',
-    completo: { arq: 'carona-completo.mp4', capa: 'carona-0.jpg', dur: '7:17', titulo: 'SÓ VIM DE CARONA | Animação 3D completa (filme inteiro)', curto: 'Ele só queria levar a garota pra uma rave. O filme completo.',
+    completo: { arq: 'carona-completo.mp4', capa: 'carona-0.jpg', dur: '7:17', titulo: 'Dei carona pra um TRAFICANTE e deu MUITO ruim | Só Vim de Carona (filme completo)', curto: 'Dei carona pra um traficante e deu MUITO ruim. O filme completo.',
       desc: 'Ele só queria levar a garota dos sonhos pra uma rave. Acabou com um traficante no volante do carro do pai, um chefe do crime atrás dele e cinco estrelas de procurado.\n\nO filme completo, sem cortar em partes. Prefere em Shorts? A série tem 8 partes no canal.', pergunta: 'Comenta aí: você teria dado carona pro Guidão?', tags: 'filme completo,curta metragem,curta animado,história narrada,rave' },
     lista: [
       ['Fui buscar a garota dos meus sonhos e voltei de VIATURA', 'Ela finalmente aceitou sair comigo. Eu tinha o carro do meu pai, trezentos reais e nenhuma ideia do que ia acontecer.', 'encontro que deu errado,primeiro encontro,msn,viatura', 'encontro'],
