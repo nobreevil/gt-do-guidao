@@ -29,6 +29,12 @@ Leia inteiro antes de mexer e abra as imagens de `v3/referencia/`. Serve para qu
 
 **A ideia:** desenho adulto caricato com cara de jogo de crime em mundo aberto, noite brasileira, humor seco. Precisa parecer produção profissional: a animação sozinha tem de prender quem assiste.
 
+**Estética brasileira, em todos os vídeos daqui para a frente.** Pedido do dono depois do primeiro filme: "teve uma estética mais neon, Miami; eu quero que os vídeos tenham uma estética mais brasileira". Na prática:
+- Nada de roxo e rosa neon. Céu azul de dia, laranja no fim de tarde, azul-escuro com luz amarela de poste à noite. Sombra azulada, contra-luz dourada.
+- Lugares com cara de Brasil: morro com casas coloridas, laje, fio de poste, bandeirinha, piso vermelho, filtro de barro, calçadão, boteco com azulejo.
+- Trilha de violão, surdo, tamborim e pandeiro.
+- As paletas prontas estão em `HORA`, em `v3/bem/lugares.js`. Onde este manual falar de céu roxo e contra-luz rosa, vale só para "Só Vim de Carona".
+
 **Visual**
 - 3D com **cel shading**: luz em degraus, corte seco entre luz e sombra. Nada de degradê suave, plástico ou realismo. Usar sempre os materiais `cel` e `traco` de `cel.js`.
 - **Contorno** escuro (`#0b0713`), fino e constante, mais leve ao longe.
@@ -77,7 +83,22 @@ Leia inteiro antes de mexer e abra as imagens de `v3/referencia/`. Serve para qu
 | Personagem flutuando | Pé ou quadril sem apoio | Pé no chão, quadril no assento (`senta`), corpo no solo depois da queda |
 | Poste cobrindo a tela por um quadro | Objeto passando por dentro da câmera | Em rua com `dist`, registrar o que é alto em `L.postes`. Rodar `pisca` |
 | Quem chega pelo feed não entende o Short | A parte começava direto na cena | Contexto rápido depois do gancho, com etiquetas (parte 7) |
+| Fala por cima de quem está de costas, ou alguém tapando a ação | Câmera em pé é estreita: cabe pouca gente lado a lado | Ver todo plano em dois instantes com `folha.mjs`. Afastar, pôr a câmera de perfil ou aproximar as pessoas |
+| Personagem parece sem roupa | Roupa da cor da pele (vestido laranja em pele morena) | Roupa sempre com cor bem longe da pele |
+| Mão agarra o vazio quando um segura o outro | A pose de quem vem depois ainda não foi calculada | Em `gente`, a ordem conta: primeiro quem agarra, depois quem segura o braço dele |
+| Palavra leve censurada na legenda | Troca automática pegou "porrada" | Conferir a legenda contra `falas.txt` |
 | Teto preto ou buraco no vídeo em pé | O quadro alto mostra o que o deitado escondia | Olhar todos os planos em pé antes do render |
+| Sapato furando o cobertor | Cobertor com forma fixa, corpo com outra | Cobertor desce em cima do corpo (`cobre`). Olhar todo plano de cama |
+| Pessoa cortada na borda da tela | Câmera mirada em um só, figurante caindo na beirada | Rodar `node v3/bem/quadra.mjs`. Ou a pessoa entra inteira, ou sai de vez. Ombro em primeiro plano pode |
+| Mão da frente longe do fuzil | Arma em pose que o braço não alcança | Arma atravessada no peito, perto do corpo, com as duas mãos em cima dela |
+| Cabeça tombando para trás em conversa | Quem é calculado antes mirava o outro numa pose que ainda não existia | `onde` usa `_cab`, a posição real da cabeça. `NIVEL` impede olhar para o alto sem motivo |
+| Ator sai do quadro em plano comprido | Câmera parada e pessoa andando | Câmera `segue`, ou o caminho cabe no enquadramento. Ver o começo e o fim do plano |
+| Mão tapando o rosto de quem fala | Gesto automático ou cigarro na hora da fala | `quieto: 1`, ou gesto no peito e na cintura |
+| Série ficou com partes de 2 a 3 minutos | Cada parte era um ato inteiro | Mais partes, cada uma com gancho e final próprios |
+| "Tirou os palavrões, os lugares e a graça" (segundo filme) | Eu suavizei a história e encurtei sem avisar | Roteiro fiel ao texto original: gíria de batalhão, nomes de bairros, faculdades e instituições, piadas e partes pesadas. O que não puder entrar é dito antes. `v3/bem/falas2.txt` é o roteiro aprovado |
+| Objeto grudado no pulso, dedos soltos, mão dentro da pedra | Objeto preso a um ponto fixo e dedos com valor chutado | `v3/bem/pegada.js`: `agarra(A, l, forma, …)` põe a palma no objeto e fecha cada dedo até encostar; `poeNa` cola o objeto na mão. Objeto novo ganha uma linha em `FORMA` |
+| Calça aparecendo nas costas da camisa, meia furando a calça, preto na gola | Uma camada de roupa saindo por fora da outra | `porDentro`, em `v3/bem/filme.js`, encolhe a camada de baixo. Olhar todo personagem novo também de costas |
+| Braço torto da Juliana na mesa, mão de quem dorme enfiada no corpo | Alvo da mão do lado contrário do corpo; coberta que a pessoa atravessava | `naMesa` leva cada mão para o próprio lado; `cama_` pousa as mãos na barriga ou na coberta, e `L.cama.vulto` cobre as pernas. Lembrar: quem olha para -x tem a esquerda em +z |
 
 ## 3. Mapa de `v3/`
 
@@ -105,6 +126,34 @@ Tudo é função do tempo. Nunca use aleatório nem estado entre quadros: o rend
 - Contato medido no milímetro (luta, agarrão) entra em `FIRME`, em `filme.js`, para ficar sem mola.
 - Tapa, socos e a mão no volante marcam `A.preso[l] = 1` ou usam gesto que já marca.
 - Um plano mudou de duração? Som, `serie.json` e tempos mudam junto: rode `tempos.mjs` e `mixa.py` de novo e refaça o que depende deles.
+
+### 3.1 Segundo filme: `v3/bem/` ("Agora Vai Ficar Tudo Bem")
+
+Versão fiel à história, com uns 23 minutos, feita em pé (1080×1920) e também deitada, em 21 shorts, com elenco, cenários e som próprios. Usa o mesmo motor. É o melhor ponto de partida para um vídeo novo.
+
+A primeira versão (8 minutos, texto suavizado) foi recusada: "tirou tudo que fazia a história ser engraçada". Palavrão, dialeto, nome de lugar e frase pesada **ficam**. Só palavra muito pesada leva "piii".
+
+| Arquivo | Conteúdo |
+|---|---|
+| `falas2.txt` | Roteiro aprovado: `id|quem|direção|texto`. `falas.txt` e `voz/falas.json` são da versão recusada |
+| `ato1.js` (partes 1 a 3), `ato2.js` (4 a 6), `ato3.js` (7 a 10) | Planos |
+| `parte1.js` a `parte3.js` | Planos da versão recusada. `usa('id', {…})` aproveita um deles e troca só o que for dado |
+| `roteiro.js` | Ordem dos atos, divisão em shorts (`SERIE`: primeiro plano, ganchos, lances) |
+| `base.js` | `P` (plano), `E` (pessoa com fala, olhar e escuta automáticos) e câmeras: `rosto`, `corpo`, `dois`, `ombro`, `fixa`, `segue` (anda junto de quem corre) e `monta` (corta entre câmeras numa palavra da fala) |
+| `gesto2.js`, `lente.js` | Gestos deste filme; foco, luz de rosto e acabamento da imagem |
+| `lugares.js`, `coisas.js` | Cenários por hora do dia; armas, celular, dinheiro, lágrimas, cobertor, cartazes |
+| `deitado.js` | Câmera refeita para 16:9; ajuste por plano em `AJ` |
+| `gente.py`, `papeis.py`, `extras.py` | Gerador do elenco |
+| `provisorio.py` | Voz muda com duração estimada: dá para animar e conferir tudo **antes** de gastar crédito |
+| `vozes.py` | `pede` monta os textos para gravar; `corta` separa as falas e marca o "piii" |
+| `mixa.py` | Som. Violão, percussão, tiros, mar e passarinho são sintetizados, sem crédito |
+| `folha.mjs`, `quadra.mjs`, `cartoes.mjs` | Folha de planos (`c` = um quadro por corte), gente cortada na borda, ganchos |
+| `faz.sh` | Faz tudo: som, quadros, filme em pé e shorts; com `LARGO=1`, o deitado |
+
+- Plano sem `d` dura até a fala acabar (`sobra` acrescenta) ou até uma palavra (`ate: 'palavra'`). Trocou a voz? Os planos se ajustam sozinhos. Rode `tempos.mjs` e confira de novo.
+- Rosto de quem está deitado ou de olho fechado vai em `r`, dentro de `E`.
+- `quieto: 1` tira o gesto automático de quem fala: use quando a mão tapar o rosto.
+- As ferramentas da parte 5 funcionam com `FILME=bem` na frente. `python3 v3/lista.py` lê a saída igual.
 
 ## 4. Como fazer um vídeo novo
 
@@ -178,6 +227,16 @@ Depois do render:
 - `serie.json` guarda, por parte: `flash` (plano, instante, duração), `g`/`f` (trecho em `voz/serie/*.mp3`), `gc`/`fc` (legenda, com `*destaque*`), `seg` (trechos do filme), `x` (contexto, gerado por `contexto.py`), `h`, `corpo`, `r`, `c` e `dur` (durações).
 - Som final em −14 LUFS.
 - **Página de downloads** (privada, do dono): `node v3/thumbs.mjs dist/capas` (capas), `bash v3/faz_hq.sh` (vídeos em duas passadas), `python3 v3/site/monta.py`. Títulos, descrições e tags ficam em `v3/site/index.html`. Limites: 32 MB por arquivo, 256 MB por versão da página e 1 GB de anexos. Por isso cada parte sobe inteira como anexo e o filme vai em pedaços. Depois de subir partes novas, trocar os endereços em `v3/site/anexos.json`. O dono pediu essa página: a regra do .mp4 no chat continua valendo para vídeo novo.
+
+## 7.1 App "Meus Vídeos" (`app/`)
+
+App de iPhone (página instalável pela opção "Adicionar à Tela de Início") com o resultado final de cada vídeo: capa, título, hashtags, descrição e tags por rede, postagem e agendamento.
+
+- **Vídeo novo sempre entra no app:** textos em `app/videos.js`, capas em `app/capas/` (`v3/bem/capas.mjs` serve de modelo) e o .mp4 no ramo `videos` do repositório (só vídeos; acima de 95 MB vai em pedaços com `split -b 95M arquivo.mp4 arquivo.mp4.`, e `soma.txt` guarda o `sha256sum` de todos), com o nome que está em `videos.js`. Depois, rodar o workflow "Publica o app". O site inteiro tem limite de 1 GB.
+- YouTube leva tudo; TikTok e Instagram só título e hashtags.
+- Postar e agendar passa pelo Buffer (`app/buffer.js`). Projeto próprio na API do YouTube deixa o vídeo preso no privado até a auditoria do Google, por isso não foi usado. O Buffer não aceita chamada direta de página: ela passa pela ponte `app/ponte` (Cloudflare Worker do dono).
+- O Buffer não envia capa nem tags. O envio de vídeo por endereço (`url`) sai da API dele em **14/04/2027**: antes disso, trocar por envio com `id`.
+- Nunca pôr a chave do Buffer no repositório, que é público.
 
 ## 8. Licenças
 

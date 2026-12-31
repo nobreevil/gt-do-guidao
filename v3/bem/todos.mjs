@@ -1,0 +1,3 @@
+// abre todos os planos (primeiro, meio e último quadro) em miniatura e acusa erro: node v3/bem/todos.mjs
+process.env.FILME = 'bem'; const { abre } = await import('../serve.mjs'); const { ps, fecha } = await abre({ w: 72, h: 128, n: 4 }), pl = await ps[0].evaluate(() => PL); let i = 0, e = 0;
+await Promise.all(ps.map(async p => { while (i < pl.length) { const [id, a, d] = pl[i++], q0 = Math.ceil(a * 24 - 1e-6), q1 = Math.ceil((a + d) * 24 - 1e-6) - 1; for (const f of [q0, (q0 + q1) >> 1, q1]) try { await p.evaluate(t => window.pinta(t), f / 24 + 1e-4); } catch (x) { e++; console.log(id, 'quadro', f, x.message.slice(0, 160)); } } })); await fecha(); console.log(pl.length, 'planos,', e, 'erros');

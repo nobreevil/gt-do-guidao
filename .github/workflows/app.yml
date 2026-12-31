@@ -1,0 +1,26 @@
+# Publica o app "Meus Vídeos" no GitHub Pages: a pasta app/ mais os mp4 do ramo "videos".
+name: Publica o app
+on:
+  push: { branches: [main], paths: ['app/**', '.github/workflows/app.yml'] }
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  publica:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.p.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: app }
+      - uses: actions/checkout@v4
+        with: { ref: videos, path: vid }
+      - run: |
+          mkdir -p site && cp -r app/. site/ && rm -rf site/ponte && mkdir -p site/videos
+          mv vid/*.mp4 site/videos/
+          for p in vid/*.mp4.aa; do [ -e "$p" ] || continue; n=$(basename "$p" .aa); cat "vid/$n".?? > "site/videos/$n"; done
+          (cd site/videos && sha256sum -c ../../vid/soma.txt)
+          du -sh site && ls -la site/videos
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: p
+        uses: actions/deploy-pages@v4
