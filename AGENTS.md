@@ -14,7 +14,7 @@ Leia inteiro antes de mexer e abra as imagens de `v3/referencia/`. Serve para qu
 - Quando ele aprova uma parte, não mexer nela.
 - O vídeo tem nome próprio. Não usar "GT do Guidão".
 - Limites já combinados: sexo só sugerido, sem nudez, todos adultos; sem insulto racista; estupro não vira piada.
-- Vozes, músicas e efeitos novos gastam créditos do ElevenLabs. Para este filme foi autorizado. Em projeto novo, perguntar antes e dizer o custo.
+- Vozes, músicas e efeitos novos gastam créditos do ElevenLabs. Para este filme foi autorizado. Em projeto novo, perguntar antes e dizer o custo. Consultar o saldo da conta **antes** de propor.
 - Ser honesto na entrega: dizer o que foi conferido e o que não foi. Conferir por imagens paradas não é assistir ao vídeo.
 
 ## 1.1 Estilo visual e de animação
@@ -82,6 +82,7 @@ Leia inteiro antes de mexer e abra as imagens de `v3/referencia/`. Serve para qu
 | Entrou na viatura "do nada" | Faltou a cena de ligação | Mostrar causa e efeito: quem chama, chegada, conversa, entrada |
 | Personagem flutuando | Pé ou quadril sem apoio | Pé no chão, quadril no assento (`senta`), corpo no solo depois da queda |
 | Poste cobrindo a tela por um quadro | Objeto passando por dentro da câmera | Em rua com `dist`, registrar o que é alto em `L.postes`. Rodar `pisca` |
+| Quem chega pelo feed não entende o Short | A parte começava direto na cena | Contexto rápido depois do gancho, com etiquetas (parte 7) |
 | Fala por cima de quem está de costas, ou alguém tapando a ação | Câmera em pé é estreita: cabe pouca gente lado a lado | Ver todo plano em dois instantes com `folha.mjs`. Afastar, pôr a câmera de perfil ou aproximar as pessoas |
 | Personagem parece sem roupa | Roupa da cor da pele (vestido laranja em pele morena) | Roupa sempre com cor bem longe da pele |
 | Mão agarra o vazio quando um segura o outro | A pose de quem vem depois ainda não foi calculada | Em `gente`, a ordem conta: primeiro quem agarra, depois quem segura o braço dele |
@@ -127,7 +128,7 @@ Leia inteiro antes de mexer e abra as imagens de `v3/referencia/`. Serve para qu
 | `cel.js`, `fx.js`, `hud.js`, `hud.css` | Traço, poeira e impacto, painel e legenda |
 | `filme.js` | Junta tudo; `window.pinta(t)` desenha qualquer instante |
 | `mixa.py`, `voz/falas.json` | Som; texto, duração, boca e trechos de "piii" (`pi`) |
-| `pe.js`, `serie.js`, `serie.json`, `serie.py` | Versão em pé |
+| `pe.js`, `serie.js`, `serie.json`, `serie.py`, `contexto.py` | Versão em pé |
 | `referencia/` | Imagens do padrão visual, de movimento e de Shorts |
 | `thumbs.mjs`, `faz_hq.sh`, `site/` | Capas e página de downloads |
 
@@ -232,13 +233,14 @@ Depois do render:
 
 ## 7. Shorts em série
 
-- 1080×1920, de 55 a 70 s por parte. **Não cortar as laterais do vídeo deitado**: `pe.js` refaz a câmera em volta de quem importa. Ajuste fino por plano na tabela `AJ` (quem enquadrar, largura, cortes para quem fala).
+- 1080×1920, de 60 a 80 s por parte. **Não cortar as laterais do vídeo deitado**: `pe.js` refaz a câmera em volta de quem importa. Ajuste fino por plano na tabela `AJ` (quem enquadrar, largura, cortes para quem fala).
 - **Gancho (3 a 4,5 s):** imagem forte já no primeiro quadro, lances da própria parte e uma frase que cria pergunta. Prometer só o que a parte ou a série entrega.
+- **Contexto (5 a 7 s, da parte 2 em diante):** logo **depois** do gancho, nunca antes. O narrador conta em uma ou duas frases quem é quem e por que ele está ali, para quem chega pelo feed sem ter visto as outras partes. Cenas rápidas das partes anteriores com cor envelhecida, imagem congelada e etiqueta com nome e papel ("GUIDÃO: Traficante. Pegou carona com a gente"). Nada de "no episódio anterior". Textos, cenas e etiquetas ficam em `contexto.py`; a voz, em `voz/serie/contexto.mp3`. A legenda desse trecho fica mais baixa para não cobrir rostos.
 - **Corpo:** a história na ordem, legenda de poucas palavras por vez, grande, no meio da tela.
 - **Final:** parar no pior momento, nunca depois que ele se resolve. Congela, frase de suspense, "CONTINUA NA PARTE N". A última parte termina com pergunta para comentários.
 - Área livre: nada importante nos 8% de cima, nos 20% de baixo nem na coluna direita da metade de baixo, onde ficam os botões.
 - Não cortar no meio de fala: conferir início mais duração em `v3/voz/falas.json`.
-- `serie.json` guarda, por parte: `flash` (plano, instante, duração), `g`/`f` (trecho em `voz/serie/*.mp3`), `gc`/`fc` (legenda, com `*destaque*`), `seg` (trechos do filme), `h`, `corpo`, `r`, `c` e `dur` (durações).
+- `serie.json` guarda, por parte: `flash` (plano, instante, duração), `g`/`f` (trecho em `voz/serie/*.mp3`), `gc`/`fc` (legenda, com `*destaque*`), `seg` (trechos do filme), `x` (contexto, gerado por `contexto.py`), `h`, `corpo`, `r`, `c` e `dur` (durações).
 - Som final em −14 LUFS.
 - **Página de downloads** (privada, do dono): `node v3/thumbs.mjs dist/capas` (capas), `bash v3/faz_hq.sh` (vídeos em duas passadas), `python3 v3/site/monta.py`. Títulos, descrições e tags ficam em `v3/site/index.html`. Limites: 32 MB por arquivo, 256 MB por versão da página e 1 GB de anexos. Por isso cada parte sobe inteira como anexo e o filme vai em pedaços. Depois de subir partes novas, trocar os endereços em `v3/site/anexos.json`. O dono pediu essa página: a regra do .mp4 no chat continua valendo para vídeo novo.
 
@@ -246,11 +248,19 @@ Depois do render:
 
 App de iPhone (página instalável pela opção "Adicionar à Tela de Início") com o resultado final de cada vídeo: capa, título, hashtags, descrição e tags por rede, postagem e agendamento.
 
+- **Vídeo novo ou refeito sempre entra no app, sem precisar perguntar** (pedido do dono). A entrega só termina quando o app está com a versão nova. Vídeo refeito: trocar o .mp4 e a linha dele em `soma.txt` no ramo `videos`, rodar o workflow e conferir o `sha256sum` do arquivo no ar.
 - **Vídeo novo sempre entra no app:** textos em `app/videos.js`, capas em `app/capas/` (`v3/bem/capas.mjs` serve de modelo) e o .mp4 no ramo `videos` do repositório (só vídeos; acima de 95 MB vai em pedaços com `split -b 95M arquivo.mp4 arquivo.mp4.`, e `soma.txt` guarda o `sha256sum` de todos), com o nome que está em `videos.js`. Depois, rodar o workflow "Publica o app". O site inteiro tem limite de 1 GB.
+- **Capa e título do filme completo têm de fazer a pessoa clicar** (reclamação do dono: "do jeito atual ninguém vai ver e querer clicar"). Nada de só o nome do filme. Capa: um ou dois rostos grandes com emoção forte, uma situação que se entende em um segundo, no máximo quatro palavras enormes, legível com 168 px de largura, canto de baixo à direita livre (o YouTube põe a duração ali). Título: a situação primeiro, nome do filme depois da barra, sem prometer o que não acontece. As capas saem de `node v3/canal/capas.mjs app/capas`.
+- **Sem palavra de crime ou droga em título, descrição, hashtag, tag e capa** ("traficante", "droga"): pode limitar anúncio e alcance. Dizer de outro jeito: "o cara errado". Dentro da história não muda nada.
+- **Calendário de postagem** (aba Agenda): fica em `app/calendario.js`. Filme aprovado ganha uma linha em `PLANOS`, começando depois que a série anterior acabar. Padrão: filme completo no YouTube no primeiro dia, uma hora antes da parte 1, e uma parte por dia nas três redes.
 - YouTube leva tudo; TikTok e Instagram só título e hashtags.
 - Postar e agendar passa pelo Buffer (`app/buffer.js`). Projeto próprio na API do YouTube deixa o vídeo preso no privado até a auditoria do Google, por isso não foi usado. O Buffer não aceita chamada direta de página: ela passa pela ponte `app/ponte` (Cloudflare Worker do dono).
 - O Buffer não envia capa nem tags. O envio de vídeo por endereço (`url`) sai da API dele em **14/04/2027**: antes disso, trocar por envio com `id`.
 - Nunca pôr a chave do Buffer no repositório, que é público.
+
+## 7.2 Canal "Deu Ruim, Mano"
+
+Nome escolhido pelo dono para o canal onde os vídeos são postados. Foto e banner: `v3/canal/foto.png` e `v3/canal/banner.png`, refeitos com `node v3/canal/marca.mjs v3/canal`. Pessoas e poses em `v3/canal/planos.js`. No banner, o celular só mostra os 1546×423 do centro: nome e rostos principais ficam ali. Aqui os personagens dos filmes podem aparecer, porque é a vitrine do canal; em história nova continua valendo elenco novo.
 
 ## 8. Licenças
 
