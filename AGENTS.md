@@ -85,6 +85,11 @@ Leia inteiro antes de mexer e abra as imagens de `v3/referencia/`. Serve para qu
 | Fala por cima de quem está de costas, ou alguém tapando a ação | Câmera em pé é estreita: cabe pouca gente lado a lado | Ver todo plano em dois instantes com `folha.mjs`. Afastar, pôr a câmera de perfil ou aproximar as pessoas |
 | Personagem parece sem roupa | Roupa da cor da pele (vestido laranja em pele morena) | Roupa sempre com cor bem longe da pele |
 | Mão agarra o vazio quando um segura o outro | A pose de quem vem depois ainda não foi calculada | Em `gente`, a ordem conta: primeiro quem agarra, depois quem segura o braço dele |
+| Parado gesticulando "todo torto", ainda "jogo de VR" | Corpo quase imóvel com um braço colado de outra gravação, indo e voltando | Corpo inteiro da mesma captura, sempre para a frente: `elenca.mjs` + `atuacao.py` escolhem o trecho pela fala. Não colar gesto por cima sem motivo |
+| Pessoa em pé agachada no meio da conversa | A captura escolhida era de gente sentada | Conferir a altura da bacia do clipe (em pé fica acima de .93) |
+| Cabelo comprido duro, espetado para trás | O cabelo seguia a cabeça como bloco | Repouso aponta para o chão e `costas` impede de entrar no corpo (`atua.js`) |
+| Mão só encosta no braço, na pedra ou no fuzil | `mao` + dedos no olho, ou contato empurrando a mão para fora | `agarra` com a `FORMA` certa. `quadra.mjs` acusa mão longe do fuzil, rosto tapado e câmera dentro de alguém |
+| Mão flutuando acima da cabeça | A cabeça virou (`olha`) depois de a mão ser posta | Primeiro `olha` e `curva`, depois a mão |
 | Palavra leve censurada na legenda | Troca automática pegou "porrada" | Conferir a legenda contra `falas.txt` |
 | Teto preto ou buraco no vídeo em pé | O quadro alto mostra o que o deitado escondia | Olhar todos os planos em pé antes do render |
 | Sapato furando o cobertor | Cobertor com forma fixa, corpo com outra | Cobertor desce em cima do corpo (`cobre`). Olhar todo plano de cama |
@@ -146,6 +151,7 @@ A primeira versão (8 minutos, texto suavizado) foi recusada: "tirou tudo que fa
 | `provisorio.py` | Voz muda com duração estimada: dá para animar e conferir tudo **antes** de gastar crédito |
 | `vozes.py` | `pede` monta os textos para gravar; `corta` separa as falas e marca o "piii" |
 | `mixa.py` | Som. Violão, percussão, tiros, mar e passarinho são sintetizados, sem crédito |
+| `elenca.mjs`, `atuacao.py`, `atuacao.json`, `clipes.json` | Atuação: trecho de captura real de cada pessoa em cada plano. Mudou elenco, fala ou duração? Rode os dois de novo (o segundo pede a pasta com os BVH da CMU) |
 | `folha.mjs`, `quadra.mjs`, `cartoes.mjs` | Folha de planos (`c` = um quadro por corte), gente cortada na borda, ganchos |
 | `faz.sh` | Faz tudo: som, quadros, filme em pé e shorts; com `LARGO=1`, o deitado |
 
