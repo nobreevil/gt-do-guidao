@@ -115,6 +115,7 @@ Leia inteiro antes de mexer e abra as imagens de `v3/referencia/`. Serve para qu
 | Pessoa parada "tremendo", com jeito de VR | Tremor cru da captura: a cabeça ia e voltava 1 a 3 cm por quadro. Imagem parada não mostra | `alisa` e `passaBaixa` em `atua.js`. Medir com `FILME=bem node v3/treme.mjs`: mediana da cabeça abaixo de 1 mm |
 | Num abraço, os dois rostos parecem um só | Câmera de lado, com as cabeças alinhadas | Câmera atrás de um, com o rosto do outro no ombro |
 | Etiqueta com o nome da pessoa errada | A cena do contexto mostrava outra pessoa naquela hora | Ver a folha das cenas com as etiquetas; etiqueta só enquanto a pessoa está em quadro |
+| Janela com sol às 22:55 e beco de noite com o relógio em 08:10 | Cenário de dentro com janela fixa de dia; `hora` do plano não conferida com o `lugar` | Janela de hospital e batalhão segue o relógio (`denoite`, em `roteiro.js`). Listar todos os planos com lugar e hora e comparar |
 
 ## 3. Mapa de `v3/`
 
