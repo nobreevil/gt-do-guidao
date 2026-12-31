@@ -199,7 +199,7 @@ mkdir -p build/lab
 LIMPO=1 node v3/olha.mjs build/lab/c.jpg 8 plano1 plano2:0.2-0.8:8     # folha de contato (PE=1 = em pé)
 node v3/salto.mjs > build/lab/salto.txt                                # trancos de mãos, pés e cabeça
 node v3/torto.mjs > build/lab/torto.txt                                # junta além do limite humano
-node v3/revisa.mjs                                                     # folhas GRANDES do filme todo: abrir uma a uma
+node v3/revisa.mjs build/lab/rev 4 3 todos:2                           # folhas GRANDES do filme todo: abrir uma a uma
 node v3/varre.mjs 10 > build/lab/varre.txt; python3 v3/lista.py build/lab/varre.txt   # corpo em corpo
 node v3/fura.mjs 3 > build/lab/fura.txt                                # corpo em parede, móvel e carro
 ```
