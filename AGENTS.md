@@ -234,6 +234,7 @@ App de iPhone (página instalável pela opção "Adicionar à Tela de Início") 
 
 - **Vídeo novo ou refeito sempre entra no app, sem precisar perguntar** (pedido do dono). A entrega só termina quando o app está com a versão nova. Vídeo refeito: trocar o .mp4 e a linha dele em `soma.txt` no ramo `videos`, rodar o workflow e conferir o `sha256sum` do arquivo no ar.
 - **Vídeo novo sempre entra no app:** textos em `app/videos.js`, capas em `app/capas/` (`v3/bem/capas.mjs` serve de modelo) e o .mp4 no ramo `videos` do repositório (só vídeos; acima de 95 MB vai em pedaços com `split -b 95M arquivo.mp4 arquivo.mp4.`, e `soma.txt` guarda o `sha256sum` de todos), com o nome que está em `videos.js`. Depois, rodar o workflow "Publica o app". O site inteiro tem limite de 1 GB.
+- **Calendário de postagem** (aba Agenda): fica em `app/calendario.js`. Filme aprovado ganha uma linha em `PLANOS`, começando depois que a série anterior acabar. Padrão: filme completo no YouTube no primeiro dia, uma hora antes da parte 1, e uma parte por dia nas três redes.
 - YouTube leva tudo; TikTok e Instagram só título e hashtags.
 - Postar e agendar passa pelo Buffer (`app/buffer.js`). Projeto próprio na API do YouTube deixa o vídeo preso no privado até a auditoria do Google, por isso não foi usado. O Buffer não aceita chamada direta de página: ela passa pela ponte `app/ponte` (Cloudflare Worker do dono).
 - O Buffer não envia capa nem tags. O envio de vídeo por endereço (`url`) sai da API dele em **14/04/2027**: antes disso, trocar por envio com `id`.
