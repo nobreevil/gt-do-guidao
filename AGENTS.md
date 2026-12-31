@@ -94,6 +94,11 @@ Leia inteiro antes de mexer e abra as imagens de `v3/referencia/`. Serve para qu
 | Parado em pé com joelho dobrado | Pés da captura muito afastados do quadril | `junta`, em `atua.js`, põe os pés debaixo do quadril e ergue a bacia |
 | Braços abertos demais em fala curta | A captura era escolhida só pela energia da voz | `atuacao.py` limita altura, abertura e velocidade das mãos pelo tamanho e tom da fala |
 | Palavra leve censurada na legenda | Troca automática pegou "porrada" | Conferir a legenda contra `falas.txt` |
+| Mão na cabeça ou continência torta, sem encostar | A cabeça virou (`olha`) depois que a mão já estava posta | `E`, em `bem/base.js`, recoloca a mão na cabeça depois do olhar. `olha` e `curva` vêm antes do gesto |
+| Gente parada sempre de joelho meio dobrado | A sola entrava 2,5 cm no chão e a perna dobrava para compensar | `E.sola` e `E.reta`, em `atua.js`. `quadra.mjs` acusa `joelho` acima de 28° |
+| Mão no ombro flutuando ou no queixo do outro | Mão do lado de trás, ou quem encosta calculado antes | `noOmbro` com a mão do lado da câmera, e quem encosta por último em `gente` |
+| Cabelo comprido na horizontal quando a pessoa se inclina | A correção que tira o cabelo de dentro das costas empurrava a ponta para trás | `costas`, em `atua.js`, só empurra até um limite, e a ponta continua caindo |
+| Nuca tapando o rosto de quem fala, no vídeo em pé | `ombro` com duas cabeças que balançam | Usar `rosto`, que desvia das cabeças, ou abrir o `x` do `ombro` |
 | Teto preto ou buraco no vídeo em pé | O quadro alto mostra o que o deitado escondia | Olhar todos os planos em pé antes do render |
 | Sapato furando o cobertor | Cobertor com forma fixa, corpo com outra | Cobertor desce em cima do corpo (`cobre`). Olhar todo plano de cama |
 | Pessoa cortada na borda da tela | Câmera mirada em um só, figurante caindo na beirada | Rodar `node v3/bem/quadra.mjs`. Ou a pessoa entra inteira, ou sai de vez. Ombro em primeiro plano pode |

@@ -17,3 +17,5 @@
 /* ---- telejornal */
 #tarja{position:absolute;left:0;right:0;top:920px;height:150px;background:linear-gradient(#143a6a,#0c2748);border-top:7px solid #ffc21f;padding:16px 30px 0 176px;box-sizing:border-box}#tarja b{position:absolute;left:26px;top:20px;font:400 34px/1.0 "Bowlby One";background:#c92a24;color:#fff;padding:10px 12px;width:128px;text-align:center}#tarja em{position:absolute;left:26px;top:-52px;font:700 24px/1 "Barlow Condensed";background:#c92a24;padding:7px 12px}#tarja strong{display:block;font:400 32px/1.05 "Bowlby One";color:#fff}#tarja span{display:block;font:600 25px/1.1 "Barlow Condensed";color:#cfe0f2;margin-top:5px}
 .largo #tarja{top:auto;bottom:0;height:112px;padding-top:12px}.largo #tarja strong{font-size:28px}.largo #tarja span{font-size:21px}
+
+.largo #hud.comtarja #leg{bottom:152px}.largo #hud.comtarja #tarja em{left:auto;right:26px;top:-46px}

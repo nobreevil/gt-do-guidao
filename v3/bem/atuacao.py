@@ -46,7 +46,7 @@ for r in R:
                 cu += 7 * m['cara'][s].mean(); cu += 1.0 * np.minimum(m['usado'][s], 3).mean() + (h32(f"{r['p']}{n}{c}{a}{esp}") % 100) / 250; cand.append((cu, c, a, esp, round(pe, 2)))
     if not cand: pior.append((r['p'], r['n'], 'sem trecho', r['d'])); continue
     cu, c, a, esp, pe = min(cand); M[c]['usado'][a:a + k] += 1; S.setdefault(r['p'], {})[r['n']] = [c, round(a / 30, 3), esp]; u = USO.setdefault(c, [9e9, 0]); u[0] = min(u[0], a); u[1] = max(u[1], a + k); pior.append((round(cu, 2), r['p'], r['n'], c, pe))
-FIXO = {('c_chumbo', 'arthur'): ['82_08', 0.0, 1]}  # trocas feitas no olho
+FIXO = {('f_braco', 'arthur_civ'): ['18_08', 5.7, 0], ('c_chumbo', 'arthur'): ['82_08', 0.0, 1], ('v_berro', 'bigode'): ['18_08', 4.0, 0], ('f_brinquedo', 'arthur_civ'): ['18_08', 2.0, 0], ('f_grita', 'arthur_civ'): ['18_08', 5.7, 0], ('d_valoriza', 'arthur'): ['18_08', 5.7, 0], ('m_mural', 'coronel'): ['18_08', 2.0, 0]}  # trocas feitas no olho
 for (pl, n), v in FIXO.items(): S[pl][n] = v; u = USO.setdefault(v[0], [0, 210]); u[0] = min(u[0], int(v[1] * 30)); u[1] = max(u[1], int(v[1] * 30) + 210)
 json.dump(S, open('v3/bem/atuacao.json', 'w'), separators=(',', ':'))
 # clipes extras de corpo inteiro para trilhas escritas à mão
