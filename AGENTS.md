@@ -90,6 +90,9 @@ Leia inteiro antes de mexer e abra as imagens de `v3/referencia/`. Serve para qu
 | Cabelo comprido duro, espetado para trás | O cabelo seguia a cabeça como bloco | Repouso aponta para o chão e `costas` impede de entrar no corpo (`atua.js`) |
 | Mão só encosta no braço, na pedra ou no fuzil | `mao` + dedos no olho, ou contato empurrando a mão para fora | `agarra` com a `FORMA` certa. `quadra.mjs` acusa mão longe do fuzil, rosto tapado e câmera dentro de alguém |
 | Mão flutuando acima da cabeça | A cabeça virou (`olha`) depois de a mão ser posta | Primeiro `olha` e `curva`, depois a mão |
+| Olho todo branco de perfil | O olhar ia para o lado oposto da câmera | `vira`, em `bem/filme.js`, puxa a íris de volta para dentro do quadro |
+| Parado em pé com joelho dobrado | Pés da captura muito afastados do quadril | `junta`, em `atua.js`, põe os pés debaixo do quadril e ergue a bacia |
+| Braços abertos demais em fala curta | A captura era escolhida só pela energia da voz | `atuacao.py` limita altura, abertura e velocidade das mãos pelo tamanho e tom da fala |
 | Palavra leve censurada na legenda | Troca automática pegou "porrada" | Conferir a legenda contra `falas.txt` |
 | Teto preto ou buraco no vídeo em pé | O quadro alto mostra o que o deitado escondia | Olhar todos os planos em pé antes do render |
 | Sapato furando o cobertor | Cobertor com forma fixa, corpo com outra | Cobertor desce em cima do corpo (`cobre`). Olhar todo plano de cama |

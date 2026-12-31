@@ -19,6 +19,9 @@ for r in R:
     if r['senta'] and not fala: continue
     if fala: L = BRAVO if bravo and not r['quieto'] else CALMO
     else: L = next((v for a, v in JEITO.items() if n.startswith(a)), ['40_10', '137_41', '82_08', '40_11', '137_28'])
+    fmax = 0; curta = sum(f[1] - f[0] for f in fala) < 1.1 and not bravo
+    if fala and curta and not r['senta']: L = CALMO + next((v for a, v in JEITO.items() if n.startswith(a)), ['40_10', '137_41', '82_08'])
+    mulher = n[:3] in ('jul', 'mae', 'gat'); LIM = 1.62 if bravo else 1.2 if curta or tim else 1.3 if mulher else 1.45; VEL = 9 if bravo else 1.3 if curta else 2.0 if tim or mulher else 2.6
     env = np.zeros(k); boca = np.zeros(k, bool)
     for a, b, i in fala:
         e = np.array(VOZ[i]['env']); t = np.arange(k) / 30 - a; ok = (t >= 0) & (t < b - a); env[ok] += np.interp(t[ok], np.arange(len(e)) / 24, np.convolve(e, np.ones(7) / 7, 'same')); boca |= ok
@@ -30,9 +33,11 @@ for r in R:
             if not r['senta'] and (pe > (.45 if bravo else .30) or des > (1.0 if bravo else .75)): continue
             for esp in (0, 1):
                 g = lambda l: 'lr'['rl'.index(l)] if esp else l; en = (m['H'][g(r['mao'])] if r['senta'] else (m['H']['l'] + m['H']['r']) / 2)[s]; alto = max(p['hand_' + l][s, 1].max() for l in 'lr'); cu = 0
+                if not r['senta']: cu += 14 * max(0, alto - LIM) + 2.5 * max(0, max(m['H'][l][s].max() for l in 'lr') - VEL)
+                if not r['senta']: ab = np.linalg.norm(p['hand_l'][s] - p['hand_r'][s], axis=1).max(); cu += 10 * max(0, ab - (1.05 if bravo else .72 if tim or mulher or curta else .85))
                 if not r['senta']: cu += .12 * max(0, m['tomba'][s].max() - 11) + pe * 5 + bac * 2 + max(0, des - .3) * 2.5
                 if fala:
-                    co = np.corrcoef(en, env)[0, 1] if env.std() > 1e-3 and en.std() > 1e-3 else 0; mb = en[boca].mean() if boca.any() else 0; mf = en[~boca].mean() if (~boca).sum() > 5 else 0; alvo = .35 if tim else .95 if bravo else .65
+                    co = np.corrcoef(en, env)[0, 1] if env.std() > 1e-3 and en.std() > 1e-3 else 0; mb = en[boca].mean() if boca.any() else 0; mf = en[~boca].mean() if (~boca).sum() > 5 else 0; alvo = .22 if curta else .35 if tim else .95 if bravo else .65
                     cu += -2.2 * co + 1.6 * abs(np.log((mb + .05) / alvo)) + 1.2 * max(0, mf - .3) + (2.5 * max(0, en[:3].mean() - .5))
                     if tim: cu += 6 * max(0, alto - 1.28)
                     else: cu += 6 * max(0, alto - (1.28 if n[:3] in ('jul', 'mae', 'gat') else 1.62 if bravo else 1.45))
@@ -41,6 +46,8 @@ for r in R:
                 cu += 7 * m['cara'][s].mean(); cu += 1.0 * np.minimum(m['usado'][s], 3).mean() + (h32(f"{r['p']}{n}{c}{a}{esp}") % 100) / 250; cand.append((cu, c, a, esp, round(pe, 2)))
     if not cand: pior.append((r['p'], r['n'], 'sem trecho', r['d'])); continue
     cu, c, a, esp, pe = min(cand); M[c]['usado'][a:a + k] += 1; S.setdefault(r['p'], {})[r['n']] = [c, round(a / 30, 3), esp]; u = USO.setdefault(c, [9e9, 0]); u[0] = min(u[0], a); u[1] = max(u[1], a + k); pior.append((round(cu, 2), r['p'], r['n'], c, pe))
+FIXO = {('c_chumbo', 'arthur'): ['82_08', 0.0, 1]}  # trocas feitas no olho
+for (pl, n), v in FIXO.items(): S[pl][n] = v; u = USO.setdefault(v[0], [0, 210]); u[0] = min(u[0], int(v[1] * 30)); u[1] = max(u[1], int(v[1] * 30) + 210)
 json.dump(S, open('v3/bem/atuacao.json', 'w'), separators=(',', ':'))
 # clipes extras de corpo inteiro para trilhas escritas à mão
 for a in sys.argv[2:]: n, _, f = a.partition(':'); m = mede(n); i, j = [int(float(x) * 30) for x in f.split('-')] if f else (0, m['N']); u = USO.setdefault(n, [i, j]); u[0] = min(u[0], i); u[1] = max(u[1], j)
