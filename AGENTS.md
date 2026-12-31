@@ -120,6 +120,7 @@ Leia inteiro antes de mexer e abra as imagens de `v3/referencia/`. Serve para qu
 | Num abraço, os dois rostos parecem um só | Câmera de lado, com as cabeças alinhadas | Câmera atrás de um, com o rosto do outro no ombro |
 | Etiqueta com o nome da pessoa errada | A cena do contexto mostrava outra pessoa naquela hora | Ver a folha das cenas com as etiquetas; etiqueta só enquanto a pessoa está em quadro |
 | Janela com sol às 22:55 e beco de noite com o relógio em 08:10 | Cenário de dentro com janela fixa de dia; `hora` do plano não conferida com o `lugar` | Janela de hospital e batalhão segue o relógio (`denoite`, em `roteiro.js`). Listar todos os planos com lugar e hora e comparar |
+| Cinto solto, com vão nas costas | Anel feito pela parte mais larga da camisa e preso só ao quadril | `cinta`/`aperta` em `ator.js`: raio medido na roupa, em cima e embaixo, e peso copiado dela. Olhar todo acessório rígido de perfil e com o corpo curvado |
 
 ## 3. Mapa de `v3/`
 
