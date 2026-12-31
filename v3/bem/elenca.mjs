@@ -1,0 +1,6 @@
+// quem está em cada plano, em pé ou sentado, e quando fala → build/lab/elenca.json (entrada de atuacao.py): node v3/bem/elenca.mjs
+import { build } from 'esbuild'; import fs from 'fs'; await build({ entryPoints: ['v3/bem/roteiro.js'], bundle: true, format: 'esm', platform: 'node', outfile: 'build/lab/rotb.mjs', logLevel: 'error', loader: { '.json': 'json' } });
+globalThis.window = globalThis; globalThis.document = { fonts: { load() {} }, createElement: () => ({ getContext: () => new Proxy({}, { get: () => () => ({ addColorStop() {}, data: [], width: 1 }) }), style: {} }), createElementNS: () => ({ style: {} }) };
+const m = await import(process.cwd() + '/build/lab/rotb.mjs?' + Date.now()), R = [];
+for (const p of m.PLANOS) for (const [n, g] of Object.entries(p.gente)) { const o = g.arg?.[3]; if (!o) continue; if (o.trilha && !o.senta) continue; if (o.c || o.de !== undefined && !/#/.test(n)) { if (!o.senta) continue; } R.push({ p: p.id, n, d: +(p.dd || p.d).toFixed(3), tempo: !!p.tempo, senta: !!o.senta, quieto: !!o.quieto, mao: o.mao || 'r', duas: !!o.duas, arma: !!o.arma, F: g.F.map(f => [+f[0].toFixed(3), +f[1].toFixed(3), f[2]]) }); }
+fs.writeFileSync('build/lab/elenca.json', JSON.stringify(R)); console.log(R.length, 'atuações;', R.filter(r => r.F.length).length, 'falando;', R.filter(r => r.senta).length, 'sentadas');

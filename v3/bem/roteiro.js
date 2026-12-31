@@ -1,5 +1,5 @@
 // Ordem do filme e tempos. O plano dura até a fala acabar, até uma palavra (ate) ou o tempo dado em d. Falas em sequência: diz: ['b02'] começa quando a anterior acaba; [id, t] começa em t.
-import { VOZ, voz, instante } from './base.js'; import * as N1 from './ato1.js'; import * as N2 from './ato2.js'; import * as N3 from './ato3.js';
+import ATU from './atuacao.json'; import { VOZ, voz, instante } from './base.js'; import * as N1 from './ato1.js'; import * as N2 from './ato2.js'; import * as N3 from './ato3.js';
 const T = [N1.P1, N1.P2, N1.P3, N2.P4, N2.P5, N2.P6, N3.P7, N3.P8, N3.P9, N3.P10];
 // Shorts: [primeiro plano, frase do gancho, frase do final, lances do gancho [plano, instante]]. Cada parte vai até a seguinte
 const SERIE = [
@@ -33,3 +33,5 @@ for (const L of T) { for (const p of L) { if (ids.has(p.id)) throw Error('id rep
 SERIE.forEach(([id, gancho, final, flash], i) => { const at = q => { const p = PLANOS.find(p => p.id === q); if (!p) throw Error('parte sem plano ' + q); return p; }, a = at(id).t0, b = SERIE[i + 1] ? at(SERIE[i + 1][0]).t0 : t; for (const [q, u] of flash) if (u > at(q).d - .7) console.log('lance curto', q, u, at(q).d); const f = FALAS.find(f => f.t < b - .02 && f.t + VOZ[f.id].d > b + .02); if (f) throw Error('fala cortada no fim da parte ' + (i + 1) + ': ' + f.id); PARTES.push({ a, b, gancho, final, flash, dg: 2.6, df: 2.8 }); });
 FALAS.sort((a, b) => a.t - b.t); for (const p of PLANOS) for (const [n, g] of Object.entries(p.gente)) { const q = voz(n); g.F?.splice(0); (g.F ||= []).push(...FALAS.filter(f => f.quem === q && !f.tel && !g.calado && f.t < p.t0 + p.d && f.t + VOZ[f.id].d > p.t0).map(f => [f.t - p.t0, f.t - p.t0 + VOZ[f.id].d, f.id])); }
 for (const id in VOZ) if (!FALAS.some(f => f.id === id)) SEM.push(id);
+// atuação de gente de verdade: em pé, o corpo inteiro; sentado, tronco e braço de quem fala (atuacao.py escolhe o trecho)
+for (const p of PLANOS) for (const [n, g] of Object.entries(p.gente)) { const a = ATU[p.id]?.[n], o = g.arg; if (!a || !o || globalThis.SEMATU) continue; if (o[3].senta) g.ges = a; else { g.corpo = 1; g.trilha = [{ c: 'x' + a[0], t: 0, de: a[1], em: [o[0], o[1]], dir: o[2], esp: a[2] }]; } }

@@ -7,16 +7,16 @@ const cil = (r, x = -.105, h = .5, z = 0) => ({ c: [x, -.020 - r, z], d: p => Ma
 const bola = (r, x = -.100, z = 0, fundo = .018) => ({ c: [x, -fundo - r, z], d: p => Math.hypot(p.x - x, p.y + fundo + r, p.z - z) - r });
 const caixa = (w, h, t, c, polegar = 1) => ({ c, polegar, d: p => { const a = Math.abs(p.x - c[0]) - w / 2, b = Math.abs(p.y - c[1]) - t / 2, e = Math.abs(p.z - c[2]) - h / 2; return Math.hypot(Math.max(a, 0), Math.max(b, 0), Math.max(e, 0)) + Math.min(0, Math.max(a, b, e)); } });
 export const FORMA = {
-  celular: caixa(.072, .148, .011, [-.112, -.031, .036]), notas: caixa(.068, .15, .012, [-.128, -.028, .030]), envelope: caixa(.11, .22, .034, [-.118, -.040, .03]), caixinha: caixa(.062, .062, .034, [-.098, -.036, 0], .1), prato: caixa(.16, .16, .03, [-.12, -.036, .03], .2),
+  celular: caixa(.072, .148, .011, [-.112, -.031, .036]), notas: caixa(.068, .15, .012, [-.128, -.028, .030]), envelope: caixa(.11, .22, .034, [-.118, -.040, .03]), caixinha: caixa(.066, .066, .036, [-.086, -.037, .006]), prato: caixa(.16, .16, .03, [-.12, -.036, .03], .2),
   carteira: caixa(.088, .125, .012, [-.118, -.031, .030]), album: caixa(.18, .26, .02, [-.13, -.036, .02], .4), cigarro: { ...cil(.006, -.13), fino: .8 }, bola: bola(.11),
-  pedra: bola(.058), copo: cil(.031, -.100, .055), remedio: cil(.025, -.108, .035), garrafa: cil(.030, -.102, .12), cassetete: { ...cil(.0165), fino: .85 }, cabo: { ...cil(.021, -.100), fino: .7 }, guarda: cil(.027, -.108), volante: { ...cil(.019, -.112), fino: .75 }, alca: { ...cil(.012, -.12), fino: .85 }, pulso: cil(.031, -.104), braco: cil(.043, -.106), punhal: { ...cil(.014), fino: .85 },
+  pedra: bola(.046, -.088, .004, .016), copo: cil(.031, -.100, .055), remedio: cil(.025, -.108, .035), garrafa: cil(.030, -.102, .12), cassetete: { ...cil(.0165), fino: .85 }, cabo: { ...cil(.021, -.100), fino: .7 }, guarda: cil(.027, -.108), volante: { ...cil(.019, -.112), fino: .75 }, alca: { ...cil(.012, -.12), fino: .85 }, pulso: cil(.031, -.104), braco: cil(.043, -.106), punhal: { ...cil(.014), fino: .85 },
 };
 // ---- dedos: cada junta fecha até a casca, da base para a ponta
 const F0 = {}, MX = [1.45, 1.75, 1.15], RD = [.0105, .0095, .0085];
 function fecha(A, l, n) { const k = A.nome.split('#')[0] + l + n; if (F0[k]) return F0[k]; const f = FORMA[n], e = escala(A, l), s = S(l), r = {}, m = v => V(-s * v.x / e, v.y / e, v.z / e); // para o espaço da mão direita
   for (const [i, d] of DE.entries()) { const b = [1, 2, 3].map(j => A.osso[`${d}_0${j}_${l}`]), p0 = b.map(o => o.userData.p0.clone()), ponta = p0[2].clone().multiplyScalar(.95), gz = a => Q().setFromAxisAngle(V(0, 0, 1), -s * a), ab = Q().setFromAxisAngle(V(0, 1, 0), -s * [-.04, -.01, .05, .11][i]), an = [0, 0, 0];
     const menor = de => { let q = Q(), p = V(), mn = 1; for (let j = 0; j < 3; j++) { p.add(p0[j].clone().applyQuaternion(q)); q = q.clone().multiply(j ? gz(an[j]) : ab.clone().multiply(gz(an[0]))); const v = j < 2 ? p0[j + 1] : ponta; if (j < de) continue; for (let u = .25; u <= 1.01; u += .25) { const x = m(p.clone().add(v.clone().multiplyScalar(u).applyQuaternion(q))); mn = Math.min(mn, f.d(x) - RD[j] * (1 - .12 * i / 3)); } } return mn; };
-    for (let j = 0; j < 3; j++) { for (let a = .06; a <= MX[j]; a += .03) { const v = an[j]; an[j] = a; if (menor(j) < 0) { an[j] = v; break; } } if (an[j] > MX[j] - .05) an[j] = MX[j] * (n === 'caixinha' || n === 'prato' ? .3 : .9); }
+    for (let j = 0; j < 3; j++) { for (let a = .06; a <= MX[j]; a += .03) { const v = an[j]; an[j] = a; if (menor(j) < 0) { an[j] = v; break; } } if (an[j] > MX[j] - .05) an[j] = MX[j] * (n === 'prato' ? .3 : .9); }
     r[d] = b.map((_, j) => j ? gz(an[j]) : ab.clone().multiply(gz(an[0]))); }
   return F0[k] = r; }
 // fecha os dedos da mão l em volta da forma n (w = quanto)

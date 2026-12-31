@@ -18,3 +18,8 @@ export const segue = (n, [dx, dy, dz], [ax, ay, az] = [0, 1.25, 0], fov = 42) =>
 // detalhe: olha bem de perto um ponto do corpo ou da mão
 export const perto = (f, [dx, dy, dz], fov = 30, y = 0) => (t, A, X) => { const p = f(A, t); return [[p.x + dx, p.y + dy, p.z + dz], [p.x, p.y + y, p.z], fov]; };
 export const parado = (n, em, d, o = {}) => E(em[0], em[1], d, o);
+// escolta: a mão de fora cruza e abraça o bíceps pela frente (dedos somem por dentro, polegar em cima); a outra vai nas costas
+export const seguraBraco = (A, B, lb, w = 1, k = .50) => { const o = B.osso, a = wp(o['upperarm_' + lb]), b = wp(o['lowerarm_' + lb]), ax = a.clone().sub(b).normalize(), s = S(lb), l = lb, n = l === 'l' ? 'r' : 'l'; agarra(A, l, 'braco', a.lerp(b, k), ax, dir(o.spine_03, s * .6, 0, .85), w, dir(A.osso.spine_02, S(l) * .8, -1, .1)); mao(A, n, pele(B, 'spine_03', PI - s * .5, .02, .03), w, dir(A.osso.spine_02, S(n) * .3, -1, -.6)); palma(A, n, dir(o.spine_03, -s, .3, 0), dir(o.spine_03, 0, 0, -1), w); A.preso[n] = 1; };
+// caixinha das alianças: assentada na palma, dedos subindo por um lado e polegar pela frente
+export const seguraCaixa = (A, p, w = 1) => agarra(A, 'r', 'caixinha', p, dir(A.osso.spine_03, .15, .0, 1), dir(A.osso.spine_03, -.25, -1, .1), w, dir(A.osso.spine_02, -1, -.8, 0));
+export const poeCaixa = (K, A) => { const c = K.caixinha, h = A.osso['hand_r'], up = V(0, 1, 0).applyQuaternion(h.getWorldQuaternion(new THREE.Quaternion())).negate(), z = dir(A.osso.spine_03, 0, 0, 1), x = V().crossVectors(up, z).normalize(); z.crossVectors(x, up); c.visible = true; c.position.copy(centro(A, 'r', 'caixinha')); c.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, up, z)); };
