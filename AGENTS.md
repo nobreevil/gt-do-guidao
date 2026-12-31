@@ -14,7 +14,7 @@ Leia inteiro antes de mexer e abra as imagens de `v3/referencia/`. Serve para qu
 - Quando ele aprova uma parte, não mexer nela.
 - O vídeo tem nome próprio. Não usar "GT do Guidão".
 - Limites já combinados: sexo só sugerido, sem nudez, todos adultos; sem insulto racista; estupro não vira piada.
-- Vozes, músicas e efeitos novos gastam créditos do ElevenLabs. Para este filme foi autorizado. Em projeto novo, perguntar antes e dizer o custo.
+- Vozes, músicas e efeitos novos gastam créditos do ElevenLabs. Para este filme foi autorizado. Em projeto novo, perguntar antes e dizer o custo. Consultar o saldo da conta **antes** de propor.
 - Ser honesto na entrega: dizer o que foi conferido e o que não foi. Conferir por imagens paradas não é assistir ao vídeo.
 
 ## 1.1 Estilo visual e de animação
@@ -76,6 +76,7 @@ Leia inteiro antes de mexer e abra as imagens de `v3/referencia/`. Serve para qu
 | Entrou na viatura "do nada" | Faltou a cena de ligação | Mostrar causa e efeito: quem chama, chegada, conversa, entrada |
 | Personagem flutuando | Pé ou quadril sem apoio | Pé no chão, quadril no assento (`senta`), corpo no solo depois da queda |
 | Poste cobrindo a tela por um quadro | Objeto passando por dentro da câmera | Em rua com `dist`, registrar o que é alto em `L.postes`. Rodar `pisca` |
+| Quem chega pelo feed não entende o Short | A parte começava direto na cena | Contexto rápido depois do gancho, com etiquetas (parte 7) |
 | Teto preto ou buraco no vídeo em pé | O quadro alto mostra o que o deitado escondia | Olhar todos os planos em pé antes do render |
 
 ## 3. Mapa de `v3/`
@@ -91,7 +92,7 @@ Leia inteiro antes de mexer e abra as imagens de `v3/referencia/`. Serve para qu
 | `cel.js`, `fx.js`, `hud.js`, `hud.css` | Traço, poeira e impacto, painel e legenda |
 | `filme.js` | Junta tudo; `window.pinta(t)` desenha qualquer instante |
 | `mixa.py`, `voz/falas.json` | Som; texto, duração, boca e trechos de "piii" (`pi`) |
-| `pe.js`, `serie.js`, `serie.json`, `serie.py` | Versão em pé |
+| `pe.js`, `serie.js`, `serie.json`, `serie.py`, `contexto.py` | Versão em pé |
 | `referencia/` | Imagens do padrão visual, de movimento e de Shorts |
 | `thumbs.mjs`, `faz_hq.sh`, `site/` | Capas e página de downloads |
 
@@ -167,13 +168,14 @@ Depois do render:
 
 ## 7. Shorts em série
 
-- 1080×1920, de 55 a 70 s por parte. **Não cortar as laterais do vídeo deitado**: `pe.js` refaz a câmera em volta de quem importa. Ajuste fino por plano na tabela `AJ` (quem enquadrar, largura, cortes para quem fala).
+- 1080×1920, de 60 a 80 s por parte. **Não cortar as laterais do vídeo deitado**: `pe.js` refaz a câmera em volta de quem importa. Ajuste fino por plano na tabela `AJ` (quem enquadrar, largura, cortes para quem fala).
 - **Gancho (3 a 4,5 s):** imagem forte já no primeiro quadro, lances da própria parte e uma frase que cria pergunta. Prometer só o que a parte ou a série entrega.
+- **Contexto (5 a 7 s, da parte 2 em diante):** logo **depois** do gancho, nunca antes. O narrador conta em uma ou duas frases quem é quem e por que ele está ali, para quem chega pelo feed sem ter visto as outras partes. Cenas rápidas das partes anteriores com cor envelhecida, imagem congelada e etiqueta com nome e papel ("GUIDÃO: Traficante. Pegou carona com a gente"). Nada de "no episódio anterior". Textos, cenas e etiquetas ficam em `contexto.py`; a voz, em `voz/serie/contexto.mp3`. A legenda desse trecho fica mais baixa para não cobrir rostos.
 - **Corpo:** a história na ordem, legenda de poucas palavras por vez, grande, no meio da tela.
 - **Final:** parar no pior momento, nunca depois que ele se resolve. Congela, frase de suspense, "CONTINUA NA PARTE N". A última parte termina com pergunta para comentários.
 - Área livre: nada importante nos 8% de cima, nos 20% de baixo nem na coluna direita da metade de baixo, onde ficam os botões.
 - Não cortar no meio de fala: conferir início mais duração em `v3/voz/falas.json`.
-- `serie.json` guarda, por parte: `flash` (plano, instante, duração), `g`/`f` (trecho em `voz/serie/*.mp3`), `gc`/`fc` (legenda, com `*destaque*`), `seg` (trechos do filme), `h`, `corpo`, `r`, `c` e `dur` (durações).
+- `serie.json` guarda, por parte: `flash` (plano, instante, duração), `g`/`f` (trecho em `voz/serie/*.mp3`), `gc`/`fc` (legenda, com `*destaque*`), `seg` (trechos do filme), `x` (contexto, gerado por `contexto.py`), `h`, `corpo`, `r`, `c` e `dur` (durações).
 - Som final em −14 LUFS.
 - **Página de downloads** (privada, do dono): `node v3/thumbs.mjs dist/capas` (capas), `bash v3/faz_hq.sh` (vídeos em duas passadas), `python3 v3/site/monta.py`. Títulos, descrições e tags ficam em `v3/site/index.html`. Limites: 32 MB por arquivo, 256 MB por versão da página e 1 GB de anexos. Por isso cada parte sobe inteira como anexo e o filme vai em pedaços. Depois de subir partes novas, trocar os endereços em `v3/site/anexos.json`. O dono pediu essa página: a regra do .mp4 no chat continua valendo para vídeo novo.
 
