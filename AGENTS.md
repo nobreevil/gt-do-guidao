@@ -94,6 +94,10 @@ Leia inteiro antes de mexer e abra as imagens de `v3/referencia/`. Serve para qu
 | Olho todo branco de perfil | O olhar ia para o lado oposto da câmera | `vira`, em `bem/filme.js`, puxa a íris de volta para dentro do quadro |
 | Parado em pé com joelho dobrado | Pés da captura muito afastados do quadril | `junta`, em `atua.js`, põe os pés debaixo do quadril e ergue a bacia |
 | Braços abertos demais em fala curta | A captura era escolhida só pela energia da voz | `atuacao.py` limita altura, abertura e velocidade das mãos pelo tamanho e tom da fala |
+| Dedo virado, pulso torcido, mão enterrada na cabeça ("erro grotesco") | Conferência em miniatura, onde junta quebrada não aparece | Medir com `torto.mjs` (limites das juntas) e olhar **todos** os planos grandes com `revisa.mjs`, dois instantes cada. Mão encosta com `pousa`, que deita a palma na superfície |
+| Pele furando a roupa no joelho, ombro e gola | Pele e pano dobram diferente | `cobre`, em `ator.js`, recua a pele que está sob o pano |
+| Olho vira buraco preto ao piscar | A textura da pálpebra é escura | `palpebra`, em `ator.js`, pinta a pálpebra fechada com a cor da pele e risca o cílio |
+| Aponta a arma e olha para outro lado | Cabeça e mira eram coisas separadas | Quem mira olha pela mira (`mirou`, em `bem/base.js`). Não pôr `olha` nessa pessoa |
 | Palavra leve censurada na legenda | Troca automática pegou "porrada" | Conferir a legenda contra `falas.txt` |
 | Mão na cabeça ou continência torta, sem encostar | A cabeça virou (`olha`) depois que a mão já estava posta | `E`, em `bem/base.js`, recoloca a mão na cabeça depois do olhar. `olha` e `curva` vêm antes do gesto |
 | Gente parada sempre de joelho meio dobrado | A sola entrava 2,5 cm no chão e a perna dobrava para compensar | `E.sola` e `E.reta`, em `atua.js`. `quadra.mjs` acusa `joelho` acima de 28° |
@@ -194,6 +198,8 @@ Vozes dos personagens deste filme (ElevenLabs; em outra história, escolher voze
 mkdir -p build/lab
 LIMPO=1 node v3/olha.mjs build/lab/c.jpg 8 plano1 plano2:0.2-0.8:8     # folha de contato (PE=1 = em pé)
 node v3/salto.mjs > build/lab/salto.txt                                # trancos de mãos, pés e cabeça
+node v3/torto.mjs > build/lab/torto.txt                                # junta além do limite humano
+node v3/revisa.mjs                                                     # folhas GRANDES do filme todo: abrir uma a uma
 node v3/varre.mjs 10 > build/lab/varre.txt; python3 v3/lista.py build/lab/varre.txt   # corpo em corpo
 node v3/fura.mjs 3 > build/lab/fura.txt                                # corpo em parede, móvel e carro
 ```

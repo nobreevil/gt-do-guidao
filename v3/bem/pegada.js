@@ -8,7 +8,7 @@ const bola = (r, x = -.100, z = 0, fundo = .018) => ({ c: [x, -fundo - r, z], d:
 const caixa = (w, h, t, c, polegar = 1) => ({ c, polegar, d: p => { const a = Math.abs(p.x - c[0]) - w / 2, b = Math.abs(p.y - c[1]) - t / 2, e = Math.abs(p.z - c[2]) - h / 2; return Math.hypot(Math.max(a, 0), Math.max(b, 0), Math.max(e, 0)) + Math.min(0, Math.max(a, b, e)); } });
 export const FORMA = {
   celular: caixa(.072, .148, .011, [-.112, -.031, .036]), notas: caixa(.068, .15, .012, [-.128, -.028, .030]), envelope: caixa(.11, .22, .034, [-.118, -.040, .03]), caixinha: caixa(.066, .066, .036, [-.086, -.037, .006]), prato: caixa(.16, .16, .03, [-.12, -.036, .03], .2),
-  carteira: caixa(.088, .125, .012, [-.118, -.031, .030]), album: caixa(.18, .26, .02, [-.13, -.036, .02], .4), cigarro: { ...cil(.006, -.13), fino: .8 }, bola: bola(.11),
+  carteira: caixa(.088, .125, .012, [-.118, -.031, .013]), album: caixa(.18, .26, .02, [-.13, -.036, .02], .4), cigarro: { ...cil(.006, -.13), fino: .8 }, bola: bola(.11),
   pedra: bola(.046, -.088, .004, .016), copo: cil(.031, -.100, .055), remedio: cil(.025, -.108, .035), garrafa: cil(.030, -.102, .12), cassetete: { ...cil(.0165), fino: .85 }, cabo: { ...cil(.021, -.100), fino: .7 }, guarda: cil(.027, -.108), volante: { ...cil(.019, -.112), fino: .75 }, alca: { ...cil(.012, -.12), fino: .85 }, pulso: cil(.031, -.104), braco: cil(.043, -.106), punhal: { ...cil(.014), fino: .85 },
 };
 // ---- dedos: cada junta fecha até a casca, da base para a ponta
@@ -16,7 +16,7 @@ const F0 = {}, MX = [1.45, 1.75, 1.15], RD = [.0105, .0095, .0085];
 function fecha(A, l, n) { const k = A.nome.split('#')[0] + l + n; if (F0[k]) return F0[k]; const f = FORMA[n], e = escala(A, l), s = S(l), r = {}, m = v => V(-s * v.x / e, v.y / e, v.z / e); // para o espaço da mão direita
   for (const [i, d] of DE.entries()) { const b = [1, 2, 3].map(j => A.osso[`${d}_0${j}_${l}`]), p0 = b.map(o => o.userData.p0.clone()), ponta = p0[2].clone().multiplyScalar(.95), gz = a => Q().setFromAxisAngle(V(0, 0, 1), -s * a), ab = Q().setFromAxisAngle(V(0, 1, 0), -s * [-.04, -.01, .05, .11][i]), an = [0, 0, 0];
     const menor = de => { let q = Q(), p = V(), mn = 1; for (let j = 0; j < 3; j++) { p.add(p0[j].clone().applyQuaternion(q)); q = q.clone().multiply(j ? gz(an[j]) : ab.clone().multiply(gz(an[0]))); const v = j < 2 ? p0[j + 1] : ponta; if (j < de) continue; for (let u = .25; u <= 1.01; u += .25) { const x = m(p.clone().add(v.clone().multiplyScalar(u).applyQuaternion(q))); mn = Math.min(mn, f.d(x) - RD[j] * (1 - .12 * i / 3)); } } return mn; };
-    for (let j = 0; j < 3; j++) { for (let a = .06; a <= MX[j]; a += .03) { const v = an[j]; an[j] = a; if (menor(j) < 0) { an[j] = v; break; } } if (an[j] > MX[j] - .05) an[j] = MX[j] * (n === 'prato' ? .3 : .9); }
+    for (let j = 0; j < 3; j++) { for (let a = .06; a <= MX[j]; a += .03) { const v = an[j]; an[j] = a; if (menor(j) < 0) { an[j] = v; break; } } if (an[j] > MX[j] - .05) { an[j] = MX[j] * (n === 'prato' ? .3 : .9); } const viz = F0[k + 'an']; if (i && viz && an[j] > viz[j] + .16) an[j] = viz[j] + .16; } F0[k + 'an'] = [...an];
     r[d] = b.map((_, j) => j ? gz(an[j]) : ab.clone().multiply(gz(an[0]))); }
   return F0[k] = r; }
 // fecha os dedos da mão l em volta da forma n (w = quanto)
@@ -36,11 +36,13 @@ const RX = a => Q().setFromAxisAngle(V(1, 0, 0), a), GIRO = { caixinha: RX(Math.
 export function poeNa(o, A, l, n = o.nome, giro = GIRO[n]) { o.visible = true; o.position.copy(centro(A, l, n)); o.quaternion.copy(wq(A.osso['hand_' + l])).multiply(FACE(l)); if (giro) o.quaternion.multiply(giro); return o; }
 // ---- gestos refeitos para este filme
 import { dir, wp as wp_, pele, palma, naMao as naMao0 } from '../gestos.js';
+// telefone na orelha: segurado como celular, tela para o rosto, topo na orelha e base perto da boca
+export const fone = (A, l, w = 1) => { if (w <= .001) return; const s = S(l), h = (x, y, z) => dir(A.osso.head, x, y, z); agarra(A, l, 'celular', wp_(A.osso.head).add(h(s * .104, .002, .020)), h(s * .16, 1, -.42), h(s, .02, -.30), w, dir(A.osso.spine_03, s * .7, -1, .25)); if (w > .7) { A.preso[l] = 1; (A.toca ||= {})[l] = 2; } };
 export const naMao = (o, A, l, ...r) => FORMA[o.nome] ? poeNa(o, A, l) : naMao0(o, A, l, ...r);
 // braços cruzados: a mão esquerda some embaixo do braço direito; a direita pousa no bíceps esquerdo
-export const cruza = (A, w = 1) => { if (w <= .001) return; const o = A.osso, D = (x, y, z) => dir(o.spine_03, x, y, z), g = A.alt / 1.8, fr = ang => pele(A, 'spine_02', ang, .07 * g, 0);
-  { const P = fr(-.85).add(D(-.035 * g, .0, .045 * g)); mao(A, 'l', P, w, dir(o.spine_02, .9, -.75, .35)); palma(A, 'l', D(-1, .12, -.42), D(-.35, .1, 1), w); if (w > .4) dedos(A, 'l', [.25, .28, .32, .36], .2); }
-  { const a = wp_(o.upperarm_l), b = wp_(o.lowerarm_l), ax = b.clone().sub(a).normalize(), f = D(.55, .1, 1); f.addScaledVector(ax, -f.dot(ax)).normalize(); const P = a.lerp(b, .80).addScaledVector(f, .062 * g).add(D(-.055 * g, -.005, .012)); mao(A, 'r', P, w, dir(o.spine_02, -.9, -.8, .45)); palma(A, 'r', D(1, .16, -.55), D(.5, .1, 1), w); if (w > .4) dedos(A, 'r', [.35, .4, .45, .5], .25); }
-  if (w > .7) A.preso.l = A.preso.r = 1; };
+export const cruza = (A, w = 1) => { if (w <= .001) return; const o = A.osso, D = (x, y, z) => dir(o.spine_03, x, y, z), g = A.alt / 1.8, fr = ang => pele(A, 'spine_02', ang, .06 * g, 0), T = A.toca ||= {}, ff = Math.max(...[-.35, 0, .35].map(a => fr(a).sub(wp_(o.spine_02)).dot(D(0, 0, 1)))), P = (x, y, z) => wp_(o.spine_02).add(D(x * g, .06 * g + y * g, ff + z * g));
+  mao(A, 'l', P(-.035, -.012, .034), w, dir(o.spine_02, 1, -.9, -.05)); palma(A, 'l', D(-1, .10, -.38), D(-.36, .12, 1), w); if (w > .4) dedos(A, 'l', [.22, .25, .29, .34], .2);
+  mao(A, 'r', P(.040, .018, .092), w, dir(o.spine_02, -1, -.9, -.05)); palma(A, 'r', D(1, .10, -.62), D(.60, .12, 1), w); if (w > .4) dedos(A, 'r', [.38, .42, .47, .52], .25);
+  if (w > .7) A.preso.l = A.preso.r = T.l = T.r = 1; };
 // mãos no volante: c = centro, r = raio, inclina = quanto a roda deita (rad), a = ângulo de cada mão
 export const dirige = (A, l, { c = [.46, 1.02, .56], r = .19, deita = .5, ang = l === 'l' ? .25 : Math.PI - .25, w = 1 } = {}) => { const X = V(1, 0, 0), U = V(0, Math.cos(deita), Math.sin(deita)), N = V(0, Math.sin(deita), -Math.cos(deita)), P = V(...c).addScaledVector(X, Math.cos(ang) * r).addScaledVector(U, Math.sin(ang) * r), tg = X.clone().multiplyScalar(-Math.sin(ang)).addScaledVector(U, Math.cos(ang)).multiplyScalar(l === 'l' ? 1 : -1), fora = P.clone().sub(V(...c)).normalize(); agarra(A, l, 'volante', P, tg, N.clone().addScaledVector(fora, .55), w, dir(A.osso.spine_02, S(l) * .8, -1, -.1)); };
