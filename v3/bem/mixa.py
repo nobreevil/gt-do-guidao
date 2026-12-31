@@ -80,7 +80,8 @@ for f in T['F']:
     y = le(w)
     for a, b in v.get('pi', []): i, j = int(a * SR), int(b * SR); y[i:j] = 0; n = j - i; s = np.sin(2 * np.pi * 1000 * np.arange(n) / SR); r = int(.006 * SR); s[:r] *= np.linspace(0, 1, r); s[-r:] *= np.linspace(1, 0, r); poe(pi, t + a, est(s), .22)
     if f.get('tel'): y = np.tanh(nor(flt(y, 'band', [380, 3000])) * 1.6) * .7
-    k = np.abs(y).max(1) > .02; r = np.sqrt((y[k] ** 2).mean()) if k.any() else .17; poe(vz, t, y, np.clip(.17 / r, .4, 3.2) * (.92 if v['q'] == 'N' else 1))
+    h = SR // 20; r = np.percentile([np.sqrt((y[i:i + h] ** 2).mean()) for i in range(0, len(y) - h, h)], 80) or .16; y = y * np.clip(.16 / r, .4, 18) * (.92 if v['q'] == 'N' else 1)  # sussurro e grito chegam no mesmo volume
+    a = np.abs(y); poe(vz, t, np.where(a > .7, np.sign(y) * (.7 + .25 * np.tanh((a - .7) / .25)), y))
 def cama(y, a, b, g, fi=.5, fo=1.): y = y[:int((b - a) * SR)]; poe(ms, a, corta(y, 0, (b - a), fi, fo), g)
 M = {k: nor(le(f'v3/som/{k}.mp3')) for k in ('tensa', 'pagode')}; B = lambda a, b, **k: nor(bossa(b - a + .2, **k)); TR = lambda a, b, **k: nor(triste(b - a + .2, **k)); BA = lambda a, b, **k: nor(batuque(b - a + .2, **k)); tens = lambda a, b, i=14.5: corta(M['tensa'], i, b - a + .2)
 def usa(f, a, b, g, fi=.4, fo=.8, **k): cama(f(a, b, **k), a, b, g, fi, fo)
