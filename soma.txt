@@ -29,3 +29,4 @@ bb7a3035f6a2e948b6da98f53d269de7dcffc0a11fe3d02e3fbb12c609de17f9  bem-parte-19.m
 cbcc3e892cd16cb5626e5ffbe3681238ef8734d3f6cbfb8fba1c02e9a7bf667b  bem-parte-20.mp4
 0ab6797cc3eba0e662d15552a1cb7f8959f9422ca0b5248c4d9b50ad06b4a778  bem-parte-21.mp4
 4ea9401cf704eec5acd28d9599be4648bec1033d1ee847c2f5db5c2eae70100d  bem-completo-deitado.mp4
+e434cf8d0c380faa874f077abec550211904427009fa627048df834e75ee804d  bem-completo-em-pe.mp4
