@@ -1,4 +1,4 @@
 // guarda só o esqueleto do app; vídeo sempre vem da rede. Rede primeiro, cópia guardada se estiver sem sinal.
-const N = 'mv-2'; self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(N).then(c => c.addAll(['./', 'app.css', 'app.js', 'buffer.js', 'videos.js', 'calendario.js', 'bowlby-one-latin-400-normal.woff2']))); });
+const N = 'mv-3'; self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(N).then(c => c.addAll(['./', 'app.css', 'app.js', 'buffer.js', 'videos.js', 'calendario.js', 'bowlby-one-latin-400-normal.woff2']))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(L => Promise.all(L.filter(k => k !== N).map(k => caches.delete(k)))).then(() => clients.claim())));
 self.addEventListener('fetch', e => { const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin || /\.mp4$/.test(u.pathname)) return; e.respondWith(fetch(e.request).then(r => { if (r.ok) { const c = r.clone(); caches.open(N).then(k => k.put(e.request, c)); } return r; }).catch(() => caches.match(e.request))); });

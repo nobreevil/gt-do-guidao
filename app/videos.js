@@ -1,10 +1,10 @@
 // Catálogo do app: um item por vídeo final. pronto: false esconde um filme que ainda não foi aprovado. Vídeo novo = novo filme em FILMES, mp4 no ramo "videos" e capa em capas/.
 const credito = 'Vozes: ElevenLabs. Corpos e roupas: MakeHuman (CC0). Movimento capturado: CMU Motion Capture Database.';
 const FILMES = [
-  { id: 'bem', nome: 'Agora Vai Ficar Tudo Bem', partes: 21, pronto: false, hash: ['animacao3d', 'animacaobrasileira', 'historia'],
+  { id: 'bem', nome: 'Agora Vai Ficar Tudo Bem', partes: 21, hash: ['animacao3d', 'animacaobrasileira', 'historia'],
     tags: 'agora vai ficar tudo bem,animação 3d,animação brasileira,história triste,história de policial,drama brasileiro,greentext,cel shading,desenho adulto,curta animado',
     aviso: 'História de ficção, para maiores de 18. Personagens, situações e diálogos são inventados.', ajuda: 'Precisa conversar? CVV: ligue 188, de graça, 24 horas.',
-    completo: { arq: 'bem-completo-deitado.mp4', arqPe: 'bem-completo-em-pe.mp4', capa: 'bem-0.jpg', capaPe: 'bem-0pe.jpg', dur: '23:00',
+    completo: { arq: 'bem-completo-deitado.mp4', arqPe: 'bem-completo-em-pe.mp4', capa: 'bem-0.jpg', capaPe: 'bem-0pe.jpg', dur: '21:40',
       titulo: 'R$ 100 MIL pro policial FICAR CALADO. Ele aceitou? | Agora Vai Ficar Tudo Bem (filme completo)', curto: 'R$ 100 mil pro policial ficar calado. Você aceitaria? O filme completo.',
       desc: 'Arthur tinha 21 anos, uma farda nova e uma promessa pra mãe: agora vai ficar tudo bem. Aí o coração dela começou a falhar, e o dinheiro nunca dava.\n\nO filme completo, sem cortar em partes. Prefere em Shorts? A série tem 21 partes no canal.', pergunta: 'E você, teria aceitado o dinheiro?', tags: 'filme completo,curta metragem,animação completa,policial,história narrada' },
     lista: [
