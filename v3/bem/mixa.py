@@ -1,5 +1,6 @@
 """Som do filme e das partes: python3 v3/bem/mixa.py  (antes: node v3/bem/tempos.mjs). Sai build/lab/bem.wav e build/lab/bem_pNN.wav.
-Violão, surdo, pandeiro, cavaquinho, mar, tiros e chuva de bala são sintetizados aqui: não gastam crédito."""
+Músicas: v3/som/bem_*.mp3 (ElevenLabs). Mar, tiros e chuva de bala são sintetizados aqui.
+Regra: a voz manda. Música uns 20 dB abaixo da fala e uns 13 nas pausas; o fim do programa mede fala por fala e acusa a que ficar com menos de 18."""
 import json, os, subprocess, sys, numpy as np
 from scipy.signal import butter, sosfilt, lfilter, resample_poly
 from scipy.io import wavfile
@@ -21,59 +22,9 @@ def laco(y, d, x=.4):
     while t < d: poe(o, t, corta(y, 0, k + x, x if t else .01, x)); t += k
     return o[:int(d * SR)]
 # ---- instrumentos
-NOTA = {n: i for i, n in enumerate('C C# D D# E F F# G G# A A# B'.split())}; hz = lambda n: 440 * 2 ** ((NOTA[n[:-1]] + 12 * int(n[-1]) - 57) / 12); C_ = {}
-def corda(n, d=2.2, br=.5, am=.996):  # corda dedilhada (Karplus-Strong) com corpo de violão
-    k = (n, d, br, am)
-    if k not in C_:
-        f = hz(n); L = SR / f; M = int(L - .5); fr = L - .5 - M; m = int(d * SR); e = np.zeros(m); b = rng.uniform(-1, 1, M); b = lfilter([1 - br], [1, -br], b); e[:M] = b - b.mean(); a = np.zeros(M + 3); a[0] = 1; g = am ** (110 / f) if f > 110 else am; g = min(g, .9985); a[M] -= g * .5 * (1 - fr); a[M + 1] -= g * .5; a[M + 2] -= g * .5 * fr
-        y = lfilter([1], a, e); y = y + .55 * flt(y, 'band', [90, 260]) + .3 * flt(y, 'band', [350, 700]); q = int(.004 * SR); y[:q] *= np.linspace(0, 1, q); y[-int(.12 * SR):] *= np.linspace(1, 0, int(.12 * SR)); C_[k] = nor(y)
-    return C_[k]
 def surdo(f=62, d=.55): t = np.arange(int(d * SR)) / SR; return nor(np.sin(2 * np.pi * (f * t + 9 * (1 - np.exp(-t * 26)) / 26 * 4)) * np.exp(-t * 7) + .12 * rng.normal(size=len(t)) * np.exp(-t * 90))
-def chapa(d=.09, a=60, b=(5200, 11000)): n = int(d * SR); t = np.arange(n) / SR; return nor(flt(rng.normal(size=n) * np.exp(-t * a), 'band', list(b)))
-def tam(d=.10): t = np.arange(int(d * SR)) / SR; return nor(np.sin(2 * np.pi * 620 * t) * np.exp(-t * 60) + .5 * flt(rng.normal(size=len(t)) * np.exp(-t * 80), 'band', [1500, 5000]))
-def toca(ev, d):  # eventos: (tempo, som mono, ganho, pan)
-    o = np.zeros((int(d * SR), 2))
-    for t, y, g, p in ev:
-        if 0 <= t < d: poe(o, t, est(y), g, p)
-    r = o.copy()  # ambiente pequeno
-    for a, g in ((.031, .20), (.047, .16), (.071, .12), (.113, .08)): k = int(a * SR); r[k:] += o[:-k][:, ::-1] * g
-    return r
-AC = {'Dm7': 'D3 A3 C4 F4', 'G7': 'G2 F3 B3 D4', 'Cmaj': 'C3 G3 B3 E4', 'A7': 'A2 G3 C#4 E4', 'Fmaj': 'F2 E3 A3 C4', 'Em7': 'E2 G3 B3 D4', 'Am': 'A2 E3 A3 C4 E4', 'F': 'F2 C3 F3 A3 C4', 'C': 'C3 G3 C4 E4', 'E7': 'E2 B2 G#3 D4', 'G': 'G2 D3 G3 B3', 'Dm': 'D3 A3 D4 F4', 'B7': 'B2 A3 D#4 F#4', 'Amb': 'A2 G3 B3 C4'}
-def bossa(d, seq=('Cmaj', 'A7', 'Dm7', 'G7'), bpm=126, perc=1, mel=1):
-    b = 60 / bpm; ev = []; k = 0; t = .02
-    while t < d:
-        n = AC[seq[k % len(seq)]].split(); hum = lambda: rng.uniform(-.006, .006)
-        for q, g in ((0, .62), (1.5, .34), (2, .55), (3.5, .3)): ev.append((t + q * b + hum(), corda(n[0] if q in (0, 1.5) else (n[0][:-1] + n[0][-1]), 1.6, .72), g, -.05))
-        for q in ((.0, 1, 2.5) if k % 2 == 0 else (.5, 2, 3.5)):
-            for i, x in enumerate(n[1:]): ev.append((t + q * b + i * .007 + hum(), corda(x, .9, .45), .30, .08 * i))
-        if mel:
-            for q, x in {0: ((0, 'G4'), (1.5, 'E4'), (3, 'G4')), 1: ((.5, 'A4'), (2, 'G4'), (3, 'E4')), 2: ((0, 'F4'), (1, 'A4'), (2.5, 'C5')), 3: ((.5, 'B4'), (2, 'D4'))}[k % 4]: ev.append((t + q * b + hum(), corda(x, 1.6, .3), .34, .25))
-        if perc:
-            for i in range(8): ev.append((t + i * b / 2 + hum(), chapa(.05, 90), .10 if i % 2 else .16, .3))
-            for q in (0, 2): ev.append((t + (q + 1) * b, surdo(58), .30, 0))
-        t += 4 * b; k += 1
-    return toca(ev, d)
-def triste(d, seq=('Am', 'F', 'C', 'E7'), bpm=66, mel=1, g=1.):
-    b = 60 / bpm; ev = []; k = 0; t = .02; M = {0: ((0, 'E5'), (2, 'C5'), (3, 'B4')), 1: ((0, 'A4'), (2.5, 'C5')), 2: ((0, 'G4'), (2, 'E5'), (3, 'D5')), 3: ((0, 'B4'), (2, 'G#4'))}
-    while t < d:
-        n = AC[seq[k % len(seq)]].split(); ar = [0, 1, 2, 3, len(n) - 1, 3, 2, 1]
-        for i, a in enumerate(ar): ev.append((t + i * b / 2 + rng.uniform(-.01, .01), corda(n[min(a, len(n) - 1)], 2.8, .62), .50 if a == 0 else .34, -.15 + .1 * a))
-        if mel and k >= 1:
-            for q, x in M[k % 4]: ev.append((t + q * b + .012, corda(x, 2.6, .35), .36, .22))
-        t += 4 * b; k += 1
-    return toca(ev, d) * g
-def batuque(d, bpm=134, g=1., corda_=1):  # ação: surdo, tamborim e baixo de violão em menor
-    b = 60 / bpm; ev = []; t = .0; k = 0; TA = (0, 1, 2.5, 3, 4.5, 5.5, 7)
-    while t < d:
-        for q, y, v in ((0, surdo(54), .9), (2, surdo(72), .6), (3, surdo(72, .4), .35), (3.5, surdo(54, .4), .5)): ev.append((t + q * b, y, v, 0))
-        for q in TA: ev.append((t + q * b / 2, tam(), .26, .35))
-        for i in range(16): ev.append((t + i * b / 4, chapa(.05, 110), .16 if i % 4 == 0 else .07, -.3))
-        if corda_:
-            for q, x in ((0, 'A2'), (.75, 'A2'), (1.5, 'C3'), (2, 'A2'), (2.75, 'D#3'), (3.5, 'D3')) if k % 2 == 0 else ((0, 'F2'), (.75, 'F2'), (1.5, 'A2'), (2, 'E2'), (2.75, 'E2'), (3.5, 'G#2')): ev.append((t + q * b, corda(x, .7, .55, .99), .60, -.1))
-        t += 4 * b; k += 1
-    return toca(ev, d) * g
 # ---- faixas
-vz, tl, fx, ms, pi = (np.zeros((N, 2), np.float32) for _ in range(5))
+vz, fx, am, ms, pi = (np.zeros((N, 2), np.float32) for _ in range(5)); FA = []
 for f in T['F']:
     v = J[f['id']]; t = f['t']; w = f"v3/bem/voz/{f['id']}.wav"
     if not v.get('ok') or not os.path.exists(w): continue  # fala ainda provisória: fica muda
@@ -81,24 +32,28 @@ for f in T['F']:
     for a, b in v.get('pi', []): i, j = int(a * SR), int(b * SR); y[i:j] = 0; n = j - i; s = np.sin(2 * np.pi * 1000 * np.arange(n) / SR); r = int(.006 * SR); s[:r] *= np.linspace(0, 1, r); s[-r:] *= np.linspace(1, 0, r); poe(pi, t + a, est(s), .22)
     if f.get('tel'): y = np.tanh(nor(flt(y, 'band', [380, 3000])) * 1.6) * .7
     h = SR // 20; r = np.percentile([np.sqrt((y[i:i + h] ** 2).mean()) for i in range(0, len(y) - h, h)], 80) or .16; y = y * np.clip(.16 / r, .4, 18) * (.92 if v['q'] == 'N' else 1)  # sussurro e grito chegam no mesmo volume
-    a = np.abs(y); poe(vz, t, np.where(a > .7, np.sign(y) * (.7 + .25 * np.tanh((a - .7) / .25)), y))
-def cama(y, a, b, g, fi=.5, fo=1.): y = y[:int((b - a) * SR)]; poe(ms, a, corta(y, 0, (b - a), fi, fo), g)
-M = {k: nor(le(f'v3/som/{k}.mp3')) for k in ('tensa', 'pagode')}; B = lambda a, b, **k: nor(bossa(b - a + .2, **k)); TR = lambda a, b, **k: nor(triste(b - a + .2, **k)); BA = lambda a, b, **k: nor(batuque(b - a + .2, **k)); tens = lambda a, b, i=14.5: corta(M['tensa'], i, b - a + .2)
-def usa(f, a, b, g, fi=.4, fo=.8, **k): cama(f(a, b, **k), a, b, g, fi, fo)
-# trilha: (primeiro plano, plano em que acaba, tipo, volume, opções). Acaba no começo do segundo plano; +x estica
-TRI = ('Am', 'G', 'F', 'E7'); MAIOR = ('C', 'G', 'Am', 'F'); DOCE = ('Fmaj', 'Em7', 'Dm7', 'Cmaj')
-for a, b, f, g, k in (
-  ('p_marcha', 'p_naoficou', B, .62, dict(bpm=118)), ('p_naoficou', 'b_familia', TR, .55, {}), ('b_familia', 'p_blitz', B, .40, dict(bpm=126)), ('p_blitz', 'p_pensa', B, .36, dict(seq=('Am', 'Dm', 'E7', 'Am'), bpm=112, mel=0)), ('p_pensa', 'v_berro', TR, .55, {}),
-  ('v_berro', 'v_viaduto', B, .48, dict(bpm=138)), ('v_viaduto', 'v_assalto', tens, .40, {}), ('v_assalto', 'c_rjtv', BA, .52, {}), ('c_rjtv', 'v_moca', tens, .36, {}), ('v_moca', 'v_bronca', B, .38, dict(bpm=108)), ('v_bronca', 'c_sonha', B, .44, dict(bpm=138)), ('c_sonha', 'l_espera', B, .42, dict(bpm=104)),
-  ('l_espera', 'l_pula', B, .36, dict(bpm=96, perc=0)), ('l_pula', 'l_chega', B, .54, dict(bpm=132)), ('l_chega', 'd_deprimido', B, .32, dict(bpm=104, perc=0)), ('d_deprimido', 'd_perplexa', B, .46, dict(bpm=128)), ('d_perplexa', 's_conta', B, .46, dict(bpm=92, perc=0, seq=DOCE)),
-  ('s_conta', 's_remedio', B, .48, dict(bpm=122)), ('s_remedio', 'e_noivado', TR, .46, {}), ('e_noivado', 'e_espelho', B, .52, dict(bpm=134)), ('e_espelho', 'e_cobriu', B, .42, dict(bpm=92, perc=0, seq=DOCE)), ('e_cobriu', 'f_agarra', TR, .46, {}),
-  ('f_agarra', 'f_marca', tens, .44, {}), ('f_marca', 'f_companheiros', TR, .56, {}), ('f_companheiros', 'f_toca', B, .46, dict(bpm=126)), ('f_toca', 'f_viva', BA, .46, {}), ('f_viva', 'f_quarentaeum', TR, .54, dict(seq=TRI)), ('f_quarentaeum', 'g_zonasul', BA, .44, dict(bpm=104)),
-  ('g_zonasul', 'g_veste', B, .46, dict(bpm=136)), ('g_veste', 'g_barricada', BA, .44, dict(bpm=100)), ('g_barricada', 'y_trava', BA, .62, {}), ('y_trava', 'y_vai', tens, .46, {}), ('y_vai', 'y_flagra', BA, .60, dict(bpm=142)), ('y_flagra', 'y_conta', tens, .30, {}), ('y_conta', 'm_frio', TR, .50, {}),
-  ('m_frio', 'm_filme', BA, .42, dict(bpm=104)), ('m_coronel', 'm_vontade', tens, .34, {}), ('m_ferrugem', 'm_caveirao', BA, .36, dict(bpm=100)), ('m_caveirao', 'm_elite', BA, .56, dict(bpm=112)), ('m_elite', 'm_sangue', B, .36, dict(bpm=118, mel=0)), ('m_sangue', 'm_sobe', tens, .38, {}), ('m_sobe', 'm_mansao', BA, .68, dict(bpm=144)), ('m_mansao', 'i_larga', tens, .44, dict(i=20)),
-  ('i_larga', 'i_zunido', TR, .44, dict(mel=0)), ('i_grito', 'i_sacola', tens, .42, {}), ('i_sacola', 'i_jornal', TR, .56, {}), ('i_jornal', 'i_lama', TR, .44, dict(seq=MAIOR, bpm=74)), ('i_lama', 'i_nada', BA, .56, dict(bpm=128)), ('i_nada', 'w_sombra', TR, .56, dict(seq=MAIOR)),
-  ('w_sombra', 'w_farda', BA, .44, dict(bpm=92)), ('w_farda', 'w_liga', TR, .44, {}), ('j_nemfo', 'j_explode', TR, .42, {}), ('j_explode', 'j_desculpa', tens, .38, {}), ('j_desculpa', 'w_super', TR, .50, {}), ('w_super', 'w_morreu', BA, .60, dict(bpm=140)), ('w_morreu', 'z_sexta', TR, .54, dict(seq=('Am', 'Dm', 'F', 'E7'), bpm=60)),
-  ('z_sexta', 'k_proibido', TR, .42, dict(mel=0)), ('k_proibido', 'k_calor', BA, .52, dict(bpm=128)), ('k_calor', 'z_cai', tens, .40, dict(i=24)), ('z_cai', None, TR, .60, dict(seq=('Am', 'F', 'C', 'G'), bpm=60))): usa(f, P[a], P[b] if b else FIM + .3, g, .12 if f is BA else .5, .25, **k)
-cama(corta(M['pagode'], 27, Z['m_filme'] - P['m_filme'] + .2), P['m_filme'], Z['m_filme'], .40, .02, .02); cama(corta(M['pagode'], 31, P['m_entra'] + .75 - P['m_lava']), P['m_lava'], P['m_entra'] + .55, .40, .02, .02); usa(B, FIM, D, .62, .3, 1.8, bpm=100, seq=DOCE)
+    y = flt(y, 'high', 75); FA.append((t, t + len(y) / SR, f['id'])); a = np.abs(y); poe(vz, t, np.where(a > .7, np.sign(y) * (.7 + .25 * np.tanh((a - .7) / .25)), y))
+VOZ = .15; rms = lambda y: float(np.sqrt((y ** 2).mean()) + 1e-9)
+def faixa(k):  # música com volume parelho do começo ao fim, medida como o ouvido ouve (sem contar o grave), sem a entrada e o fim
+    y = le(f'v3/som/bem_{k}.mp3'); w = (flt(y, 'high', 150) ** 2).mean(1); n = 3 * SR; e = np.sqrt(np.convolve(w[::100], np.ones(n // 100) / (n // 100), 'same')) + 1e-6; m = np.median(e); g = np.interp(np.arange(len(y)), np.arange(len(e)) * 100, np.clip(m / e, .6, 1.8)); y = y * g[:, None] / m; y = y / max(1, rms(y) / 1.5)  # música de muito grave não entra mais forte
+    u = np.flatnonzero(e > .35 * m); return y[u[0] * 100:max(u[0] * 100 + 30 * SR, min(u[-1] * 100, len(y) - 4 * SR))]
+M = {k: faixa(k) for k in ('samba', 'bossa', 'triste', 'tensao', 'acao', 'tropa')}; M['pagode'] = (lambda y: y / rms(flt(y, 'high', 150)))(le('v3/som/pagode.mp3')); POS = {}
+def trecho(k, d):  # cada entrada continua a música de onde ela parou, e começa num ataque
+    y = M[k]; i = POS.get(k, 0)
+    if i + 2 * SR > len(y): i = 0
+    if i: h = SR // 50; w = np.array([rms(y[i + j * h:i + (j + 1) * h]) for j in range(70)]); i += max(0, int(np.argmax(np.diff(w))) * h)
+    r = np.r_[y[i:], laco(y, d + 1)] if i + int(d * SR) > len(y) else y[i:]
+    if i + int(d * SR) > len(y): c_ = len(y) - i; n = min(int(1.2 * SR), c_ // 2); z = laco(y, d + 1)[:int(d * SR)]; r = np.zeros((int(d * SR) + SR, 2)); u = y[i:].copy(); u[-n:] *= np.linspace(1, 0, n)[:, None]; r[:min(c_, len(r))] += u[:len(r)]; z = z[:max(0, len(r) - (c_ - n))].copy(); z[:n] *= np.linspace(0, 1, n)[:len(z), None]; r[c_ - n:c_ - n + len(z)] += z
+    POS[k] = (i + int(d * SR)) % len(y); return r[:int(d * SR)]
+def cama(y, a, b, g, fi=.6, fo=.9): poe(ms, a, corta(y, 0, b - a, fi, fo), g)
+# trilha: (primeiro plano, música, volume). Cada uma vai até a seguinte; None = silêncio de propósito
+TRI = [('p_marcha', 'samba', 1), ('p_naoficou', 'triste', 1), ('b_familia', 'samba', 1), ('p_blitz', 'tropa', .8), ('p_pensa', 'triste', 1), ('v_berro', 'samba', 1), ('v_viaduto', 'tensao', 1), ('v_assalto', 'acao', 1.1), ('c_rjtv', 'tensao', .9), ('v_moca', 'bossa', .9), ('v_bronca', 'samba', 1), ('c_sonha', 'bossa', .9),
+  ('l_pula', 'samba', 1), ('l_chega', 'bossa', .9), ('d_deprimido', 'samba', .9), ('d_perplexa', 'bossa', .9), ('s_conta', 'samba', .9), ('s_remedio', 'triste', 1), ('e_noivado', 'samba', 1), ('e_espelho', 'bossa', 1), ('e_cobriu', 'triste', 1), ('f_agarra', 'tensao', 1.1), ('f_marca', 'triste', 1.05), ('f_companheiros', 'samba', 1), ('f_toca', 'tensao', 1), ('f_viva', 'triste', 1),
+  ('f_quarentaeum', 'tropa', 1), ('g_barricada', 'acao', 1.1), ('y_trava', 'tensao', 1.1), ('y_vai', 'acao', 1.1), ('y_flagra', 'tensao', .9), ('y_conta', 'triste', 1), ('m_frio', 'tropa', 1), ('m_filme', None, 0), ('m_coronel', 'tensao', .9), ('m_vontade', None, 0), ('m_ferrugem', 'tropa', 1), ('m_sangue', 'tensao', 1), ('m_sobe', 'acao', 1.15), ('m_mansao', 'tensao', 1.1),
+  ('i_larga', 'triste', .9), ('i_zunido', None, 0), ('i_grito', 'tensao', 1), ('i_sacola', 'triste', 1.05), ('i_lama', 'tropa', 1), ('i_nada', 'bossa', .9), ('w_sombra', 'tropa', .9), ('w_farda', 'triste', .9), ('w_liga', None, 0), ('j_nemfo', 'triste', .9), ('j_explode', 'tensao', 1), ('j_desculpa', 'triste', 1), ('w_super', 'acao', 1.1), ('w_morreu', 'triste', 1.05), ('k_proibido', 'acao', 1.1), ('k_calor', 'tensao', 1.1), ('z_cai', 'triste', 1.15)]
+for (a, k, g), (b, *_) in zip(TRI, TRI[1:] + [(None,)]):
+    if k: e = P[b] if b else FIM + .3; cama(trecho(k, e + .45 - P[a]), P[a], e + .45, g)
+cama(M['pagode'][27 * SR:], P['m_filme'], Z['m_filme'], 1, .02, .02); cama(M['pagode'][31 * SR:], P['m_lava'], P['m_entra'] + .55, 1, .02, .02); cama(trecho('bossa', D - FIM), FIM, D, 1.2, .5, 1.8)
 # ---- efeitos
 S = {k: nor(le(f'v3/som/fx_{k}.mp3')) for k in ('porta', 'chute', 'queda', 'povo', 'passos', 'arranca', 'carro', 'vidro', 'sirene', 'tijolo')}
 q, c, v_, tj, ar, pa, po = ini(S['queda']), ini(S['chute']), ini(S['vidro'], .15), ini(S['tijolo']), ini(S['arranca'], .12), S['passos'], ini(S['porta'], .5)
@@ -122,7 +77,7 @@ def ambiente(cond, som, g, x=.3):
         if cond(PL[i]):
             j = i
             while j + 1 < len(PL) and cond(PL[j + 1]): j += 1
-            a, e = PL[i]['t'], PL[j]['t'] + PL[j]['d']; poe(fx, a, corta(laco(som, e - a + .1), 0, e - a, min(x, .3), min(x, .3)), g); i = j
+            a, e = PL[i]['t'], PL[j]['t'] + PL[j]['d']; poe(am, a, corta(laco(som, e - a + .1), 0, e - a, min(x, .3), min(x, .3)), g); i = j
         i += 1
 tt = np.arange(12 * SR) / SR; mar = chu(12, 'band', [180, 1500]) * (.35 + .65 * np.sin(np.pi * tt / 6) ** 4)[:, None]; grilo = est(np.sin(2 * np.pi * 4300 * tt) * (np.sin(2 * np.pi * 17 * tt) > .2) * (np.sin(2 * np.pi * .8 * tt) > 0)); grilo = flt(grilo, 'band', [3600, 5200]); vento = chu(12, 'low', 260) * (.6 + .4 * np.sin(2 * np.pi * tt / 6))[:, None]
 pas = np.zeros((12 * SR, 2))  # passarinhos
@@ -131,7 +86,7 @@ for t0 in rng.uniform(0, 11.3, 22):
     for r in range(rng.integers(1, 4)): poe(pas, t0 + .16 * r, est(y), rng.uniform(.3, 1), rng.uniform(-.7, .7))
 L = lambda *k: (lambda p: any(p['l'].startswith(x) for x in k))
 ambiente(L('orla', 'forte'), mar, .085); ambiente(L('orla:dia', 'orla:tarde', 'viaduto'), flt(S['carro'], 'low', 380), .12); ambiente(L('patio'), S['povo'], .16); ambiente(L('boteco', 'batalhao', 'forte'), flt(S['povo'], 'low', 1400), .07); ambiente(L('casa:noite', 'orla:noite', 'viela:noite', 'boteco:noite'), grilo, .016)
-ambiente(L('casa:dentro', 'viela:dia', 'viela:tarde', 'viela:aurora', 'orla:aurora', 'curso', 'cemiterio', 'patio', 'casa:noite_'), pas, .035); ambiente(L('casa', 'mansao', 'quartof', 'hospital'), vento, .05); ambiente(L('blindado'), flt(S['carro'], 'low', 260), .55); ambiente(L('cemiterio', 'viela'), vento, .07)
+ambiente(L('casa:dentro', 'viela:dia', 'viela:tarde', 'viela:aurora', 'orla:aurora', 'curso', 'cemiterio', 'patio', 'casa:noite_'), pas, .035); ambiente(L('casa', 'mansao', 'quartof', 'hospital'), vento, .05); ambiente(L('blindado'), flt(S['carro'], 'low', 260), .30); ambiente(L('cemiterio', 'viela'), vento, .07)
 ambiente(lambda p: p['id'] == 'v_volta', S['carro'], .20)
 for p in PL:  # passos, tiros, estrelas, dinheiro
     t, d, cl = p['t'], p['d'], p['clipes']
@@ -182,21 +137,41 @@ for i, g in (('s_remedio', .25), ('f_vazio', .22)):
 si = flt(S['sirene'], 'low', 1800); poe(fx, P['w_sombra'], corta(si, 0, 3, .8, .8), .06); poe(fx, P['y_flagra'], corta(si, 0, 2.6, .8, .8), .05)
 for u in np.arange(0, 5.6, .86): h = 1 + .12 * u; poe(fx, P['z_perdoa'] + u * h, flt(grave, 'low', 95)[:int(.25 * SR)], .5 * (1 - u / 7)); poe(fx, P['z_perdoa'] + u * h + .2, flt(grave, 'low', 95)[:int(.25 * SR)], .32 * (1 - u / 7))
 # ---- soma, partes e volume
-def soma(vz, pi, ms, fx):
-    e = np.abs(vz + pi).max(1); n = int(.18 * SR); e = np.convolve(e, np.ones(n, np.float32) / n, 'same'); du = 1 - .52 * np.clip(e * 7, 0, 1); return vz + pi + ms * du[:, None] * .50 + fx * (.6 + .4 * du[:, None]) * .8
-y = soma(vz, pi, ms, fx); r = lambda b: round(float(np.sqrt((b ** 2).mean())), 3); print('voz', r(vz), 'mus', r(ms * .5), 'fx', r(fx), 'pico', round(float(np.abs(y).max()), 2))
-def grava(f, y):
-    wavfile.write(f + '_.wav', SR, np.clip(np.tanh(y * .9) * 30000, -32767, 32767).astype(np.int16)); o = subprocess.run(['ffmpeg', '-i', f + '_.wav', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr; m = json.loads(o[o.rindex('{'):o.rindex('}') + 1])
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f + '_.wav', '-af', f"loudnorm=I=-14:TP=-1.2:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']},aresample={SR}", '-ar', str(SR), f + '.wav'], check=True); os.remove(f + '_.wav'); print(f, m['input_i'], '->', -14, round(len(y) / SR, 3))
+def fala(v, antes=.25, junta=1.1, depois=.7):  # 1 = tem voz. Abre antes da fala, emenda pausa curta e volta devagar: a música não fica subindo e descendo a cada palavra
+    h = SR // 100; n = len(v) // h; e = np.sqrt((v[:n * h] ** 2).mean(1).reshape(n, h).mean(1)) > .006; i = np.flatnonzero(e); o = np.zeros(n + 1)
+    for a, b in zip(i, np.r_[i[1:], i[-1:]]):
+        if b - a < junta * 100: o[a:b + 1] = 1
+    for j in np.flatnonzero(np.diff(o) > 0): u = max(0, j - int(antes * 100)); o[u:j + 1] = np.maximum(o[u:j + 1], np.linspace(0, 1, j + 1 - u))
+    for j in np.flatnonzero(np.diff(o) < 0):
+        if o[j] == 1: k = o[j + 1:j + 1 + int(depois * 100)]; k[:] = np.maximum(k, np.linspace(1, 0, int(depois * 100))[:len(k)])
+    return np.interp(np.arange(len(v)), np.arange(n + 1) * h, o)[:, None].astype(np.float32)
+db = lambda x: 10 ** (x / 20)
+def musica(m, d, baixo=-21, alto=-13.5): return (m - (.45 * flt(m, 'band', [900, 4200]) + .6 * flt(m, 'low', 110)) * d) * VOZ * db(alto + (baixo - alto) * d)  # com voz: mais baixa e com um vão onde a voz mora
+d = fala(vz + pi); MU = musica(ms, d); FX = fx * .8 * (1 - .45 * d); AM = am * .7 * (1 - .5 * d)
+def trava(T_, lim):  # fala por fala: o que passar do limite abaixa, com entrada e saída suaves
+    h = SR // 100; c_ = np.ones(N // h + 2)
+    for a, b, _ in FA:
+        i, j = int(a * SR), int(b * SR); q_ = rms(sum(x[i:j] for x in T_)) / (rms(vz[i:j] + pi[i:j]) * db(lim))
+        if q_ > 1: u, w = int(a * 100), int(b * 100) + 1; c_[u:w] = np.minimum(c_[u:w], max(.3, 1 / q_))
+    k = 30; m = np.array([c_[max(0, i - k):i + k + 1].min() for i in range(len(c_))]); m = np.convolve(np.pad(m, k // 2, 'edge'), np.ones(k + 1) / (k + 1), 'valid'); g = np.interp(np.arange(N), np.arange(len(m)) * h, m)[:, None].astype(np.float32)
+    for x in T_: x *= g
+trava([MU], -18.5); trava([FX, AM], -12)
+y = vz + pi + MU + FX + AM; L_ = sorted((round(20 * np.log10(rms(vz[int(a * SR):int(b * SR)] + pi[int(a * SR):int(b * SR)]) / rms(MU[int(a * SR):int(b * SR)])), 1), round(20 * np.log10(rms(vz[int(a * SR):int(b * SR)] + pi[int(a * SR):int(b * SR)]) / rms((FX + AM)[int(a * SR):int(b * SR)])), 1), i) for a, b, i in FA); q_ = np.array([l[:2] for l in L_])
+print('voz acima da música, em dB: pior, meio, melhor', np.percentile(q_[:, 0], [0, 50, 100]).round(1), '| acima dos efeitos', np.percentile(q_[:, 1], [0, 50, 100]).round(1)); print('piores', L_[:6]); [print('MÚSICA ALTA', l) for l in L_ if l[0] < 18]
+def grava(f, y):  # volume final reto, sem compressor que levante a música nas pausas; só um limitador no pico
+    wavfile.write(f + '_.wav', SR, y.astype(np.float32)); g = 0
+    med = lambda af: json.loads((lambda o: o[o.rindex('{'):o.rindex('}') + 1])(subprocess.run(['ffmpeg', '-i', f + '_.wav', '-af', af + 'loudnorm=print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr)); af = lambda: f'volume={g:.2f}dB,aresample=176400,alimiter=limit=0.84:attack=4:release=60:level=disabled,aresample={SR},'
+    g = -14 - float(med('')['input_i']); g += -14 - float(med(af())['input_i']); m = med(af())
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f + '_.wav', '-af', af()[:-1], '-ar', str(SR), '-c:a', 'pcm_s16le', f + '.wav'], check=True); os.remove(f + '_.wav'); print(f, 'volume', m['input_i'], 'pico', m['input_tp'], 'ganho', round(g, 1), 'segundos', round(len(y) / SR, 3))
 from concurrent.futures import ThreadPoolExecutor
 SA = [('build/lab/bem', y)]; bum = np.zeros((int(3.2 * SR), 2)); poe(bum, 0, est(surdo(46, 1.2)), .9); poe(bum, 0, c, .35)
 for k, p in enumerate(T['PARTES']):
-    n = len(p['flash']); g = np.zeros((int(HK * SR), 2), np.float32); m = nor(batuque(HK + .1, bpm=60 * n * 2 / HK if n < 5 else 140))[:len(g)]; g += corta(m, 0, HK, .005, .12) * .34
+    n = len(p['flash']); g = np.zeros((int(HK * SR), 2), np.float32); g += corta(M['acao'][int((6 + k * 4.3) % 100 * SR):], 0, HK, .005, .12) * VOZ * .55
     for i in range(n): u = i * HK / n; poe(g, u, c, .5); poe(g, u, est(surdo(50, .8)), .55); u and poe(g, u - .16, zum(.2), .22)
-    a, b = int(p['a'] * SR), int(p['b'] * SR); m = y[a:b].copy(); f = np.zeros((int(FI * SR), 2), np.float32); poe(f, 0, bum, .75); ev = [(.25 + .11 * i, corda(x, 2.4, .5), .6, -.2 + .1 * i) for i, x in enumerate(('A2', 'E3', 'A3', 'C4', 'E4') if k < 9 else ('C3', 'G3', 'C4', 'E4', 'G4'))] + [(1.35, corda('G#4' if k < 9 else 'C5', 1.5, .3), .5, .2)]; f += corta(nor(toca(ev, FI)), 0, FI, .01, .5) * .42
+    a, b = int(p['a'] * SR), int(p['b'] * SR); m = y[a:b].copy(); f = np.zeros((int(FI * SR), 2), np.float32); poe(f, 0, bum, .75); f += corta(M['tensao' if k < 20 else 'triste'][int((8 + k * 5.1) % 100 * SR):], 0, FI, .25, .9) * VOZ * .55
     w = int(.02 * SR); m[-w:] *= np.linspace(1, 0, w)[:, None]; x = np.zeros((round(p['dx'] * SR), 2), np.float32)
     if p['dx']:  # contexto: voz na frente, batida baixinha e uma virada em cada cena
-        z = np.zeros_like(x); v = wavfile.read(f'v3/bem/voz/x{k + 1:02d}.wav')[1].astype(np.float32) / 32768; h = SR // 20; v *= .147 / np.percentile([np.sqrt((v[i:i + h] ** 2).mean()) for i in range(0, len(v) - h, h)], 80); v = np.where(np.abs(v) > .7, np.sign(v) * (.7 + .25 * np.tanh((np.abs(v) - .7) / .25)), v); poe(z, .10, est(v), 1.); mu = nor(batuque(p['dx'] + .1, bpm=92))[:len(x)]; poe(x, 0, corta(mu, 0, p['dx'], .05, .25)[:len(x)], .10)
+        z = np.zeros_like(x); v = wavfile.read(f'v3/bem/voz/x{k + 1:02d}.wav')[1].astype(np.float32) / 32768; h = SR // 20; v *= .147 / np.percentile([np.sqrt((v[i:i + h] ** 2).mean()) for i in range(0, len(v) - h, h)], 80); v = np.where(np.abs(v) > .7, np.sign(v) * (.7 + .25 * np.tanh((np.abs(v) - .7) / .25)), v); poe(z, .10, est(v), 1.); mu = corta(M['tropa'][10 * SR:], 0, p['dx'], .05, .25)[:len(x)]; poe(x, 0, musica(mu, np.ones((len(mu), 1))), 1)
         for q in p['x']['flash'][1:]: poe(x, max(0, q[2] - .14), zum(.18), .12)
         x += z
     SA.append((f'build/lab/bem_p{k + 1:02d}', np.r_[g, x, m, f]))

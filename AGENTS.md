@@ -105,6 +105,7 @@ Leia inteiro antes de mexer e abra as imagens de `v3/referencia/`. Serve para qu
 | Cabelo comprido na horizontal quando a pessoa se inclina | A correção que tira o cabelo de dentro das costas empurrava a ponta para trás | `costas`, em `atua.js`, só empurra até um limite, e a ponta continua caindo |
 | Nuca tapando o rosto de quem fala, no vídeo em pé | `ombro` com duas cabeças que balançam | Usar `rosto`, que desvia das cabeças, ou abrir o `x` do `ombro` |
 | Teto preto ou buraco no vídeo em pé | O quadro alto mostra o que o deitado escondia | Olhar todos os planos em pé antes do render |
+| "A música fica mais alta que a voz", trilha ruim | Trilha tocada por programa (som artificial), voz só 7 a 12 dB acima da música e volume final que levantava a música nas pausas | Música gravada de verdade (`v3/som/bem_*.mp3`). Voz no mínimo 18 dB acima em **toda** fala: `mixa.py` mede, trava e acusa. Volume final reto, só com limitador. Medir antes de entregar |
 | Sapato furando o cobertor | Cobertor com forma fixa, corpo com outra | Cobertor desce em cima do corpo (`cobre`). Olhar todo plano de cama |
 | Pessoa cortada na borda da tela | Câmera mirada em um só, figurante caindo na beirada | Rodar `node v3/bem/quadra.mjs`. Ou a pessoa entra inteira, ou sai de vez. Ombro em primeiro plano pode |
 | Mão da frente longe do fuzil | Arma em pose que o braço não alcança | Arma atravessada no peito, perto do corpo, com as duas mãos em cima dela |
@@ -168,7 +169,7 @@ A primeira versão (8 minutos, texto suavizado) foi recusada: "tirou tudo que fa
 | `gente.py`, `papeis.py`, `extras.py` | Gerador do elenco |
 | `provisorio.py` | Voz muda com duração estimada: dá para animar e conferir tudo **antes** de gastar crédito |
 | `vozes.py` | `pede` monta os textos para gravar; `corta` separa as falas e marca o "piii" |
-| `mixa.py` | Som. Violão, percussão, tiros, mar e passarinho são sintetizados, sem crédito |
+| `mixa.py` | Som. Músicas do ElevenLabs em `v3/som/bem_*.mp3`; tiros, mar e passarinho são sintetizados. Confere a voz acima da música, fala por fala |
 | `elenca.mjs`, `atuacao.py`, `atuacao.json`, `clipes.json` | Atuação: trecho de captura real de cada pessoa em cada plano. Mudou elenco, fala ou duração? Rode os dois de novo (o segundo pede a pasta com os BVH da CMU) |
 | `contexto.py` | Contexto dos shorts 2 a 21 (narração, cenas, etiquetas). Render só dele: `SO=x N=2 node v3/bem/rende_partes.mjs pasta` |
 | `folha.mjs`, `quadra.mjs`, `cartoes.mjs` | Folha de planos (`c` = um quadro por corte), gente cortada na borda, ganchos |
