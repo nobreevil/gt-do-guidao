@@ -106,6 +106,7 @@ Leia inteiro antes de mexer e abra as imagens de `v3/referencia/`. Serve para qu
 | Nuca tapando o rosto de quem fala, no vídeo em pé | `ombro` com duas cabeças que balançam | Usar `rosto`, que desvia das cabeças, ou abrir o `x` do `ombro` |
 | Teto preto ou buraco no vídeo em pé | O quadro alto mostra o que o deitado escondia | Olhar todos os planos em pé antes do render |
 | "A música fica mais alta que a voz", trilha ruim | Trilha tocada por programa (som artificial), voz só 7 a 12 dB acima da música e volume final que levantava a música nas pausas | Música gravada de verdade (`v3/som/bem_*.mp3`). Voz no mínimo 18 dB acima em **toda** fala: `mixa.py` mede, trava e acusa. Volume final reto, só com limitador. Medir antes de entregar |
+| "Tem som de plateia na trilha" | Burburinho de gente (`fx_povo`) em laço no fundo de várias cenas; com a música baixa, apareceu | Sem burburinho de fundo em `bem`. Som de ambiente só se combinar com o que se vê e não parecer parte da música |
 | Sapato furando o cobertor | Cobertor com forma fixa, corpo com outra | Cobertor desce em cima do corpo (`cobre`). Olhar todo plano de cama |
 | Pessoa cortada na borda da tela | Câmera mirada em um só, figurante caindo na beirada | Rodar `node v3/bem/quadra.mjs`. Ou a pessoa entra inteira, ou sai de vez. Ombro em primeiro plano pode |
 | Mão da frente longe do fuzil | Arma em pose que o braço não alcança | Arma atravessada no peito, perto do corpo, com as duas mãos em cima dela |

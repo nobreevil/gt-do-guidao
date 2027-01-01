@@ -55,7 +55,7 @@ for (a, k, g), (b, *_) in zip(TRI, TRI[1:] + [(None,)]):
     if k: e = P[b] if b else FIM + .3; cama(trecho(k, e + .45 - P[a]), P[a], e + .45, g)
 cama(M['pagode'][27 * SR:], P['m_filme'], Z['m_filme'], 1, .02, .02); cama(M['pagode'][31 * SR:], P['m_lava'], P['m_entra'] + .55, 1, .02, .02); cama(trecho('bossa', D - FIM), FIM, D, 1.2, .5, 1.8)
 # ---- efeitos
-S = {k: nor(le(f'v3/som/fx_{k}.mp3')) for k in ('porta', 'chute', 'queda', 'povo', 'passos', 'arranca', 'carro', 'vidro', 'sirene', 'tijolo')}
+S = {k: nor(le(f'v3/som/fx_{k}.mp3')) for k in ('porta', 'chute', 'queda', 'passos', 'arranca', 'carro', 'vidro', 'sirene', 'tijolo')}
 q, c, v_, tj, ar, pa, po = ini(S['queda']), ini(S['chute']), ini(S['vidro'], .15), ini(S['tijolo']), ini(S['arranca'], .12), S['passos'], ini(S['porta'], .5)
 def tiro(k=0, longe=0.):  # estalo, corpo grave e eco do morro
     n = int(1.5 * SR); t = np.arange(n) / SR; r = np.random.default_rng(50 + k); x = r.normal(size=n); y = flt(x * np.exp(-t * 95), 'band', [900, 9000]) * 1.5 + flt(x * np.exp(-t * 26), 'low', 420) * 2.6 + np.sin(2 * np.pi * (95 * t + 1.6 * (1 - np.exp(-t * 40)))) * np.exp(-t * 24) * .7; e = np.zeros(n)
@@ -85,7 +85,7 @@ for t0 in rng.uniform(0, 11.3, 22):
     n = int(.13 * SR); t = np.arange(n) / SR; f = rng.uniform(2600, 4200); y = np.sin(2 * np.pi * (f * t + rng.uniform(-3500, 3500) * t * t)) * np.sin(np.pi * t / .13) ** 2
     for r in range(rng.integers(1, 4)): poe(pas, t0 + .16 * r, est(y), rng.uniform(.3, 1), rng.uniform(-.7, .7))
 L = lambda *k: (lambda p: any(p['l'].startswith(x) for x in k))
-ambiente(L('orla', 'forte'), mar, .085); ambiente(L('orla:dia', 'orla:tarde', 'viaduto'), flt(S['carro'], 'low', 380), .12); ambiente(L('patio'), S['povo'], .16); ambiente(L('boteco', 'batalhao', 'forte'), flt(S['povo'], 'low', 1400), .07); ambiente(L('casa:noite', 'orla:noite', 'viela:noite', 'boteco:noite'), grilo, .016)
+ambiente(L('orla', 'forte'), mar, .085); ambiente(L('orla:dia', 'orla:tarde', 'viaduto'), flt(S['carro'], 'low', 380), .12); ambiente(L('casa:noite', 'orla:noite', 'viela:noite', 'boteco:noite'), grilo, .016)
 ambiente(L('casa:dentro', 'viela:dia', 'viela:tarde', 'viela:aurora', 'orla:aurora', 'curso', 'cemiterio', 'patio', 'casa:noite_'), pas, .035); ambiente(L('casa', 'mansao', 'quartof', 'hospital'), vento, .05); ambiente(L('blindado'), flt(S['carro'], 'low', 260), .30); ambiente(L('cemiterio', 'viela'), vento, .07)
 ambiente(lambda p: p['id'] == 'v_volta', S['carro'], .20)
 for p in PL:  # passos, tiros, estrelas, dinheiro
